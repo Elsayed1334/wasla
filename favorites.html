@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المفضلة — وصلة</title>
+<meta name="description" content="المتاجر والمنتجات التي حفظتها في وصلة.">
+<link rel="canonical" href="https://elsayed1334.github.io/wasla/favorites.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="وصلة | WASLA">
+<meta property="og:title" content="المفضلة — وصلة">
+<meta property="og:description" content="المتاجر والمنتجات التي حفظتها في وصلة.">
+<meta property="og:image" content="https://elsayed1334.github.io/wasla/logo-full.jpg">
+<meta property="og:url" content="https://elsayed1334.github.io/wasla/favorites.html">
+<meta name="theme-color" content="#0E2A5A">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/wasla/favicon.png" sizes="any">
+<link rel="apple-touch-icon" href="/wasla/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/wasla/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="/wasla/" aria-label="وصلة — الصفحة الرئيسية">
+      <img src="/wasla/emblem.png" alt="شعار وصلة" width="150" height="70">
+      <span class="brand-txt"><span class="brand-ar">وصلة</span><span class="brand-en">WASLA</span></span>
+    </a>
+    <nav class="nav-main" aria-label="التنقل الرئيسي">
+      <a href="/wasla/" data-en="Home">الرئيسية</a>
+      <a href="/wasla/stores.html" data-en="Stores">المتاجر</a>
+      <a href="/wasla/offers.html" data-en="Offers">العروض</a>
+      <a href="/wasla/about.html" data-en="About">عن وصلة</a>
+    </nav>
+    <div class="header-tools">
+      <button class="lang-toggle" type="button" aria-label="تبديل اللغة"><span class="lbl">EN</span></button>
+      <a class="icon-btn" href="/wasla/favorites.html" aria-label="المفضلة" data-en-aria="Saved items">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg><span class="fav-count" data-show="0">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div style="padding-block:22px 6px">
+    <h1 style="font-size:clamp(22px,3.4vw,30px)" data-en="Saved items">المفضلة</h1>
+    <p style="color:var(--muted);font-size:14px;margin-top:6px" data-en="Stored in this browser only. No account needed.">محفوظة في هذا المتصفح فقط، بدون حاجة لحساب.</p>
+  </div>
+  <div id="favRoot"></div>
+  <div class="empty hide" id="favEmpty">
+    <div class="empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg></div>
+    <h3 data-en="Nothing saved yet">ما فيه شيء محفوظ بعد</h3>
+    <p data-en="Tap the heart on any store or product to keep it here.">اضغط القلب على أي متجر أو منتج ليُحفظ هنا.</p>
+    <a class="btn btn-ghost" href="/wasla/stores.html" data-en="Browse stores">تصفح المتاجر</a>
+  </div>
+</main>
+<nav class="tabbar" aria-label="التنقل السفلي"><a href="/wasla/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 8-6.5 8 6.5V20H4Z"/><path d="M9.5 20v-5.5h5V20"/></svg><span data-en="Home">الرئيسية</span></a><a href="/wasla/stores.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9h16v-9"/><path d="M3 10l1.6-5.5h14.8L21 10a3 3 0 0 1-5.4 1.2A3 3 0 0 1 12 12a3 3 0 0 1-3.6-.8A3 3 0 0 1 3 10Z"/><path d="M9.5 19v-4.5h5V19"/></svg><span data-en="Stores">المتاجر</span></a><a href="/wasla/offers.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 3.5H20v7.4l-8.6 8.6a2 2 0 0 1-2.8 0L4 14.9a2 2 0 0 1 0-2.8Z"/><circle cx="16.5" cy="7.5" r="1.2"/></svg><span data-en="Offers">العروض</span></a><a href="/wasla/favorites.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg><span data-en="Saved">المفضلة</span></a></nav>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <div>
+        <div class="footer-brand">
+          <span class="footer-chip"><img src="/wasla/emblem.png" alt="وصلة" width="120" height="56"></span>
+          <span><span class="ar">وصلة</span><br><span class="en">WASLA</span></span>
+        </div>
+        <p class="footer-note" data-en="A directory that brings Hail's stores, products and offers into one place, and connects customers straight to the shop.">دليل يجمع متاجر حائل ومنتجاتها وعروضها في مكان واحد، ويوصّل العميل بالمتجر مباشرة.</p>
+        <p class="footer-note" style="margin-top:8px"><span class="demo-pill">بيانات تجريبية للعرض</span></p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Browse">تصفح</h4>
+        <a href="/wasla/stores.html" data-en="All stores">كل المتاجر</a>
+        <a href="/wasla/offers.html" data-en="Offers">العروض</a>
+        <a href="/wasla/favorites.html" data-en="Saved items">المفضلة</a>
+        <a href="/wasla/about.html" data-en="About Wasla">عن وصلة</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="For merchants">لأصحاب المتاجر</h4>
+        <a href="/wasla/about.html#merchants" data-en="Add your store">أضف متجرك</a>
+        <a href="/wasla/about.html#faq" data-en="FAQ">الأسئلة الشائعة</a>
+        <a href="/wasla/about.html#policy" data-en="Listing policy">سياسة الإدراج</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 وصلة — كل الأسواق.. في وصلة واحدة</span>
+      <span data-en="Demo build for Hail · no online payment">نسخة تجريبية لحائل · بدون دفع إلكتروني</span>
+    </div>
+  </div>
+</footer>
+<script src="/wasla/app.js" defer></script>
+</body>
+</html>
+<script src="/wasla/catalog.js"></script>
+<script>
+(function(){
+  var root=document.getElementById('favRoot'),empty=document.getElementById('favEmpty');
+  function favs(){try{return JSON.parse(localStorage.getItem('wasla_favs'))||{stores:[],products:[]}}catch(e){return {stores:[],products:[]}}}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function render(){
+    var f=favs(),D=window.WASLA_DATA||{stores:[],products:[]};
+    var en=document.documentElement.lang==='en';
+    var stores=D.stores.filter(function(s){return f.stores.indexOf(s.slug)>-1});
+    var prods=D.products.filter(function(p){return f.products.indexOf(p.slug)>-1});
+    root.innerHTML='';
+    if(!stores.length&&!prods.length){empty.classList.remove('hide');return}
+    empty.classList.add('hide');
+    if(stores.length){
+      var h='<h2 style="font-size:18px;margin:16px 0 10px">'+(en?'Stores':'متاجر')+' ('+stores.length+')</h2><div class="card-grid">';
+      stores.forEach(function(s){
+        h+='<article class="store-card"><a href="/wasla/store-'+s.slug+'.html"><div class="store-cover" data-tint="navy"><span class="store-logo">'+esc(s.initial)+'</span></div></a>'+
+        '<div class="store-body"><a href="/wasla/store-'+s.slug+'.html"><h3 class="store-name">'+esc(en?s.name_en:s.name_ar)+'</h3></a>'+
+        '<div class="store-meta">'+esc(en?s.cat_en:s.cat_ar)+' · '+esc(en?s.hood_en:s.hood_ar)+'</div></div>'+
+        '<div class="store-foot"><span class="count">'+s.products+' '+(en?'products':'منتج')+'</span>'+
+        '<button class="mini-wa" data-fav-kind="store" data-fav-id="'+s.slug+'" style="color:#B8322A">'+(en?'Remove':'إزالة')+'</button></div></article>';
+      });
+      h+='</div>';root.insertAdjacentHTML('beforeend',h);
+    }
+    if(prods.length){
+      var h2='<h2 style="font-size:18px;margin:22px 0 10px">'+(en?'Products':'منتجات')+' ('+prods.length+')</h2><div class="prod-grid">';
+      prods.forEach(function(p){
+        h2+='<article class="prod-card"><a href="/wasla/product-'+p.slug+'.html"><div class="prod-art"><div style="width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(140deg,#0E2A5A,#2A5AA8);color:#fff;font-family:Tajawal,sans-serif;font-size:22px;font-weight:800">'+esc(p.initial)+'</div></div></a>'+
+        '<div class="prod-body"><a href="/wasla/product-'+p.slug+'.html"><h3 class="prod-name">'+esc(en?p.name_en:p.name_ar)+'</h3></a>'+
+        '<div class="prod-store">'+esc(en?p.store_en:p.store_ar)+'</div>'+
+        '<div class="price"><b>'+p.price.toLocaleString('en-US')+'</b><span class="cur">'+(en?'SAR':'ر.س')+'</span></div></div></article>';
+      });
+      h2+='</div>';root.insertAdjacentHTML('beforeend',h2);
+    }
+    root.querySelectorAll('[data-fav-kind]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var f2=favs();var arr=f2[b.getAttribute('data-fav-kind')+'s'];
+        var i=arr.indexOf(b.getAttribute('data-fav-id'));if(i>-1)arr.splice(i,1);
+        localStorage.setItem('wasla_favs',JSON.stringify(f2));render();
+      });
+    });
+  }
+  render();
+  document.addEventListener('wasla:lang',render);
+})();
+</script>

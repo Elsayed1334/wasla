@@ -1,0 +1,200 @@
+/* WASLA app.js */
+(function () {
+  'use strict';
+  var LS_LANG = 'wasla_lang';
+  var LS_FAV = 'wasla_favs';
+  var html = document.documentElement;
+
+  /* ---------- language ---------- */
+  var EN = {
+    'search.ph': 'Search for a store or a product…',
+    'nav.home': 'Home', 'nav.stores': 'Stores', 'nav.offers': 'Offers', 'nav.favs': 'Saved',
+    'btn.save': 'Save', 'btn.saved': 'Saved', 'btn.share': 'Share', 'btn.directions': 'Directions',
+    'btn.whatsapp': 'WhatsApp', 'btn.call': 'Call',
+    'store.products': 'Products', 'store.offers': 'Offers', 'store.about': 'About the store',
+    'store.hours': 'Working hours', 'store.today': 'Today', 'store.address': 'Address',
+    'store.contact': 'Contact', 'store.social': 'Social', 'store.demo': 'Demo data',
+    'pdp.availability': 'Availability', 'pdp.store': 'Sold by', 'pdp.related': 'You may also like',
+    'pdp.inquiry': 'Ask about this product on WhatsApp',
+    'fav.empty': 'Nothing saved yet', 'fav.emptyText': 'Tap the heart on any store or product to keep it here.',
+    'fav.stores': 'Stores', 'fav.products': 'Products',
+    'res.count': 'stores', 'res.none': 'No results', 'res.noneText': 'Try another word, or clear the filters.',
+    'toast.copied': 'Link copied'
+  };
+
+  function applyLang(lang) {
+    var isEn = lang === 'en';
+    html.setAttribute('lang', isEn ? 'en' : 'ar');
+    html.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+    html.classList.toggle('lang-en', isEn);
+    var els = document.querySelectorAll('[data-en]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el.dataset.ar) el.dataset.ar = el.textContent;
+      el.textContent = isEn ? el.dataset.en : el.dataset.ar;
+    }
+    var ph = document.querySelectorAll('[data-en-ph]');
+    for (var j = 0; j < ph.length; j++) {
+      var p = ph[j];
+      if (!p.dataset.arPh) p.dataset.arPh = p.getAttribute('placeholder') || '';
+      p.setAttribute('placeholder', isEn ? p.dataset.enPh : p.dataset.arPh);
+    }
+    var ar = document.querySelectorAll('[data-en-aria]');
+    for (var k = 0; k < ar.length; k++) {
+      var a = ar[k];
+      if (!a.dataset.arAria) a.dataset.arAria = a.getAttribute('aria-label') || '';
+      a.setAttribute('aria-label', isEn ? a.dataset.enAria : a.dataset.arAria);
+    }
+    var tgl = document.querySelectorAll('.lang-toggle .lbl');
+    for (var t = 0; t < tgl.length; t++) tgl[t].textContent = isEn ? 'عربي' : 'EN';
+    try { localStorage.setItem(LS_LANG, lang); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('wasla:lang', { detail: lang }));
+  }
+
+  var savedLang = 'ar';
+  try { savedLang = localStorage.getItem(LS_LANG) || 'ar'; } catch (e) {}
+  applyLang(savedLang);
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.lang-toggle');
+    if (t) {
+      e.preventDefault();
+      applyLang(html.getAttribute('lang') === 'ar' ? 'en' : 'ar');
+    }
+  });
+
+  function t(key) {
+    if (html.getAttribute('lang') === 'en' && EN[key]) return EN[key];
+    return null;
+  }
+  window.WASLA = { t: t, lang: function () { return html.getAttribute('lang'); } };
+
+  /* ---------- favorites ---------- */
+  function readFavs() {
+    try { return JSON.parse(localStorage.getItem(LS_FAV)) || { stores: [], products: [] }; }
+    catch (e) { return { stores: [], products: [] }; }
+  }
+  function writeFavs(f) {
+    try { localStorage.setItem(LS_FAV, JSON.stringify(f)); } catch (e) {}
+  }
+  function favKey(el) {
+    var kind = el.getAttribute('data-fav-kind');
+    var id = el.getAttribute('data-fav-id');
+    return kind && id ? kind + ':' + id : null;
+  }
+  function paintFavs() {
+    var f = readFavs();
+    var btns = document.querySelectorAll('[data-fav-kind]');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var kind = b.getAttribute('data-fav-kind');
+      var id = b.getAttribute('data-fav-id');
+      var on = (f[kind + 's'] || []).indexOf(id) > -1;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var label = b.querySelector('[data-fav-label]');
+      if (label) {
+        label.textContent = on
+          ? (html.getAttribute('lang') === 'en' ? 'Saved' : 'محفوظ')
+          : (html.getAttribute('lang') === 'en' ? 'Save' : 'حفظ');
+      }
+    }
+    var total = (f.stores || []).length + (f.products || []).length;
+    var badges = document.querySelectorAll('.fav-count');
+    for (var j = 0; j < badges.length; j++) {
+      badges[j].textContent = total > 99 ? '99+' : String(total);
+      badges[j].setAttribute('data-show', total ? '1' : '0');
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-fav-kind]');
+    if (!btn) return;
+    e.preventDefault();
+    var kind = btn.getAttribute('data-fav-kind');
+    var id = btn.getAttribute('data-fav-id');
+    var f = readFavs();
+    var list = f[kind + 's'] || (f[kind + 's'] = []);
+    var i = list.indexOf(id);
+    if (i > -1) list.splice(i, 1); else list.push(id);
+    writeFavs(f);
+    paintFavs();
+    document.dispatchEvent(new CustomEvent('wasla:favs'));
+  });
+  paintFavs();
+
+  /* ---------- share ---------- */
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest('[data-share]');
+    if (!s) return;
+    e.preventDefault();
+    var url = s.getAttribute('data-share') || location.href;
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: url }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function () { toast(EN['toast.copied']); });
+    }
+  });
+
+  function toast(msg) {
+    var el = document.createElement('div');
+    el.textContent = msg;
+    el.style.cssText = 'position:fixed;inset-inline:0;bottom:88px;margin-inline:auto;width:max-content;max-width:90vw;background:#0E2A5A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;z-index:200;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);opacity:0;transition:opacity .2s';
+    document.body.appendChild(el);
+    requestAnimationFrame(function () { el.style.opacity = '1'; });
+    setTimeout(function () {
+      el.style.opacity = '0';
+      setTimeout(function () { el.remove(); }, 220);
+    }, 1800);
+  }
+
+  /* ---------- open / closed ---------- */
+  function isOpen(hours, always) {
+    if (always) return true;
+    if (!hours) return false;
+    var now = new Date();
+    var day = String(now.getDay());
+    var range = hours[day];
+    if (!range) return false;
+    var mins = now.getHours() * 60 + now.getMinutes();
+    function toMin(s) { var p = s.split(':'); return (+p[0]) * 60 + (+p[1]); }
+    var o = toMin(range[0]), c = toMin(range[1]);
+    if (c <= o) return mins >= o || mins < c;
+    return mins >= o && mins < c;
+  }
+  function paintOpen() {
+    var nodes = document.querySelectorAll('[data-hours]');
+    var en = html.getAttribute('lang') === 'en';
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      var hours;
+      try { hours = JSON.parse(n.getAttribute('data-hours')); } catch (e) { hours = null; }
+      var open = isOpen(hours, n.getAttribute('data-24h') === '1');
+      n.textContent = '';
+      var b = document.createElement('span');
+      b.className = 'badge ' + (open ? 'badge-ok' : 'badge-off');
+      b.innerHTML = '<span class="dot"></span>' + (open ? (en ? 'Open now' : 'مفتوح الآن') : (en ? 'Closed now' : 'مغلق الآن'));
+      n.appendChild(b);
+    }
+    var todayRow = document.querySelector('[data-today-row]');
+    if (todayRow) {
+      var rows = document.querySelectorAll('.hours-row[data-day]');
+      for (var r = 0; r < rows.length; r++) {
+        rows[r].classList.toggle('today', rows[r].getAttribute('data-day') === String(new Date().getDay()));
+      }
+    }
+  }
+  paintOpen();
+  document.addEventListener('wasla:lang', paintOpen);
+
+  /* ---------- reveal on scroll ---------- */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
