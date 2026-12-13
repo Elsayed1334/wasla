@@ -186,6 +186,37 @@
   paintOpen();
   document.addEventListener('wasla:lang', paintOpen);
 
+  /* ---------- offer end dates ---------- */
+  function daysTo(iso) {
+    if (!iso) return 999;
+    var p = iso.split('-');
+    var end = new Date(+p[0], +p[1] - 1, +p[2]);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((end - today) / 86400000);
+  }
+  function paintEnds() {
+    var en = html.getAttribute('lang') === 'en';
+    var nodes = document.querySelectorAll('.ends-chip[data-ends]');
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i], d = daysTo(n.getAttribute('data-ends')), txt;
+      n.classList.remove('warn', 'done');
+      if (d < 0) { txt = en ? 'Offer ended' : 'انتهى العرض'; n.classList.add('done'); }
+      else if (d === 0) { txt = en ? 'Ends today' : 'ينتهي اليوم'; n.classList.add('warn'); }
+      else if (d === 1) { txt = en ? 'Ends tomorrow' : 'ينتهي غدًا'; n.classList.add('warn'); }
+      else if (d === 2) { txt = en ? '2 days left' : 'باقي يومين'; n.classList.add('warn'); }
+      else {
+        txt = en ? d + ' days left' : (d <= 10 ? 'باقي ' + d + ' أيام' : 'باقي ' + d + ' يوم');
+        if (d <= 3) n.classList.add('warn');
+      }
+      n.textContent = txt;
+      var card = n.closest('.offer-card');
+      if (card) card.classList.toggle('is-ended', d < 0);
+    }
+  }
+  paintEnds();
+  document.addEventListener('wasla:lang', paintEnds);
+
   /* ---------- reveal on scroll ---------- */
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {

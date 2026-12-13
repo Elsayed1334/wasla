@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حسابي — وصلة</title>
+<meta name="description" content="حسابك في وصلة: بياناتك ومتجرك ومحفوظاتك.">
+<link rel="canonical" href="https://elsayed1334.github.io/wasla/account.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="وصلة | WASLA">
+<meta property="og:title" content="حسابي — وصلة">
+<meta property="og:description" content="حسابك في وصلة: بياناتك ومتجرك ومحفوظاتك.">
+<meta property="og:image" content="https://elsayed1334.github.io/wasla/logo-full.jpg">
+<meta property="og:url" content="https://elsayed1334.github.io/wasla/account.html">
+<meta name="theme-color" content="#0E2A5A">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/wasla/favicon.png" sizes="any">
+<link rel="apple-touch-icon" href="/wasla/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/wasla/style.css?v=5">
+<meta name="robots" content="noindex"></head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="/wasla/" aria-label="وصلة — الصفحة الرئيسية">
+      <img src="/wasla/emblem.png" alt="شعار وصلة" width="150" height="70">
+      <span class="brand-txt"><span class="brand-ar">وصلة</span><span class="brand-en">WASLA</span></span>
+    </a>
+    <nav class="nav-main" aria-label="التنقل الرئيسي">
+      <a href="/wasla/" data-en="Home">الرئيسية</a>
+      <a href="/wasla/stores.html" data-en="Stores">المتاجر</a>
+      <a href="/wasla/offers.html" data-en="Offers">العروض</a>
+      <a href="/wasla/about.html" data-en="About">عن وصلة</a>
+    </nav>
+    <div class="header-tools">
+      <button class="lang-toggle" type="button" aria-label="تبديل اللغة"><span class="lbl">EN</span></button>
+      <a class="icon-btn" href="/wasla/favorites.html" aria-label="المفضلة" data-en-aria="Saved items">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg><span class="fav-count" data-show="0">0</span>
+      </a>
+      <a class="icon-btn" href="/wasla/account.html" aria-label="حسابي" data-en-aria="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></a>
+    </div>
+  </div>
+</header>
+<main class="wrap auth-page">
+  <div id="acctLoading" class="panel" style="text-align:center;color:var(--muted)">
+    <span data-en="Loading your account…">جاري تحميل حسابك…</span>
+  </div>
+
+  <div id="acctOut" class="hide">
+    <div class="empty">
+      <div class="empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></div>
+      <h3 data-en="You are not signed in">ما أنت مسجّل دخول</h3>
+      <p data-en="Sign in or create an account to keep your stores and offers in one place.">ادخل أو أنشئ حساب عشان تحفظ متاجرك وعروضك في مكان واحد.</p>
+      <div class="empty-actions">
+        <a class="btn btn-gold" href="/wasla/login.html" data-en="Sign in">دخول</a>
+        <a class="btn btn-ghost" href="/wasla/signup.html" data-en="Create an account">حساب جديد</a>
+      </div>
+    </div>
+    <div class="notice" style="margin-top:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg>
+      <span data-en="Saved items stay in this browser whether you sign in or not.">المفضلة محفوظة في هذا المتصفح سواء سجّلت دخول أو لا.</span></div>
+  </div>
+
+  <div id="acctIn" class="hide">
+    <div class="acct-head panel">
+      <span class="avatar" id="acctAvatar">و</span>
+      <div style="min-width:0">
+        <div class="acct-name" id="acctName">—</div>
+        <div class="acct-sub"><span class="badge badge-navy" id="acctRole">—</span><span id="acctEmail" dir="ltr"></span></div>
+      </div>
+    </div>
+    <div class="mode-banner" data-mode-banner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg><span data-mode-text>وضع تجريبي محلي: الحساب يُحفظ في هذا المتصفح فقط ولا يُرسل إلى أي سيرفر.</span></div>
+
+    <div class="panel" style="margin-top:14px">
+      <h2 data-en="Your details">بياناتك</h2>
+      <div class="kv"><span class="k" data-en="Name">الاسم</span><span class="v" id="rowName">—</span></div>
+      <div class="kv"><span class="k" data-en="Mobile">الجوال</span><span class="v" id="rowPhone" dir="ltr">—</span></div>
+      <div class="kv"><span class="k" data-en="Email">البريد</span><span class="v" id="rowEmail" dir="ltr">—</span></div>
+      <div class="kv"><span class="k" data-en="Account type">نوع الحساب</span><span class="v" id="rowRole">—</span></div>
+    </div>
+
+    <div class="panel hide" id="storePanel" style="margin-top:14px">
+      <h2 data-en="Your store">متجرك</h2>
+      <div class="kv"><span class="k" data-en="Store">المتجر</span><span class="v" id="rowStore">—</span></div>
+      <div class="kv"><span class="k" data-en="Category">التصنيف</span><span class="v" id="rowStoreCat">—</span></div>
+      <div class="kv"><span class="k" data-en="District">الحي</span><span class="v" id="rowStoreHood">—</span></div>
+      <div class="notice" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg>
+        <span data-en="This store profile is not published. A merchant dashboard (products, prices, offers) needs a backend; until then the Wasla team publishes store pages.">بيانات المتجر غير منشورة. لوحة التاجر (منتجات وأسعار وعروض) تحتاج باك-إند، ولحد ما تشتغل صفحة المتجر تُنشر من فريق وصلة.</span></div>
+      <a class="btn btn-ghost btn-block" style="margin-top:12px" href="/wasla/about.html#merchants"><span data-en="How publishing works">كيف يتم النشر</span></a>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <h2 data-en="Session">الجلسة</h2>
+      <div class="acct-actions">
+        <a class="btn btn-ghost" href="/wasla/favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg><span data-en="Saved items">المفضلة</span></a>
+        <button class="btn btn-ghost" type="button" id="logoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3.5"/><path d="M15 8.5 19 12l-4 3.5"/><path d="M19 12H9.5"/></svg><span data-en="Sign out">تسجيل الخروج</span></button>
+        <button class="btn btn-ghost" type="button" id="deleteBtn" style="color:#B8322A"><span data-en="Delete this account from this browser">حذف الحساب من هذا المتصفح</span></button>
+      </div>
+      <div class="form-msg" id="acctMsg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</main>
+<nav class="tabbar" aria-label="التنقل السفلي"><a href="/wasla/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 8-6.5 8 6.5V20H4Z"/><path d="M9.5 20v-5.5h5V20"/></svg><span data-en="Home">الرئيسية</span></a><a href="/wasla/stores.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9h16v-9"/><path d="M3 10l1.6-5.5h14.8L21 10a3 3 0 0 1-5.4 1.2A3 3 0 0 1 12 12a3 3 0 0 1-3.6-.8A3 3 0 0 1 3 10Z"/><path d="M9.5 19v-4.5h5V19"/></svg><span data-en="Stores">المتاجر</span></a><a href="/wasla/offers.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 3.5H20v7.4l-8.6 8.6a2 2 0 0 1-2.8 0L4 14.9a2 2 0 0 1 0-2.8Z"/><circle cx="16.5" cy="7.5" r="1.2"/></svg><span data-en="Offers">العروض</span></a><a href="/wasla/favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg><span data-en="Saved">المفضلة</span></a><a href="/wasla/account.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg><span data-en="Account">حسابي</span></a></nav>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <div>
+        <div class="footer-brand">
+          <span class="footer-chip"><img src="/wasla/emblem.png" alt="وصلة" width="120" height="56"></span>
+          <span><span class="ar">وصلة</span><br><span class="en">WASLA</span></span>
+        </div>
+        <p class="footer-note" data-en="A directory that brings Hail's stores, products and offers into one place, and connects customers straight to the shop.">دليل يجمع متاجر حائل ومنتجاتها وعروضها في مكان واحد، ويوصّل العميل بالمتجر مباشرة.</p>
+        <p class="footer-note" style="margin-top:8px"><span class="demo-pill">بيانات تجريبية للعرض</span></p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Browse">تصفح</h4>
+        <a href="/wasla/stores.html" data-en="All stores">كل المتاجر</a>
+        <a href="/wasla/offers.html" data-en="Offers">العروض</a>
+        <a href="/wasla/favorites.html" data-en="Saved items">المفضلة</a>
+        <a href="/wasla/about.html" data-en="About Wasla">عن وصلة</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="For merchants">لأصحاب المتاجر</h4>
+        <a href="/wasla/signup.html?role=merchant" data-en="Merchant sign-up">تسجيل تاجر</a>
+        <a href="/wasla/login.html?role=merchant" data-en="Merchant sign-in">دخول التاجر</a>
+        <a href="/wasla/about.html#merchants" data-en="Add your store">أضف متجرك</a>
+        <a href="/wasla/about.html#faq" data-en="FAQ">الأسئلة الشائعة</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Your account">حسابك</h4>
+        <a href="/wasla/login.html" data-en="Sign in">تسجيل الدخول</a>
+        <a href="/wasla/signup.html" data-en="Create an account">حساب جديد</a>
+        <a href="/wasla/account.html" data-en="My account">حسابي</a>
+        <a href="/wasla/about.html#policy" data-en="Listing policy">سياسة الإدراج</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 وصلة — كل الأسواق.. في وصلة واحدة</span>
+      <span data-en="Demo build for Hail · no online payment">نسخة تجريبية لحائل · بدون دفع إلكتروني</span>
+    </div>
+  </div>
+</footer>
+<script src="/wasla/app.js?v=5" defer></script>
+</body>
+</html>
+<script src="/wasla/firebase-config.js?v=5"></script>
+<script src="/wasla/auth.js?v=5"></script>
+<script>
+(function(){
+  var A=window.WASLA_AUTH;
+  var loading=document.getElementById('acctLoading'),out=document.getElementById('acctOut'),box=document.getElementById('acctIn');
+  function isEn(){return document.documentElement.getAttribute('lang')==='en'}
+  function L(ar,en){return isEn()?en:ar}
+  var CATS={"clothing": "ملابس وأزياء", "electronics": "إلكترونيات", "furniture": "أثاث ومفروشات", "food": "مطاعم ومقاهي", "home": "متاجر منزلية"};
+  var CATS_EN={"clothing": "Clothing", "electronics": "Electronics", "furniture": "Furniture", "food": "Food & Cafés", "home": "Home businesses"};
+  var HOODS={"naqra": "النقرة", "barzan": "برزان", "malqa": "الملقا", "jamia": "الجامعيين", "sababa": "صبابة", "khalidiya": "الخالدية", "rawda": "الروضة", "wasita": "الوسيطاء"};
+  var HOODS_EN={"naqra": "Al Naqra", "barzan": "Barzan", "malqa": "Al Malqa", "jamia": "Al Jamia'in", "sababa": "Sababa", "khalidiya": "Al Khalidiya", "rawda": "Al Rawda", "wasita": "Al Wasita"};
+
+  A.ready().then(function(){return A.current()}).then(function(user){
+    loading.classList.add('hide');
+    if(!user){out.classList.remove('hide');return}
+    box.classList.remove('hide');
+    var info=A.modeInfo(), en=isEn();
+    var roleTxt=user.role==='merchant'?L('تاجر','Merchant'):L('عميل','Customer');
+    document.getElementById('acctAvatar').textContent=(user.name||'و').trim().charAt(0);
+    document.getElementById('acctName').textContent=user.name||'—';
+    document.getElementById('acctRole').textContent=roleTxt;
+    document.getElementById('acctEmail').textContent=user.email||'';
+    document.getElementById('rowName').textContent=user.name||'—';
+    document.getElementById('rowPhone').textContent=user.phone||L('غير مسجّل','Not set');
+    document.getElementById('rowEmail').textContent=user.email||'';
+    document.getElementById('rowRole').textContent=roleTxt;
+    var banner=document.querySelector('[data-mode-banner]'), txt=document.querySelector('[data-mode-text]');
+    if(info.mode==='firebase'){
+      banner.classList.add('is-live');
+      txt.textContent=L('متصل: حسابك مسجّل الدخول عبر Firebase لمشروع '+info.projectId+'.','Connected: signed in through Firebase for project '+info.projectId+'.');
+    } else {
+      txt.textContent=L('وضع تجريبي محلي: هذا الحساب محفوظ في متصفحك فقط، ومش على أي سيرفر.','Local demo mode: this account lives in your browser only, not on any server.');
+    }
+    if(user.role==='merchant'&&user.store){
+      document.getElementById('storePanel').classList.remove('hide');
+      document.getElementById('rowStore').textContent=user.store.name||'—';
+      document.getElementById('rowStoreCat').textContent=(en?CATS_EN:CATS)[user.store.cat]||'—';
+      document.getElementById('rowStoreHood').textContent=(en?HOODS_EN:HOODS)[user.store.hood]||'—';
+    }
+    var acctMsg=document.getElementById('acctMsg');
+    document.getElementById('logoutBtn').addEventListener('click',function(){
+      A.signOut().then(function(){location.href='/wasla/'});
+    });
+    document.getElementById('deleteBtn').addEventListener('click',function(){
+      if(info.mode==='firebase'){
+        acctMsg.className='form-msg warn';
+        acctMsg.textContent=L('حذف حساب Firebase يحتاج صلاحية على السيرفر. اخرج من الحساب أو احذفه من إعدادات Firebase.',
+                              'Deleting a Firebase account needs server-side permission. Sign out, or delete it in the Firebase console.');
+        return;
+      }
+      if(!confirm(L('حذف الحساب من هذا المتصفح؟ ما فيه نسخة على أي سيرفر، فالحذف نهائي.','Delete the account from this browser? There is no server copy, so this cannot be undone.'))) return;
+      A.deleteLocalAccount().then(function(){location.reload()});
+    });
+  }).catch(function(){loading.classList.add('hide');out.classList.remove('hide')});
+})();
+</script>
