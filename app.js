@@ -162,7 +162,7 @@
     return mins >= o && mins < c;
   }
   function paintOpen() {
-    var nodes = document.querySelectorAll('[data-hours]');
+    var nodes = document.querySelectorAll('span[data-hours]');
     var en = html.getAttribute('lang') === 'en';
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i];
