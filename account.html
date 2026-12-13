@@ -305,19 +305,20 @@
 
   function renderOrders(){
     var merchant=state.user.role==='merchant';
-    document.getElementById('ordersBody').innerHTML=
-      '<div class="acct-empty big">'+
-      '<div class="empty-ico" style="margin-bottom:10px">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>'+'</div>'+
-      '<h3>'+L('ما فيه طلبات','No orders yet')+'</h3>'+
-      '<p>'+(merchant
-        ? L('في هذه النسخة الطلبات تجيك على واتساب المتجر مباشرة، ووصلة ما تستلم أي طلب أو مبلغ. سجل الطلبات داخل لوحة التاجر يحتاج باك-إند وقاعدة بيانات.','In this version orders come to your store on WhatsApp; Wasla takes no order and no payment. An orders log inside the merchant dashboard needs a backend and a database.')
-        : L('الشراء في وصلة يتم مع المتجر مباشرة على واتساب، فما فيه طلبات محفوظة هنا. تحفظ المنتجات اللي تعجبك في المفضلة وترجع لها.','Buying on Wasla happens with the store on WhatsApp, so there are no orders stored here. Save the products you like in your list.')+'</p>'+
-      '</div>'+
-      '<div class="acct-actions" style="margin-top:14px">'+
-      (merchant
-        ? '<a class="btn btn-ghost" href="/wasla/stores.html">'+L('تصفح المتاجر','Browse stores')+'</a>'
-        : '<a class="btn btn-ghost" href="/wasla/favorites.html">'+L('المفضلة','Saved items')+'</a>')+
-      '<a class="btn btn-ghost" href="/wasla/offers.html">'+L('العروض','Offers')+'</a></div>';
+    var txt = merchant
+      ? L('في هذه النسخة الطلبات تجيك على واتساب المتجر مباشرة، ووصلة ما تستلم أي طلب أو مبلغ. سجل الطلبات داخل لوحة التاجر يحتاج باك-إند وقاعدة بيانات.',
+          'In this version orders come to your store on WhatsApp; Wasla takes no order and no payment. An orders log inside the merchant dashboard needs a backend and a database.')
+      : L('الشراء في وصلة يتم مع المتجر مباشرة على واتساب، فما فيه طلبات محفوظة هنا. احفظ المنتجات اللي تعجبك في المفضلة وترجع لها.',
+          'Buying on Wasla happens with the store on WhatsApp, so there are no orders stored here. Save the products you like in your list.');
+    var icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
+    var links = merchant
+      ? '<a class="btn btn-ghost" href="/wasla/stores.html">'+L('تصفح المتاجر','Browse stores')+'</a>'
+      : '<a class="btn btn-ghost" href="/wasla/favorites.html">'+L('المفضلة','Saved items')+'</a>';
+    links += '<a class="btn btn-ghost" href="/wasla/offers.html">'+L('العروض','Offers')+'</a>';
+    document.getElementById('ordersBody').innerHTML =
+      '<div class="acct-empty big"><div class="empty-ico" style="margin-bottom:10px">'+icon+'</div>'+
+      '<h3>'+L('ما فيه طلبات','No orders yet')+'</h3><p>'+txt+'</p></div>'+
+      '<div class="acct-actions" style="margin-top:14px">'+links+'</div>';
   }
 
   function render(){
