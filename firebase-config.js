@@ -1,20 +1,17 @@
-/* WASLA — إعدادات Firebase
+/* WASLA — إعدادات Firebase (مشروع wasla-3f223)
  *
- * لتشغيل الحسابات على سيرفر حقيقي:
- *   1) أنشئ مشروع في https://console.firebase.google.com
- *   2) Authentication → Sign-in method → فعّل Email/Password
- *   3) Authentication → Settings → Authorized domains → أضف elsayed1334.github.io
- *   4) Project settings → Your apps → Web app → انسخ قيم firebaseConfig هنا
- *   5) (للتجار) Firestore Database → أنشئ قاعدة → أضف القواعد المناسبة لمجموعة merchants
+ * المشروع: https://console.firebase.google.com/project/wasla-3f223
+ * - Authentication: Email/Password مفعّل
+ * - Authorized domains: elsayed1334.github.io مضاف
  *
- * طالما القيم فاضية، الموقع يشتغل في «وضع تجريبي محلي»:
- * الحساب يُحفظ في متصفح الزائر فقط، ولا يُرسل لأي سيرفر.
+ * القيم دي مفاتيح عامة للعميل (بتتشاف في أي موقع Firebase) ومش أسرار.
+ * ما تحط هنا أي Service Account key أو أي مفتاح سيرفر.
  */
 window.WASLA_FIREBASE = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyBFd5blSPzbMfhfPRmxbSDQVLevmJ2-BjA",
+  authDomain: "wasla-3f223.firebaseapp.com",
+  projectId: "wasla-3f223",
+  storageBucket: "wasla-3f223.firebasestorage.app",
+  messagingSenderId: "300852852887",
+  appId: "1:300852852887:web:20f7ef6b2859644bf5d1d2"
 };
