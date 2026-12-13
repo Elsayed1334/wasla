@@ -250,7 +250,7 @@ html[dir="ltr"] .link-more:hover svg{transform:translateX(3px)}
   background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.16) 1px,transparent 0);
   background-size:14px 14px;opacity:.55
 }
-.store-cover[data-tint="gold"]{background:linear-gradient(120deg,#2A1F07,#7A5A16)}
+.store-cover[data-tint="gold"]{background:linear-gradient(120deg,#3D2A06,#A87C1E)}
 .store-cover[data-tint="teal"]{background:linear-gradient(120deg,#07282A,#0F5B57)}
 .store-cover[data-tint="plum"]{background:linear-gradient(120deg,#2A0F33,#5E2360)}
 .store-cover[data-tint="slate"]{background:linear-gradient(120deg,#141C2B,#33415A)}
@@ -391,6 +391,10 @@ html[dir="ltr"] .link-more:hover svg{transform:translateX(3px)}
 .store-hero .meta span{display:inline-flex;align-items:center;gap:5px}
 .store-hero .meta svg{width:14px;height:14px;opacity:.85}
 .hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative}
+.hero-actions .btn{flex:1 1 auto;min-width:0}
+.hero-actions-2{margin-top:8px;gap:8px}
+.hero-actions-2 .btn{flex:1 1 0;height:36px;font-size:13px;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);color:#fff}
+.hero-actions-2 .btn:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.34)}
 .panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:16px}
 .panel h2{font-size:17px;margin-bottom:10px}
 .kv{display:flex;gap:10px;font-size:13.5px;padding-block:7px;border-bottom:1px dashed var(--line-2)}

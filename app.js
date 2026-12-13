@@ -7,7 +7,7 @@
 
   /* ---------- language ---------- */
   var EN = {
-    'search.ph': 'Search for a store or a product…',
+    'search.ph': 'Search stores or products…',
     'nav.home': 'Home', 'nav.stores': 'Stores', 'nav.offers': 'Offers', 'nav.favs': 'Saved',
     'btn.save': 'Save', 'btn.saved': 'Saved', 'btn.share': 'Share', 'btn.directions': 'Directions',
     'btn.whatsapp': 'WhatsApp', 'btn.call': 'Call',
@@ -131,7 +131,7 @@
     if (navigator.share) {
       navigator.share({ title: document.title, url: url }).catch(function () {});
     } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(url).then(function () { toast(EN['toast.copied']); });
+      navigator.clipboard.writeText(url).then(function () { toast(html.getAttribute('lang') === 'en' ? 'Link copied' : 'تم نسخ الرابط'); });
     }
   });
 
