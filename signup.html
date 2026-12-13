@@ -256,7 +256,7 @@
         email=document.getElementById('email').value.trim(), p1=pw.value, p2=document.getElementById('password2').value,
         terms=document.getElementById('terms').checked, ok=true;
     if(name.length<3){setErr('name',L('اكتب الاسم كامل (3 أحرف على الأقل).','Enter your full name.'));ok=false}
-    if(!/^0?5\d8$/.test(phone.replace(/[^\d]/g,''))){setErr('phone',L('رقم جوال سعودي يبدأ بـ 05 و10 أرقام.','A Saudi mobile starting with 05, 10 digits.'));ok=false}
+    if(!/^0?5\d{8}$/.test(phone.replace(/[^\d]/g,''))){setErr('phone',L('رقم جوال سعودي يبدأ بـ 05 و10 أرقام.','A Saudi mobile starting with 05, 10 digits.'));ok=false}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){setErr('email',L('اكتب بريد إلكتروني صحيح.','Enter a valid email.'));ok=false}
     if(p1.length<8||!/[a-zA-Z]/.test(p1)||!/\d/.test(p1)){setErr('password',L('8 أحرف على الأقل وفيها حرف ورقم.','At least 8 characters with a letter and a number.'));ok=false}
     if(p1!==p2){setErr('password2',L('كلمتا المرور غير متطابقتين.','Passwords do not match.'));ok=false}
