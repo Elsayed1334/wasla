@@ -381,9 +381,9 @@ html[dir="ltr"] .link-more:hover svg{transform:translateX(3px)}
   background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.18) 1px,transparent 0);
   background-size:16px 16px
 }
-.store-hero-in{position:relative;display:flex;gap:16px;align-items:center}
+.store-hero-in{position:relative;display:flex;gap:14px;align-items:flex-start}
 .store-logo-lg{
-  width:76px;height:76px;border-radius:20px;background:#fff;flex:0 0 auto;display:grid;place-items:center;
+  margin-top:4px;width:76px;height:76px;border-radius:20px;background:#fff;flex:0 0 auto;display:grid;place-items:center;
   font-family:var(--font-head);font-weight:800;font-size:27px;color:var(--navy);box-shadow:var(--sh-2)
 }
 .store-hero h1{font-size:clamp(21px,3.6vw,30px);color:#fff}
