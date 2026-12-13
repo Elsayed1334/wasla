@@ -203,7 +203,7 @@
       ctx = { fs: FS, db: FS.getFirestore(app), auth: AU.getAuth(app) };
       var snap = await FS.getDocs(FS.collection(ctx.db, "plans"));
       var plans = snap.docs.map(function(d){ var o = d.data(); o.id = d.id; return o; })
-        .filter(function(p){ return p.active !== false; })
+        .filter(function(p){ return p.active !== false && String(p.id).charAt(0) !== "_"; })
         .sort(function(a,b){ return (a.order||0) - (b.order||0); });
       render(plans);
     }catch(e){
