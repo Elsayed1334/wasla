@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حسابي — وصلة</title>
-<meta name="description" content="حسابك في وصلة: بياناتك ومتجرك ومحفوظاتك.">
+<meta name="description" content="حسابك في وصلة: متجرك، منتجاتك، طلباتك وبياناتك.">
 <link rel="canonical" href="https://elsayed1334.github.io/wasla/account.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="وصلة | WASLA">
 <meta property="og:title" content="حسابي — وصلة">
-<meta property="og:description" content="حسابك في وصلة: بياناتك ومتجرك ومحفوظاتك.">
+<meta property="og:description" content="حسابك في وصلة: متجرك، منتجاتك، طلباتك وبياناتك.">
 <meta property="og:image" content="https://elsayed1334.github.io/wasla/logo-full.jpg">
 <meta property="og:url" content="https://elsayed1334.github.io/wasla/account.html">
 <meta name="theme-color" content="#0E2A5A">
@@ -52,7 +52,7 @@
     <div class="empty">
       <div class="empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></div>
       <h3 data-en="You are not signed in">ما أنت مسجّل دخول</h3>
-      <p data-en="Sign in or create an account to keep your stores and offers in one place.">ادخل أو أنشئ حساب عشان تحفظ متاجرك وعروضك في مكان واحد.</p>
+      <p data-en="Sign in or create an account to keep your stores, your offers and your store page in one place.">ادخل أو أنشئ حساب عشان تحفظ متاجرك وعروضك وصفحة متجرك في مكان واحد.</p>
       <div class="empty-actions">
         <a class="btn btn-gold" href="/wasla/login.html" data-en="Sign in">دخول</a>
         <a class="btn btn-ghost" href="/wasla/signup.html" data-en="Create an account">حساب جديد</a>
@@ -72,33 +72,115 @@
     </div>
     <div class="mode-banner" data-mode-banner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg><span data-mode-text>وضع تجريبي محلي: الحساب يُحفظ في هذا المتصفح فقط ولا يُرسل إلى أي سيرفر.</span></div>
 
-    <div class="panel" style="margin-top:14px">
-      <h2 data-en="Your details">بياناتك</h2>
-      <div class="kv"><span class="k" data-en="Name">الاسم</span><span class="v" id="rowName">—</span></div>
-      <div class="kv"><span class="k" data-en="Mobile">الجوال</span><span class="v" id="rowPhone" dir="ltr">—</span></div>
-      <div class="kv"><span class="k" data-en="Email">البريد</span><span class="v" id="rowEmail" dir="ltr">—</span></div>
-      <div class="kv"><span class="k" data-en="Account type">نوع الحساب</span><span class="v" id="rowRole">—</span></div>
-    </div>
+    <div class="seg acct-tabs" id="acctTabs" role="tablist" aria-label="أقسام الحساب"></div>
 
-    <div class="panel hide" id="storePanel" style="margin-top:14px">
-      <h2 data-en="Your store">متجرك</h2>
-      <div class="kv"><span class="k" data-en="Store">المتجر</span><span class="v" id="rowStore">—</span></div>
-      <div class="kv"><span class="k" data-en="Category">التصنيف</span><span class="v" id="rowStoreCat">—</span></div>
-      <div class="kv"><span class="k" data-en="District">الحي</span><span class="v" id="rowStoreHood">—</span></div>
-      <div class="notice" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg>
-        <span data-en="This store profile is not published. A merchant dashboard (products, prices, offers) needs a backend; until then the Wasla team publishes store pages.">بيانات المتجر غير منشورة. لوحة التاجر (منتجات وأسعار وعروض) تحتاج باك-إند، ولحد ما تشتغل صفحة المتجر تُنشر من فريق وصلة.</span></div>
-      <a class="btn btn-ghost btn-block" style="margin-top:12px" href="/wasla/about.html#merchants"><span data-en="How publishing works">كيف يتم النشر</span></a>
-    </div>
-
-    <div class="panel" style="margin-top:14px">
-      <h2 data-en="Session">الجلسة</h2>
-      <div class="acct-actions">
-        <a class="btn btn-ghost" href="/wasla/favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg><span data-en="Saved items">المفضلة</span></a>
-        <button class="btn btn-ghost" type="button" id="logoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3.5"/><path d="M15 8.5 19 12l-4 3.5"/><path d="M19 12H9.5"/></svg><span data-en="Sign out">تسجيل الخروج</span></button>
-        <button class="btn btn-ghost" type="button" id="deleteBtn" style="color:#B8322A"><span data-en="Delete this account from this browser">حذف الحساب من هذا المتصفح</span></button>
+    <section class="acct-panel" data-panel="profile">
+      <div class="panel">
+        <h2 data-en="Your details">بياناتك</h2>
+        <div class="kv"><span class="k" data-en="Name">الاسم</span><span class="v" id="rowName">—</span></div>
+        <div class="kv"><span class="k" data-en="Mobile">الجوال</span><span class="v" id="rowPhone" dir="ltr">—</span></div>
+        <div class="kv"><span class="k" data-en="Email">البريد</span><span class="v" id="rowEmail" dir="ltr">—</span></div>
+        <div class="kv"><span class="k" data-en="Account type">نوع الحساب</span><span class="v" id="rowRole">—</span></div>
       </div>
-      <div class="form-msg" id="acctMsg" role="status" aria-live="polite"></div>
-    </div>
+      <div class="panel" style="margin-top:14px">
+        <h2 data-en="Session">الجلسة</h2>
+        <div class="acct-actions">
+          <a class="btn btn-ghost" href="/wasla/favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg><span data-en="Saved items">المفضلة</span></a>
+          <button class="btn btn-ghost" type="button" id="logoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3.5"/><path d="M15 8.5 19 12l-4 3.5"/><path d="M19 12H9.5"/></svg><span data-en="Sign out">تسجيل الخروج</span></button>
+          <button class="btn btn-ghost" type="button" id="deleteBtn" style="color:#B8322A"><span data-en="Delete this account from this browser">حذف الحساب من هذا المتصفح</span></button>
+        </div>
+        <div class="form-msg" id="acctMsg" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="acct-panel hide" data-panel="store">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 data-en="My store">متجري</h2>
+          <span class="badge badge-off" data-en="Not published">غير منشور</span>
+        </div>
+        <div class="field">
+          <label for="msName" data-en="Store name">اسم المتجر</label>
+          <div class="input-wrap"><span class="in-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9h16v-9"/><path d="M3 10l1.6-5.5h14.8L21 10a3 3 0 0 1-5.4 1.2A3 3 0 0 1 12 12a3 3 0 0 1-3.6-.8A3 3 0 0 1 3 10Z"/><path d="M9.5 19v-4.5h5V19"/></svg></span>
+            <input class="input" id="msName" type="text" placeholder="اسم متجرك">
+          </div>
+          <span class="field-err" data-err="msName"></span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="msCat" data-en="Category">التصنيف</label>
+            <div class="input-wrap"><span class="in-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>
+              <select class="input" id="msCat"><option value="clothing">ملابس وأزياء</option><option value="electronics">إلكترونيات</option><option value="furniture">أثاث ومفروشات</option><option value="food">مطاعم ومقاهي</option><option value="home">متاجر منزلية</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="msHood" data-en="District">الحي</label>
+            <div class="input-wrap"><span class="in-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+              <select class="input" id="msHood"><option value="naqra">النقرة</option><option value="barzan">برزان</option><option value="malqa">الملقا</option><option value="jamia">الجامعيين</option><option value="sababa">صبابة</option><option value="khalidiya">الخالدية</option><option value="rawda">الروضة</option><option value="wasita">الوسيطاء</option></select>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="msPhone" data-en="WhatsApp number">رقم الواتساب</label>
+          <div class="input-wrap"><span class="in-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.4 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg></span>
+            <input class="input" id="msPhone" type="tel" inputmode="tel" dir="ltr" placeholder="05XXXXXXXX">
+          </div>
+          <span class="field-err" data-err="msPhone"></span>
+        </div>
+        <button class="btn btn-gold btn-block" type="button" id="saveStore"><span data-en="Save the store details">حفظ بيانات المتجر</span></button>
+        <div class="form-msg" id="storeMsg" role="status" aria-live="polite"></div>
+        <div class="notice" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg>
+          <span data-en="These details are stored in this browser only and are not published. Publishing a store page is done by the Wasla team until the merchant dashboard runs on a server.">هذه البيانات محفوظة في متصفحك فقط وغير منشورة. نشر صفحة المتجر يتم من فريق وصلة لحد ما لوحة التاجر تشتغل على سيرفر.</span></div>
+        <a class="btn btn-ghost btn-block" style="margin-top:10px" href="/wasla/about.html#merchants"><span data-en="How publishing works">كيف يتم النشر</span></a>
+      </div>
+    </section>
+
+    <section class="acct-panel hide" data-panel="products">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 data-en="My products">منتجاتي</h2>
+          <span class="badge badge-navy" id="prodCount">0</span>
+        </div>
+        <div class="field">
+          <label for="pName" data-en="Product name">اسم المنتج</label>
+          <div class="input-wrap"><span class="in-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+            <input class="input" id="pName" type="text" placeholder="مثال: عباية سادة بقماش الكريب">
+          </div>
+          <span class="field-err" data-err="pName"></span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="pPrice" data-en="Price (SAR)">السعر (ر.س)</label>
+            <div class="input-wrap"><span class="in-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 3.5H20v7.4l-8.6 8.6a2 2 0 0 1-2.8 0L4 14.9a2 2 0 0 1 0-2.8Z"/><circle cx="16.5" cy="7.5" r="1.2"/></svg></span>
+              <input class="input" id="pPrice" type="number" inputmode="numeric" min="1" placeholder="320">
+            </div>
+            <span class="field-err" data-err="pPrice"></span>
+          </div>
+          <div class="field">
+            <label for="pAvail" data-en="Availability">التوفر</label>
+            <div class="input-wrap"><span class="in-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
+              <select class="input" id="pAvail">
+                <option value="in" data-en="In stock">متوفر</option>
+                <option value="order" data-en="Made to order">بالطلب</option>
+                <option value="out" data-en="Sold out">غير متوفر</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-block" type="button" id="addProd"><span data-en="Add the product">أضف المنتج</span></button>
+        <div class="form-msg" id="prodMsg" role="status" aria-live="polite"></div>
+        <div id="prodList" class="acct-list"></div>
+        <div class="notice" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg>
+          <span data-en="Products you add here are saved in this browser only and are not published on the site. Publishing needs the merchant dashboard connected to a database.">المنتجات اللي تضيفها هنا محفوظة في متصفحك فقط ومش منشورة على الموقع. النشر يحتاج لوحة تاجر مربوطة بقاعدة بيانات.</span></div>
+      </div>
+    </section>
+
+    <section class="acct-panel hide" data-panel="orders">
+      <div class="panel">
+        <h2 data-en="Orders">الطلبات</h2>
+        <div id="ordersBody"></div>
+      </div>
+    </section>
   </div>
 </main>
 <nav class="tabbar" aria-label="التنقل السفلي"><a href="/wasla/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 8-6.5 8 6.5V20H4Z"/><path d="M9.5 20v-5.5h5V20"/></svg><span data-en="Home">الرئيسية</span></a><a href="/wasla/stores.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9h16v-9"/><path d="M3 10l1.6-5.5h14.8L21 10a3 3 0 0 1-5.4 1.2A3 3 0 0 1 12 12a3 3 0 0 1-3.6-.8A3 3 0 0 1 3 10Z"/><path d="M9.5 19v-4.5h5V19"/></svg><span data-en="Stores">المتاجر</span></a><a href="/wasla/offers.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 3.5H20v7.4l-8.6 8.6a2 2 0 0 1-2.8 0L4 14.9a2 2 0 0 1 0-2.8Z"/><circle cx="16.5" cy="7.5" r="1.2"/></svg><span data-en="Offers">العروض</span></a><a href="/wasla/favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg><span data-en="Saved">المفضلة</span></a><a href="/wasla/account.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg><span data-en="Account">حسابي</span></a></nav>
@@ -150,52 +232,173 @@
 (function(){
   var A=window.WASLA_AUTH;
   var loading=document.getElementById('acctLoading'),out=document.getElementById('acctOut'),box=document.getElementById('acctIn');
-  function isEn(){return document.documentElement.getAttribute('lang')==='en'}
-  function L(ar,en){return isEn()?en:ar}
+  var tabsEl=document.getElementById('acctTabs');
   var CATS={"clothing": "ملابس وأزياء", "electronics": "إلكترونيات", "furniture": "أثاث ومفروشات", "food": "مطاعم ومقاهي", "home": "متاجر منزلية"};
   var CATS_EN={"clothing": "Clothing", "electronics": "Electronics", "furniture": "Furniture", "food": "Food & Cafés", "home": "Home businesses"};
   var HOODS={"naqra": "النقرة", "barzan": "برزان", "malqa": "الملقا", "jamia": "الجامعيين", "sababa": "صبابة", "khalidiya": "الخالدية", "rawda": "الروضة", "wasita": "الوسيطاء"};
   var HOODS_EN={"naqra": "Al Naqra", "barzan": "Barzan", "malqa": "Al Malqa", "jamia": "Al Jamia'in", "sababa": "Sababa", "khalidiya": "Al Khalidiya", "rawda": "Al Rawda", "wasita": "Al Wasita"};
+  var AVAIL={in:['متوفر','In stock'],order:['بالطلب','Made to order'],out:['غير متوفر','Sold out']};
+  var state={user:null,tab:'profile',m:null};
+
+  function isEn(){return document.documentElement.getAttribute('lang')==='en'}
+  function L(ar,en){return isEn()?en:ar}
+  function mkey(u){return 'wasla_merchant_v1_'+u.uid}
+  function loadM(u){
+    var raw=null;
+    try{raw=JSON.parse(localStorage.getItem(mkey(u)))}catch(e){}
+    if(!raw) raw={store:u.store||{name:'',cat:'clothing',hood:'naqra',phone:u.phone||''},products:[]};
+    if(!raw.store) raw.store={name:'',cat:'clothing',hood:'naqra',phone:u.phone||''};
+    if(!raw.products) raw.products=[];
+    return raw;
+  }
+  function saveM(){try{localStorage.setItem(mkey(state.user),JSON.stringify(state.m))}catch(e){}}
+  function showMsg(id,txt,kind){
+    var el=document.getElementById(id);if(!el)return;
+    el.textContent=txt||'';el.className='form-msg '+(kind||'');el.style.display=txt?'block':'none';
+  }
+
+  var TABS={
+    merchant:[['store',['متجري','My store']],['products',['منتجاتي','My products']],['orders',['الطلبات','Orders']],['profile',['بياناتي','My details']]],
+    customer:[['profile',['بياناتي','My details']],['orders',['طلباتي','My orders']]]
+  };
+
+  function renderTabs(){
+    var list=TABS[state.user.role==='merchant'?'merchant':'customer'];
+    tabsEl.innerHTML=list.map(function(t){
+      return '<button type="button" role="tab" data-tab="'+t[0]+'" aria-selected="'+(state.tab===t[0]?'true':'false')+'">'+L(t[1][0],t[1][1])+'</button>';
+    }).join('');
+    document.querySelectorAll('.acct-panel').forEach(function(p){
+      p.classList.toggle('hide',p.getAttribute('data-panel')!==state.tab);
+    });
+  }
+
+  function renderStore(){
+    var s=state.m.store||{};
+    document.getElementById('msName').value=s.name||'';
+    document.getElementById('msCat').value=s.cat||'clothing';
+    document.getElementById('msHood').value=s.hood||'naqra';
+    document.getElementById('msPhone').value=s.phone||'';
+  }
+
+  function renderProducts(){
+    var ps=state.m.products||[];
+    document.getElementById('prodCount').textContent=ps.length;
+    var list=document.getElementById('prodList');
+    if(!ps.length){
+      list.innerHTML='<div class="acct-empty">'+L('ما أضفت منتجات بعد. أضف أول منتج من فوق.','No products yet. Add your first one above.')+'</div>';
+      return;
+    }
+    list.innerHTML=ps.map(function(p,i){
+      var av=AVAIL[p.avail]||AVAIL['in'];
+      return '<div class="acct-row"><div class="acct-row-main"><b>'+p.name.replace(/</g,'&lt;')+'</b>'+
+        '<span class="acct-row-meta"><b>'+(p.price||0)+'</b> '+L('ر.س','SAR')+' · '+(isEn()?av[1]:av[0])+' · '+L('غير منشور','Not published')+'</span></div>'+
+        '<button class="icon-btn del" type="button" data-del="'+i+'" aria-label="'+L('حذف','Delete')+'">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 7h14M9.5 7V5.5h5V7M7 7l1 12.5h8L17 7"/></svg>'+'</button></div>';
+    }).join('');
+    list.querySelectorAll('[data-del]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var i=+b.getAttribute('data-del');
+        state.m.products.splice(i,1);saveM();renderProducts();
+        showMsg('prodMsg',L('تم حذف المنتج من قائمتك المحلية.','Product removed from your local list.'),'warn');
+      });
+    });
+  }
+
+  function renderOrders(){
+    var merchant=state.user.role==='merchant';
+    document.getElementById('ordersBody').innerHTML=
+      '<div class="acct-empty big">'+
+      '<div class="empty-ico" style="margin-bottom:10px">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>'+'</div>'+
+      '<h3>'+L('ما فيه طلبات','No orders yet')+'</h3>'+
+      '<p>'+(merchant
+        ? L('في هذه النسخة الطلبات تجيك على واتساب المتجر مباشرة، ووصلة ما تستلم أي طلب أو مبلغ. سجل الطلبات داخل لوحة التاجر يحتاج باك-إند وقاعدة بيانات.','In this version orders come to your store on WhatsApp; Wasla takes no order and no payment. An orders log inside the merchant dashboard needs a backend and a database.')
+        : L('الشراء في وصلة يتم مع المتجر مباشرة على واتساب، فما فيه طلبات محفوظة هنا. تحفظ المنتجات اللي تعجبك في المفضلة وترجع لها.','Buying on Wasla happens with the store on WhatsApp, so there are no orders stored here. Save the products you like in your list.')+'</p>'+
+      '</div>'+
+      '<div class="acct-actions" style="margin-top:14px">'+
+      (merchant
+        ? '<a class="btn btn-ghost" href="/wasla/stores.html">'+L('تصفح المتاجر','Browse stores')+'</a>'
+        : '<a class="btn btn-ghost" href="/wasla/favorites.html">'+L('المفضلة','Saved items')+'</a>')+
+      '<a class="btn btn-ghost" href="/wasla/offers.html">'+L('العروض','Offers')+'</a></div>';
+  }
+
+  function render(){
+    var u=state.user,en=isEn();
+    var roleTxt=u.role==='merchant'?L('تاجر','Merchant'):L('عميل','Customer');
+    document.getElementById('acctAvatar').textContent=(u.name||'و').trim().charAt(0);
+    document.getElementById('acctName').textContent=u.name||'—';
+    document.getElementById('acctRole').textContent=roleTxt;
+    document.getElementById('acctEmail').textContent=u.email||'';
+    document.getElementById('rowName').textContent=u.name||'—';
+    document.getElementById('rowPhone').textContent=u.phone||L('غير مسجّل','Not set');
+    document.getElementById('rowEmail').textContent=u.email||'';
+    document.getElementById('rowRole').textContent=roleTxt;
+    renderTabs();
+    if(u.role==='merchant'){renderStore();renderProducts();}
+    renderOrders();
+  }
 
   A.ready().then(function(){return A.current()}).then(function(user){
     loading.classList.add('hide');
     if(!user){out.classList.remove('hide');return}
     box.classList.remove('hide');
-    var info=A.modeInfo(), en=isEn();
-    var roleTxt=user.role==='merchant'?L('تاجر','Merchant'):L('عميل','Customer');
-    document.getElementById('acctAvatar').textContent=(user.name||'و').trim().charAt(0);
-    document.getElementById('acctName').textContent=user.name||'—';
-    document.getElementById('acctRole').textContent=roleTxt;
-    document.getElementById('acctEmail').textContent=user.email||'';
-    document.getElementById('rowName').textContent=user.name||'—';
-    document.getElementById('rowPhone').textContent=user.phone||L('غير مسجّل','Not set');
-    document.getElementById('rowEmail').textContent=user.email||'';
-    document.getElementById('rowRole').textContent=roleTxt;
+    state.user=user;
+    state.m=loadM(user);
+    state.tab=(user.role==='merchant')?'store':'profile';
+    var info=A.modeInfo();
     var banner=document.querySelector('[data-mode-banner]'), txt=document.querySelector('[data-mode-text]');
     if(info.mode==='firebase'){
       banner.classList.add('is-live');
       txt.textContent=L('متصل: حسابك مسجّل الدخول عبر Firebase لمشروع '+info.projectId+'.','Connected: signed in through Firebase for project '+info.projectId+'.');
     } else {
-      txt.textContent=L('وضع تجريبي محلي: هذا الحساب محفوظ في متصفحك فقط، ومش على أي سيرفر.','Local demo mode: this account lives in your browser only, not on any server.');
+      txt.textContent=L('وضع تجريبي محلي: هذا الحساب وبيانات متجرك محفوظة في متصفحك فقط، ومش على أي سيرفر.','Local demo mode: this account and your store data live in your browser only, not on any server.');
     }
-    if(user.role==='merchant'&&user.store){
-      document.getElementById('storePanel').classList.remove('hide');
-      document.getElementById('rowStore').textContent=user.store.name||'—';
-      document.getElementById('rowStoreCat').textContent=(en?CATS_EN:CATS)[user.store.cat]||'—';
-      document.getElementById('rowStoreHood').textContent=(en?HOODS_EN:HOODS)[user.store.hood]||'—';
-    }
+    render();
+
+    tabsEl.addEventListener('click',function(e){
+      var b=e.target.closest('[data-tab]');if(!b)return;
+      state.tab=b.getAttribute('data-tab');render();
+    });
+    document.addEventListener('wasla:lang',function(){if(state.user)render()});
+
+    document.getElementById('saveStore').addEventListener('click',function(){
+      var n=document.getElementById('msName').value.trim(),ph=document.getElementById('msPhone').value.trim();
+      document.querySelectorAll('[data-err]').forEach(function(e){e.textContent=''});
+      var ok=true;
+      if(n.length<3){document.querySelector('[data-err="msName"]').textContent=L('اكتب اسم المتجر.','Enter the store name.');ok=false}
+      if(!/^0?5\d{8}$/.test(ph.replace(/[^\d]/g,''))){document.querySelector('[data-err="msPhone"]').textContent=L('رقم جوال سعودي يبدأ بـ 05.','A Saudi mobile starting with 05.');ok=false}
+      if(!ok)return;
+      state.m.store={name:n,cat:document.getElementById('msCat').value,hood:document.getElementById('msHood').value,phone:ph};
+      saveM();
+      showMsg('storeMsg',L('انحفظت بيانات المتجر في هذا المتصفح. ما اننشرت على الموقع — النشر من فريق وصلة.','Store details saved in this browser. Nothing was published — publishing is done by the Wasla team.'),'warn');
+    });
+
+    document.getElementById('addProd').addEventListener('click',function(){
+      var n=document.getElementById('pName').value.trim(),p=+document.getElementById('pPrice').value;
+      document.querySelector('[data-err="pName"]').textContent='';
+      document.querySelector('[data-err="pPrice"]').textContent='';
+      var ok=true;
+      if(n.length<2){document.querySelector('[data-err="pName"]').textContent=L('اكتب اسم المنتج.','Enter the product name.');ok=false}
+      if(!p||p<=0){document.querySelector('[data-err="pPrice"]').textContent=L('اكتب سعر صحيح بالريال.','Enter a valid price in SAR.');ok=false}
+      if(!ok)return;
+      state.m.products.unshift({name:n,price:p,avail:document.getElementById('pAvail').value,added:new Date().toISOString()});
+      saveM();
+      document.getElementById('pName').value='';document.getElementById('pPrice').value='';
+      renderProducts();
+      showMsg('prodMsg',L('انضاف المنتج لقائمتك المحلية. غير منشور على الموقع.','Product added to your local list. Not published on the site.'),'warn');
+    });
+
     var acctMsg=document.getElementById('acctMsg');
     document.getElementById('logoutBtn').addEventListener('click',function(){
       A.signOut().then(function(){location.href='/wasla/'});
     });
     document.getElementById('deleteBtn').addEventListener('click',function(){
-      if(info.mode==='firebase'){
+      if(A.modeInfo().mode==='firebase'){
         acctMsg.className='form-msg warn';
         acctMsg.textContent=L('حذف حساب Firebase يحتاج صلاحية على السيرفر. اخرج من الحساب أو احذفه من إعدادات Firebase.',
                               'Deleting a Firebase account needs server-side permission. Sign out, or delete it in the Firebase console.');
         return;
       }
-      if(!confirm(L('حذف الحساب من هذا المتصفح؟ ما فيه نسخة على أي سيرفر، فالحذف نهائي.','Delete the account from this browser? There is no server copy, so this cannot be undone.'))) return;
+      if(!confirm(L('حذف الحساب وبيانات المتجر من هذا المتصفح؟ ما فيه نسخة على أي سيرفر، فالحذف نهائي.','Delete the account and store data from this browser? There is no server copy, so this cannot be undone.'))) return;
+      try{localStorage.removeItem(mkey(state.user))}catch(e){}
       A.deleteLocalAccount().then(function(){location.reload()});
     });
   }).catch(function(){loading.classList.add('hide');out.classList.remove('hide')});

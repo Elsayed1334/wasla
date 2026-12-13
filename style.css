@@ -671,3 +671,27 @@ select.input{padding-inline-start:40px;cursor:pointer}
 .acct-actions{display:flex;flex-wrap:wrap;gap:8px}
 .acct-actions .btn{height:40px;font-size:13px}
 .empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+/* ---------- account panels ---------- */
+.acct-tabs{grid-template-columns:repeat(auto-fit,minmax(0,1fr));margin-top:14px}
+.acct-panel{margin-top:14px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.panel-head h2{margin-bottom:0}
+.acct-list{display:grid;gap:8px;margin-top:12px}
+.acct-row{
+  display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;background:#fff
+}
+.acct-row-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.acct-row-main b{font-family:var(--font-head);font-size:14px;font-weight:700;line-height:1.4}
+.acct-row-meta{font-size:11.5px;color:var(--muted)}
+.acct-row-meta b{font-family:var(--font-head);color:var(--navy-900)}
+.acct-row .icon-btn{color:var(--muted-2);width:34px;height:34px}
+.acct-row .icon-btn:hover{color:#B8322A;background:var(--sale-50)}
+.acct-empty{
+  border:1px dashed #D7DFEC;border-radius:12px;padding:16px;text-align:center;
+  font-size:12.5px;color:var(--muted);line-height:1.7;background:#FBFCFE
+}
+.acct-empty.big{padding:24px 16px}
+.acct-empty h3{font-family:var(--font-head);font-size:15.5px;color:var(--ink);margin-bottom:4px}
+.acct-empty p{font-size:12.5px;color:var(--muted);max-width:46ch;margin-inline:auto}
