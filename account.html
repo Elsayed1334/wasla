@@ -248,6 +248,7 @@
     try{raw=JSON.parse(localStorage.getItem(mkey(u)))}catch(e){}
     if(!raw) raw={store:u.store||{name:'',cat:'clothing',hood:'naqra',phone:u.phone||''},products:[]};
     if(!raw.store) raw.store={name:'',cat:'clothing',hood:'naqra',phone:u.phone||''};
+    if(!raw.store.phone) raw.store.phone=u.phone||'';
     if(!raw.products) raw.products=[];
     return raw;
   }

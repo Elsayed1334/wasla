@@ -595,11 +595,11 @@ html[dir="ltr"] .link-more:hover svg{transform:translateX(3px)}
 .mode-banner.is-live{background:var(--ok-50);border-color:#BFE3D2;color:#0B5B41}
 .mode-banner.is-live svg{color:var(--ok)}
 .seg{
-  display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border:1px solid var(--line);
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#E9EEF7;border:1px solid var(--line);
   border-radius:13px;padding:4px;margin-top:16px
 }
 .seg button{height:38px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted);transition:.15s}
-.seg button[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:var(--sh-1)}
+.seg button[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(16,32,64,.10),0 0 0 1px rgba(16,32,64,.05)}
 .role-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .role-card{
   text-align:start;border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff;
