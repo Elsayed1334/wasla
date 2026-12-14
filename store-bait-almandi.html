@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/wasla/style.css?v=9">
+<link rel="stylesheet" href="/wasla/style.css?v=10">
 <script src="/wasla/firebase-config.js"></script>
 <script defer src="/wasla/ads.js"></script>
 <script defer src="/wasla/overrides.js?v=2"></script>
@@ -336,6 +336,41 @@
     });
   }
   main().catch(function(){});
+})();
+</script>
+  <section class="section" id="share">
+  <div class="section-head"><div><h2 data-en="Store link and QR">رابط المتجر و QR</h2>
+    <p data-en="Share the store link, or scan the code with a phone camera.">شارك رابط المتجر مع اللي تعرفه، أو امسح الكود بكاميرا الجوال.</p></div></div>
+  <div class="share-box">
+    <div class="share-qr">
+      <img src="/wasla/qr-bait-almandi.svg" alt="QR — مطعم بيت المندي" width="152" height="152" loading="lazy">
+      <a class="share-dl" href="/wasla/qr-bait-almandi.svg" download="wasla-bait-almandi-qr.svg" data-en="Download the code">تحميل الكود</a>
+    </div>
+    <div class="share-side">
+      <span class="share-lbl" data-en="Store link">رابط المتجر</span>
+      <div class="share-url">
+        <input id="shareUrl" readonly value="https://elsayed1334.github.io/wasla/store-bait-almandi.html" dir="ltr" aria-label="رابط المتجر">
+        <button id="shareCopy" class="btn btn-ghost" type="button" data-en="Copy">نسخ</button>
+      </div>
+      <div class="share-actions">
+        <a class="btn btn-wa" href="https://wa.me/?text=%D9%85%D8%AA%D8%AC%D8%B1%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%AF%D9%8A%20%D8%B9%D9%84%D9%89%20%D9%88%D8%B5%D9%84%D8%A9%20%E2%80%94%20%D8%AD%D8%A7%D8%A6%D9%84%3A%0Ahttps%3A%2F%2Felsayed1334.github.io%2Fwasla%2Fstore-bait-almandi.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Share on WhatsApp">مشاركة على واتساب</span></a>
+      </div>
+      <p class="share-hint" id="shareMsg" data-en="Anyone with the link opens the store page in a browser, no app needed.">أي حد معاه الرابط يفتح صفحة المتجر من المتصفح، بدون تطبيق.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var b=document.getElementById('shareCopy'), i=document.getElementById('shareUrl'), m=document.getElementById('shareMsg');
+  if(!b||!i) return;
+  var base=m.textContent;
+  b.addEventListener('click',function(){
+    i.select(); i.setSelectionRange(0,9999);
+    function done(ok){ m.textContent = ok ? 'تم نسخ الرابط.' : 'ما قدرنا ننسخ تلقائيًا — اضغط مطوّل على الرابط وانسخه.'; setTimeout(function(){ m.textContent=base; },2500); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(i.value).then(function(){done(true)},function(){ try{document.execCommand('copy');done(true)}catch(e){done(false)} });
+    } else { try{document.execCommand('copy');done(true)}catch(e){done(false)} }
+  });
 })();
 </script>
 </main>
