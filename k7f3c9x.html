@@ -91,6 +91,12 @@
     </section>
 
     <section class="panel" style="margin-top:16px">
+      <h2 data-en="Accounts">الحسابات</h2>
+      <p style="color:var(--muted);font-size:13px;margin-top:0" data-en="Every merchant account that signed up, with its store. Blocking a store hides it from the site immediately.">كل حسابات التجار اللي سجلت، ومعاها متجرها. حجب المتجر بيخفيه من الموقع فورًا.</p>
+      <div id="admUsers" style="display:grid;gap:8px;max-height:40vh;overflow:auto;margin-top:8px"></div>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
       <h2 data-en="Offers">العروض</h2>
       <p style="color:var(--muted);font-size:13px;margin-top:0" data-en="Hide any live offer from the site.">اخفِ أي عرض ساري من الموقع.</p>
       <div id="admOffers" style="display:grid;gap:8px;max-height:40vh;overflow:auto;margin-top:8px"></div>
@@ -284,6 +290,42 @@
     return row;
   }
 
+  async function renderUsers(){
+    var host = document.getElementById("admUsers");
+    if(!host) return;
+    host.innerHTML = '<p style="color:var(--muted)">جاري التحميل…</p>';
+    try {
+      var snap = await ctx.fs.getDocs(ctx.fs.collection(ctx.db, "merchants"));
+      host.innerHTML = "";
+      if(!snap.size){ var p0 = el("p", null, "مفيش حسابات مسجّلة بعد."); p0.style.color="var(--muted)"; host.appendChild(p0); return; }
+      snap.docs.forEach(function(d){
+        var m = d.data();
+        var row = el("div");
+        row.style.cssText = "border:1px solid #e6e0d4;border-radius:12px;padding:10px;display:grid;gap:4px";
+        var nm = el("div", null, m.name || m.storeName || d.id.slice(0,8)); nm.style.cssText="font-weight:700;font-size:14px";
+        var em = el("div", null, (m.email || "—") + " · " + (m.phone || "—")); em.style.cssText="color:var(--muted);font-size:12px;direction:ltr;text-align:start";
+        var st = el("div", null, "متجر مرتبط: " + (m.storeSlug || "لا شيء") + (m.blocked ? " · محجوب" : "")); st.style.cssText="color:var(--muted);font-size:12px";
+        var bar = el("div"); bar.style.cssText="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap";
+        var blk = el("button","btn btn-ghost", m.blocked ? "إلغاء الحجب" : "حجب"); blk.type="button"; blk.style.cssText="padding:4px 10px;font-size:13px;color:#B8322A";
+        blk.addEventListener("click", async function(){
+          blk.disabled = true;
+          var next = !m.blocked;
+          try {
+            await ctx.fs.setDoc(ctx.fs.doc(ctx.db, "merchants", d.id), {blocked: next, blockedAt: Date.now(), blockedBy: ctx.auth.currentUser.uid}, {merge:true});
+            if(m.storeSlug){
+              await ctx.fs.setDoc(ctx.fs.doc(ctx.db, "overrides", "store:" + m.storeSlug), {hidden: next, updatedAt: Date.now(), updatedBy: ctx.auth.currentUser.uid}, {merge:true});
+            }
+            msg(next ? "تم حجب الحساب وإخفاء متجره من الموقع." : "تم إلغاء الحجب وإرجاع المتجر.", true);
+            renderUsers();
+          } catch(e) { msg("ما قدرنا: " + (e.code||e.message), false); blk.disabled = false; }
+        });
+        bar.appendChild(blk);
+        row.appendChild(nm); row.appendChild(em); row.appendChild(st); row.appendChild(bar);
+        host.appendChild(row);
+      });
+    } catch(e) { host.innerHTML = '<p style="color:#B8322A">تعذّر تحميل الحسابات: ' + (e.code||e.message) + '</p>'; }
+  }
+
   function renderOffers(){
     var host = document.getElementById("admOffers");
     if(!host) return;
@@ -406,6 +448,7 @@
     fill("admAds", ads.docs, adRow, "مفيش إعلانات معلّقة.");
     var subs = await FS.getDocs(FS.query(FS.collection(ctx.db, "subscriptions"), FS.where("status","==","pending")));
     fill("admSubs", subs.docs, subRow, "مفيش طلبات اشتراك معلّقة.");
+    renderUsers();
     renderOffers();
     renderCatalog("");
     setTimeout(function(){ if(document.getElementById("admCatalog") && !document.getElementById("admCatalog").children.length) renderCatalog(""); }, 900);
