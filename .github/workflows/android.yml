@@ -42,7 +42,7 @@ jobs:
       - name: Build the signed release APK
         working-directory: android
         env:
-          WASLA_KEYSTORE: wasla.keystore
+          WASLA_KEYSTORE: ${{ github.workspace }}/android/wasla.keystore
           WASLA_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           WASLA_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           WASLA_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
