@@ -187,6 +187,14 @@
         <div id="ordersBody"></div>
       </div>
     </section>
+
+    <section class="acct-panel hide" data-panel="codes">
+      <div class="panel">
+        <h2 data-en="Discount codes">أكواد الخصم</h2>
+        <p style="color:var(--muted);margin-top:0" data-en="Make a code your customer uses on their first order. It is deducted from your store's items only.">اعمل كود يستخدمه عميلك على أول طلب. الخصم بيتخصم من منتجات متجرك بس.</p>
+        <div id="codesBody"></div>
+      </div>
+    </section>
   </div>
 </main>
 <nav class="tabbar" aria-label="التنقل السفلي"><a href="/wasla/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 8-6.5 8 6.5V20H4Z"/><path d="M9.5 20v-5.5h5V20"/></svg><span data-en="Home">الرئيسية</span></a><a href="/wasla/stores.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9h16v-9"/><path d="M3 10l1.6-5.5h14.8L21 10a3 3 0 0 1-5.4 1.2A3 3 0 0 1 12 12a3 3 0 0 1-3.6-.8A3 3 0 0 1 3 10Z"/><path d="M9.5 19v-4.5h5V19"/></svg><span data-en="Stores">المتاجر</span></a><a href="/wasla/offers.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 3.5H20v7.4l-8.6 8.6a2 2 0 0 1-2.8 0L4 14.9a2 2 0 0 1 0-2.8Z"/><circle cx="16.5" cy="7.5" r="1.2"/></svg><span data-en="Offers">العروض</span></a><a href="/wasla/favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg><span data-en="Saved">المفضلة</span></a><a href="/wasla/account.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg><span data-en="Account">حسابي</span></a></nav>
@@ -257,6 +265,17 @@
           setStoreSlug: async function(slug){
             await FS.setDoc(FS.doc(db,"merchants",auth.currentUser.uid), {storeSlug: slug, storeSlugAt: Date.now()}, {merge:true});
           },
+          saveCodes: async function(codes){
+            var clean = (codes||[]).map(function(c){ return {
+              code: String(c.code||'').toUpperCase(), type: c.type==='amount'?'amount':'percent',
+              value: Number(c.value)||0, maxUses: Number(c.maxUses)||0, minTotal: Number(c.minTotal)||0,
+              expiresAt: c.expiresAt || null, active: c.active !== false,
+              usedCount: Number(c.usedCount)||0, createdAt: c.createdAt || Date.now()
+            }; });
+            await FS.setDoc(FS.doc(db,"merchants",auth.currentUser.uid), {
+              codes: clean, codeKeys: clean.map(function(c){ return c.code; }), codesAt: Date.now()
+            }, {merge:true});
+          },
           list: async function(merchant, storeSlug){
             var q = merchant
               ? FS.query(FS.collection(db,"orders"), FS.where("storeSlug","==",storeSlug))
@@ -308,7 +327,7 @@
   }
 
   var TABS={
-    merchant:[['store',['متجري','My store']],['products',['منتجاتي','My products']],['orders',['الطلبات','Orders']],['profile',['بياناتي','My details']]],
+    merchant:[['store',['متجري','My store']],['products',['منتجاتي','My products']],['orders',['الطلبات','Orders']],['codes',['أكواد الخصم','Discount codes']],['profile',['بياناتي','My details']]],
     customer:[['profile',['بياناتي','My details']],['orders',['طلباتي','My orders']]]
   };
 
@@ -372,6 +391,12 @@
     items.style.cssText = 'font-size:14px';
     items.textContent = (o.items||[]).map(function(x){ return x.name + ' ×' + x.qty; }).join(' · ');
     box.appendChild(items);
+    if(o.code){
+      var cd=document.createElement('div');
+      cd.style.cssText='font-size:13px;color:#1f7a4d;font-weight:700';
+      cd.textContent='كود الخصم: '+o.code+' — خصم '+(Number(o.discount)||0)+' ر.س'+(o.subtotal?(' (قبل الخصم '+(Number(o.subtotal)||0)+')'):'');
+      box.appendChild(cd);
+    }
     if(o.note){ var n=document.createElement('div'); n.style.cssText='color:var(--muted);font-size:13px'; n.textContent='ملاحظة: '+o.note; box.appendChild(n); }
     var bar = document.createElement('div');
     bar.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;align-items:center';
@@ -442,6 +467,157 @@
     }
   }
 
+  /* ---------- discount codes (merchant) ---------- */
+  function esc(x){ return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function genCode(){
+    var pool='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out='';
+    for(var i=0;i<5;i++) out+=pool.charAt(Math.floor(Math.random()*pool.length));
+    return 'WS-'+out;
+  }
+  function codeValue(c){
+    return c.type==='percent' ? (Number(c.value)||0)+'%' : (Number(c.value)||0)+' '+L('ر.س','SAR');
+  }
+  function codeStatus(c){
+    if(c.active===false) return {ar:'موقوف',en:'Paused',cls:'badge-off'};
+    if(c.expiresAt && Date.now()>Number(c.expiresAt)) return {ar:'منتهي',en:'Expired',cls:'badge-off'};
+    if(Number(c.maxUses)>0 && Number(c.usedCount||0)>=Number(c.maxUses)) return {ar:'خلص حدّه',en:'Limit reached',cls:'badge-off'};
+    return {ar:'شغال',en:'Active',cls:'badge-ok'};
+  }
+  function shareText(c,storeName){
+    var base='https://elsayed1334.github.io/wasla/';
+    return 'عرض من '+storeName+' على وصلة 🎁\n'
+      +'كود الخصم: '+c.code+'\n'
+      +'خصم '+codeValue(c)+' على أول طلب'+(Number(c.minTotal)>0?(' فوق '+(Number(c.minTotal)||0)+' ر.س'):'')+'.\n'
+      +'اطلب من هنا: '+base;
+  }
+  async function renderCodes(){
+    var host=document.getElementById('codesBody');
+    if(!host) return;
+    host.innerHTML='<p style="color:var(--muted)">'+L('جاري تحميل الأكواد…','Loading codes…')+'</p>';
+    try{
+      var api=await window.WASLA_ORDERS.ready();
+      if(!api.user){
+        host.innerHTML='<div class="acct-empty"><h3>'+L('ادخل بحسابك','Sign in')+'</h3><p>'+L('الأكواد تظهر بعد تسجيل الدخول.','Codes show after you sign in.')+'</p></div>';
+        return;
+      }
+      var prof=await api.getProfile();
+      var slug=prof&&prof.storeSlug?prof.storeSlug:null;
+      if(!slug){
+        host.innerHTML='<div class="acct-empty"><h3>'+L('اربط متجرك الأول','Link your store first')+'</h3><p>'+
+          L('من تبويب الطلبات اضغط «اربط متجرك» واختر متجرك، وبعدها تقدر تعمل أكواد خصم.','From the Orders tab, link your store, then you can create discount codes.')+'</p></div>';
+        return;
+      }
+      var storeName=prof.storeName||slug;
+      var codes=(prof.codes||[]).slice();
+      var orders=[];
+      try{ orders=await api.list(true,slug); }catch(e){}
+      var counts={};
+      orders.forEach(function(o){ if(o.code) counts[String(o.code).toUpperCase()]=(counts[String(o.code).toUpperCase()]||0)+1; });
+      var dirty=false;
+      codes.forEach(function(c){ var n=counts[String(c.code).toUpperCase()]||0; if(Number(c.usedCount||0)!==n){ c.usedCount=n; dirty=true; } });
+      if(dirty){ try{ await api.saveCodes(codes); }catch(e){} }
+
+      var form='<div class="panel" style="border:1px solid #e6e0d4;border-radius:14px;padding:14px;display:grid;gap:10px;margin-bottom:14px">'
+        +'<h3 style="margin:0">'+L('كود جديد','New code')+'</h3>'
+        +'<label>'+L('الكود','Code')
+        +'<div style="display:flex;gap:8px;margin-top:4px"><input id="cdCode" class="input" style="flex:1;letter-spacing:2px;text-transform:uppercase" placeholder="WASLA10" dir="ltr" autocomplete="off">'
+        +'<button class="btn btn-ghost" type="button" id="cdGen">'+L('توليد','Generate')+'</button></div></label>'
+        +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
+        +'<label>'+L('نوع الخصم','Discount type')+'<select id="cdType" class="input" style="margin-top:4px"><option value="percent">'+L('نسبة %','Percent %')+'</option><option value="amount">'+L('مبلغ ثابت (ر.س)','Fixed amount (SAR)')+'</option></select></label>'
+        +'<label>'+L('القيمة','Value')+'<input id="cdValue" class="input" type="number" min="1" step="1" inputmode="numeric" placeholder="10" style="margin-top:4px"></label>'
+        +'<label>'+L('حد الاستخدام','Usage limit')+'<input id="cdMax" class="input" type="number" min="1" step="1" inputmode="numeric" placeholder="20" style="margin-top:4px"></label>'
+        +'<label>'+L('أقل مبلغ للطلب (اختياري)','Min order (optional)')+'<input id="cdMin" class="input" type="number" min="0" step="1" inputmode="numeric" placeholder="0" style="margin-top:4px"></label>'
+        +'</div>'
+        +'<label>'+L('آخر يوم للكود (اختياري)','Last day (optional)')+'<input id="cdExp" class="input" type="date" style="margin-top:4px"></label>'
+        +'<div><button class="btn btn-gold" type="button" id="cdSave">'+L('أنشئ الكود','Create the code')+'</button></div>'
+        +'<div class="form-msg" id="cdMsg" role="status" aria-live="polite" style="display:none"></div>'
+        +'<p style="color:var(--muted);font-size:13px;margin:0">'+L('العميل بيدخل الكود في السلة على أول طلب. كود واحد لكل طلب، والعميل ما يقدرش يستخدمه مرتين.','The customer enters the code in the cart on their first order. One code per order, and a customer cannot use it twice.')+'</p>'
+        +'</div>';
+
+      var listHtml='';
+      if(!codes.length){
+        listHtml='<div class="acct-empty">'+L('ما فيه أكواد بعد. اعمل أول كود من فوق.','No codes yet. Create your first one above.')+'</div>';
+      } else {
+        listHtml='<div class="acct-list">'+codes.map(function(c,i){
+          var st=codeStatus(c);
+          return '<div class="acct-row"><div class="acct-row-main"><b style="letter-spacing:2px" dir="ltr">'+esc(c.code)+'</b>'
+            +'<span class="acct-row-meta">'+L('خصم','Discount')+' <b>'+esc(codeValue(c))+'</b> · '+L('استُخدم','Used')+' <b>'+(Number(c.usedCount||0))+'</b> / '+(Number(c.maxUses)||0)
+            +(Number(c.minTotal)>0?(' · '+L('أقل طلب','Min')+' '+(Number(c.minTotal)||0)+' '+L('ر.س','SAR')):'')
+            +(c.expiresAt?(' · '+L('لحد','Until')+' '+new Date(Number(c.expiresAt)).toLocaleDateString('ar-SA')):'')
+            +' · <span class="badge '+st.cls+'">'+L(st.ar,st.en)+'</span></span></div>'
+            +'<div style="display:flex;gap:6px;flex-wrap:wrap">'
+            +'<button class="btn btn-ghost btn-sm" type="button" data-copy="'+i+'">'+L('انسخ','Copy')+'</button>'
+            +'<button class="btn btn-ghost btn-sm" type="button" data-wa="'+i+'">'+L('واتساب','WhatsApp')+'</button>'
+            +'<button class="btn btn-ghost btn-sm" type="button" data-toggle="'+i+'">'+(c.active===false?L('تشغيل','Activate'):L('إيقاف','Pause'))+'</button>'
+            +'<button class="btn btn-ghost btn-sm" type="button" data-delc="'+i+'" style="color:#B8322A">'+L('حذف','Delete')+'</button>'
+            +'</div></div>';
+        }).join('')+'</div>';
+      }
+      host.innerHTML=form+listHtml;
+
+      document.getElementById('cdGen').addEventListener('click',function(){
+        document.getElementById('cdCode').value=genCode();
+      });
+      document.getElementById('cdSave').addEventListener('click',async function(){
+        var code=String(document.getElementById('cdCode').value||'').trim().toUpperCase().replace(/\s+/g,'');
+        var type=document.getElementById('cdType').value==='amount'?'amount':'percent';
+        var value=Number(document.getElementById('cdValue').value||0);
+        var maxUses=Number(document.getElementById('cdMax').value||0);
+        var minTotal=Number(document.getElementById('cdMin').value||0);
+        var exp=document.getElementById('cdExp').value;
+        if(!/^[A-Z0-9-]{3,20}$/.test(code)) return showMsg('cdMsg',L('الكود 3 إلى 20 حرف، حروف إنجليزي وأرقام وشرطة بس.','Code is 3-20 characters: letters, numbers and dashes.'),'warn');
+        if(codes.some(function(c){return String(c.code).toUpperCase()===code;})) return showMsg('cdMsg',L('الكود ده موجود عندك بالفعل.','You already have this code.'),'warn');
+        if(!(value>0)) return showMsg('cdMsg',L('اكتب قيمة الخصم.','Enter the discount value.'),'warn');
+        if(type==='percent'&&value>90) return showMsg('cdMsg',L('النسبة لازم تكون 90% أو أقل.','Percent must be 90 or less.'),'warn');
+        if(type==='amount'&&value>10000) return showMsg('cdMsg',L('المبلغ كبير جدًا.','Amount is too large.'),'warn');
+        if(!(maxUses>=1)) return showMsg('cdMsg',L('حدد عدد مرات استخدام الكود (1 أو أكثر).','Set how many times the code can be used (1 or more).'),'warn');
+        var item={code:code,type:type,value:value,maxUses:maxUses,minTotal:minTotal,
+                  expiresAt: exp? new Date(exp+'T23:59:59').getTime() : null,
+                  active:true,usedCount:0,createdAt:Date.now()};
+        try{
+          await api.saveCodes(codes.concat([item]));
+          showMsg('cdMsg',L('تم إنشاء الكود '+code+'.','Code '+code+' created.'),'ok');
+          renderCodes();
+        }catch(e){ showMsg('cdMsg',L('ما قدرنا نحفظ الكود: ','Could not save the code: ')+(e.code||e.message),'warn'); }
+      });
+
+      host.querySelectorAll('[data-copy]').forEach(function(b){
+        b.addEventListener('click',async function(){
+          var c=codes[+b.getAttribute('data-copy')];
+          var txt=shareText(c,storeName);
+          try{ await navigator.clipboard.writeText(txt); showMsg('cdMsg',L('اتنسخ نص العرض، ابعته للعميل.','Offer text copied, send it to the customer.'),'ok'); }
+          catch(e){ showMsg('cdMsg',txt,'warn'); }
+        });
+      });
+      host.querySelectorAll('[data-wa]').forEach(function(b){
+        b.addEventListener('click',function(){
+          var c=codes[+b.getAttribute('data-wa')];
+          window.open('https://wa.me/?text='+encodeURIComponent(shareText(c,storeName)),'_blank');
+        });
+      });
+      host.querySelectorAll('[data-toggle]').forEach(function(b){
+        b.addEventListener('click',async function(){
+          var i=+b.getAttribute('data-toggle');
+          var next=codes.slice();
+          next[i]=Object.assign({},next[i],{active:codes[i].active===false});
+          try{ await api.saveCodes(next); renderCodes(); }
+          catch(e){ showMsg('cdMsg',L('ما قدرنا نحدّث: ','Could not update: ')+(e.code||e.message),'warn'); }
+        });
+      });
+      host.querySelectorAll('[data-delc]').forEach(function(b){
+        b.addEventListener('click',async function(){
+          var i=+b.getAttribute('data-delc');
+          if(!confirm(L('حذف الكود '+codes[i].code+'؟ الطلبات القديمة مش هتتأثر.','Delete code '+codes[i].code+'? Old orders stay as they are.'))) return;
+          var next=codes.slice(); next.splice(i,1);
+          try{ await api.saveCodes(next); renderCodes(); }
+          catch(e){ showMsg('cdMsg',L('ما قدرنا نحذف: ','Could not delete: ')+(e.code||e.message),'warn'); }
+        });
+      });
+    }catch(e){
+      host.innerHTML='<p style="color:#B8322A">'+L('تعذّر تحميل الأكواد: ','Could not load codes: ')+(e.code||e.message)+'</p>';
+    }
+  }
+
   function render(){
     var u=state.user,en=isEn();
     var roleTxt=u.role==='merchant'?L('تاجر','Merchant'):L('عميل','Customer');
@@ -454,7 +630,7 @@
     document.getElementById('rowEmail').textContent=u.email||'';
     document.getElementById('rowRole').textContent=roleTxt;
     renderTabs();
-    if(u.role==='merchant'){renderStore();renderProducts();}
+    if(u.role==='merchant'){renderStore();renderProducts();renderCodes();}
     renderOrders();
   }
 
