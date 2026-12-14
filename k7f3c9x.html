@@ -355,8 +355,6 @@
               await ctx.fs.setDoc(ctx.fs.doc(ctx.db, "overrides", "store:" + m.storeSlug), {hidden: next, updatedAt: Date.now(), updatedBy: ctx.auth.currentUser.uid}, {merge:true});
             }
             msg(next ? "تم حجب الحساب وإخفاء متجره من الموقع." : "تم إلغاء الحجب وإرجاع المتجر.", true);
-            renderReviews();
-    renderUsers();
           } catch(e) { msg("ما قدرنا: " + (e.code||e.message), false); blk.disabled = false; }
         });
         bar.appendChild(blk);
@@ -488,6 +486,7 @@
     fill("admAds", ads.docs, adRow, "مفيش إعلانات معلّقة.");
     var subs = await FS.getDocs(FS.query(FS.collection(ctx.db, "subscriptions"), FS.where("status","==","pending")));
     fill("admSubs", subs.docs, subRow, "مفيش طلبات اشتراك معلّقة.");
+    renderReviews();
     renderUsers();
     renderOffers();
     renderCatalog("");
