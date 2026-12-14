@@ -280,7 +280,14 @@
 
   function renderCatalog(filter){
     var host = document.getElementById("admCatalog");
-    if(!host || !window.WASLA_DATA) return;
+    if(!host) return;
+    if(!window.WASLA_DATA){
+      var sc = document.createElement("script");
+      sc.src = "/wasla/catalog.js";
+      sc.onload = function(){ renderCatalog(filter); };
+      document.head.appendChild(sc);
+      return;
+    }
     var q = (filter||"").trim();
     host.innerHTML = "";
     var rows = [];
@@ -359,6 +366,7 @@
     var subs = await FS.getDocs(FS.query(FS.collection(ctx.db, "subscriptions"), FS.where("status","==","pending")));
     fill("admSubs", subs.docs, subRow, "مفيش طلبات اشتراك معلّقة.");
     renderCatalog("");
+    setTimeout(function(){ if(document.getElementById("admCatalog") && !document.getElementById("admCatalog").children.length) renderCatalog(""); }, 900);
     var cs = document.getElementById("catSearch");
     if(cs) cs.addEventListener("input", function(){ renderCatalog(cs.value); });
     var msgsSnap = await FS.getDocs(FS.query(FS.collection(ctx.db, "messages"), FS.orderBy("createdAt","desc"), FS.limit(300)));
