@@ -287,13 +287,16 @@
     var bar=document.createElement('div');
     bar.id='installBar';
     bar.setAttribute('role','dialog');
-    bar.innerHTML='<div class="ib-ico">و</div>'+
-      '<div class="ib-txt"><b>ثبّت وصلة على جوالك</b><span>'+
-      (installable ? 'تفتح زي التطبيق من غير متصفح، وأسرع في الفتح.'
-                   : 'من سفاري: زر المشاركة ← «إضافة إلى الشاشة الرئيسية».')+
+    var EN = document.documentElement.getAttribute('lang') === 'en';
+    bar.innerHTML='<div class="ib-ico">'+(EN?'W':'و')+'</div>'+
+      '<div class="ib-txt"><b>'+(EN?'Install Wasla on your phone':'ثبّت وصلة على جوالك')+'</b><span>'+
+      (installable ? (EN?'Opens like an app, without the browser, and loads faster.'
+                        : 'تفتح زي التطبيق من غير متصفح، وأسرع في الفتح.')
+                   : (EN?'In Safari: the Share button, then "Add to Home Screen".'
+                        : 'من سفاري: زر المشاركة ← «إضافة إلى الشاشة الرئيسية».'))+
       '</span></div>'+
-      (installable ? '<button class="ib-go" type="button">تثبيت</button>' : '')+
-      '<button class="ib-no" type="button" aria-label="إغلاق">×</button>';
+      (installable ? '<button class="ib-go" type="button">'+(EN?'Install':'تثبيت')+'</button>' : '')+
+      '<button class="ib-no" type="button" aria-label="'+(EN?'Close':'إغلاق')+'">×</button>';
     document.body.appendChild(bar);
     var go=bar.querySelector('.ib-go');
     if(go) go.addEventListener('click',function(){
