@@ -91,6 +91,12 @@
     </section>
 
     <section class="panel" style="margin-top:16px">
+      <h2 data-en="Offers">العروض</h2>
+      <p style="color:var(--muted);font-size:13px;margin-top:0" data-en="Hide any live offer from the site.">اخفِ أي عرض ساري من الموقع.</p>
+      <div id="admOffers" style="display:grid;gap:8px;max-height:40vh;overflow:auto;margin-top:8px"></div>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
       <h2 data-en="Visitor chat">رسائل الزوار</h2>
       <div id="admChat" style="display:grid;gap:10px;margin-top:10px"></div>
     </section>
@@ -278,6 +284,34 @@
     return row;
   }
 
+  function renderOffers(){
+    var host = document.getElementById("admOffers");
+    if(!host || !window.WASLA_DATA || !window.WASLA_DATA.offers) return;
+    host.innerHTML = "";
+    window.WASLA_DATA.offers.forEach(function(o){
+      var row = el("div");
+      row.style.cssText = "display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid #e6e0d4;border-radius:12px;padding:8px 10px";
+      var left = el("div"); left.style.cssText = "min-width:0";
+      var nm = el("div", null, o.title_ar); nm.style.cssText = "font-weight:700;font-size:14px";
+      var sub = el("div", null, "عرض · " + o.store_ar + " · " + o.id); sub.style.cssText = "color:var(--muted);font-size:12px";
+      left.appendChild(nm); left.appendChild(sub);
+      var right = el("div"); right.style.cssText = "display:flex;gap:6px";
+      var hide = el("button","btn btn-ghost","إخفاء"); hide.type="button"; hide.style.cssText="padding:4px 10px;font-size:13px;color:#B8322A";
+      var show = el("button","btn btn-ghost","إرجاع"); show.type="button"; show.style.cssText="padding:4px 10px;font-size:13px";
+      hide.addEventListener("click", async function(){
+        try { await ctx.fs.setDoc(ovRef("offer:" + o.id), {hidden:true, updatedAt:Date.now(), updatedBy:ctx.auth.currentUser.uid}, {merge:true});
+              msg("تم إخفاء العرض من الموقع.", true); } catch(e) { msg("ما قدرنا: "+(e.code||e.message), false); }
+      });
+      show.addEventListener("click", async function(){
+        try { await ctx.fs.setDoc(ovRef("offer:" + o.id), {hidden:false, updatedAt:Date.now(), updatedBy:ctx.auth.currentUser.uid}, {merge:true});
+              msg("تم إرجاع العرض.", true); } catch(e) { msg("ما قدرنا: "+(e.code||e.message), false); }
+      });
+      right.appendChild(hide); right.appendChild(show);
+      row.appendChild(left); row.appendChild(right);
+      host.appendChild(row);
+    });
+  }
+
   function renderCatalog(filter){
     var host = document.getElementById("admCatalog");
     if(!host) return;
@@ -365,6 +399,7 @@
     fill("admAds", ads.docs, adRow, "مفيش إعلانات معلّقة.");
     var subs = await FS.getDocs(FS.query(FS.collection(ctx.db, "subscriptions"), FS.where("status","==","pending")));
     fill("admSubs", subs.docs, subRow, "مفيش طلبات اشتراك معلّقة.");
+    renderOffers();
     renderCatalog("");
     setTimeout(function(){ if(document.getElementById("admCatalog") && !document.getElementById("admCatalog").children.length) renderCatalog(""); }, 900);
     var cs = document.getElementById("catSearch");

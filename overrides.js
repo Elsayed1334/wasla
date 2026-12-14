@@ -46,6 +46,13 @@
       if (sh) sh.textContent = self.name_ar;
     }
 
+    var offEls = document.querySelectorAll('[data-offer]');
+    for (var j = 0; j < offEls.length; j++) {
+      var oid = offEls[j].getAttribute('data-offer');
+      var ov2 = map['offer:' + oid];
+      if (ov2 && ov2.hidden) offEls[j].style.display = 'none';
+    }
+
     var links = document.querySelectorAll('a[href*="/store-"], a[href*="/product-"]');
     for (var i = 0; i < links.length; i++) {
       var m = links[i].getAttribute('href').match(/\/(store|product)-([a-z0-9\-]+)\.html/);
