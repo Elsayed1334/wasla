@@ -393,7 +393,7 @@
   <script>
 (function(){
   var KEY='wasla_v_store_hail-tech';
-  try{ if(sessionStorage.getItem(KEY)) return; sessionStorage.setItem(KEY,'1'); }catch(e){}
+  try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
   var S='https://www.gstatic.com/firebasejs/10.12.5/';
   (async function(){
     try{
@@ -402,6 +402,7 @@
       if(!window.WASLA_FIREBASE) return;
       var app=A.getApps().length?A.getApp():A.initializeApp(window.WASLA_FIREBASE);
       var db=FS.getFirestore(app);
+      try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
       await FS.addDoc(FS.collection(db,'views'), {
         storeSlug: '' || 'hail-tech',
         productSlug: '' || null,
