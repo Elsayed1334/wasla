@@ -48,6 +48,25 @@
     }
   }
 
+
+  // leftover store-page strings that have no data-en attribute
+  var XTRA_EN = {
+    'مفيش تقييمات معتمدة لسه.': 'No verified reviews yet.',
+    'بيانات تجريبية للعرض': 'Demo data for preview',
+    '© 2026 وصلة — كل الأسواق.. في وصلة واحدة': '© 2026 Wasla — every market, one link'
+  };
+  function extraStrings(isEn) {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var v = n.nodeValue;
+      if (!v || !/[\u0600-\u06FF]/.test(v)) continue;
+      var t = v.trim(), en = XTRA_EN[t];
+      if (isEn && en) { if (n.__arX === undefined) n.__arX = v; n.nodeValue = v.replace(t, en); }
+      else if (!isEn && n.__arX !== undefined) { n.nodeValue = n.__arX; }
+      else if (isEn && v.indexOf('،') > -1) { if (n.__arX === undefined) n.__arX = v; n.nodeValue = v.replace(/،/g, ','); }
+    }
+  }
+
   function applyLang(lang) {
     var isEn = lang === 'en';
     html.setAttribute('lang', isEn ? 'en' : 'ar');
@@ -72,6 +91,7 @@
       a.setAttribute('aria-label', isEn ? a.dataset.enAria : a.dataset.arAria);
     }
     storeInitials(isEn);
+    extraStrings(isEn);
     var tgl = document.querySelectorAll('.lang-toggle .lbl');
     for (var t = 0; t < tgl.length; t++) tgl[t].textContent = isEn ? 'عربي' : 'EN';
     try { localStorage.setItem(LS_LANG, lang); } catch (e) {}
