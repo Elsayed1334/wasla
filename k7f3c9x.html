@@ -286,7 +286,14 @@
 
   function renderOffers(){
     var host = document.getElementById("admOffers");
-    if(!host || !window.WASLA_DATA || !window.WASLA_DATA.offers) return;
+    if(!host) return;
+    if(!window.WASLA_DATA || !window.WASLA_DATA.offers){
+      var sc2 = document.createElement("script");
+      sc2.src = "/wasla/catalog.js?v=3";
+      sc2.onload = function(){ renderOffers(); };
+      document.head.appendChild(sc2);
+      return;
+    }
     host.innerHTML = "";
     window.WASLA_DATA.offers.forEach(function(o){
       var row = el("div");
