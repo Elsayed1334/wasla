@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/wasla/style.css?v=11">
+<link rel="stylesheet" href="/wasla/style.css?v=12">
 <script src="/wasla/firebase-config.js"></script>
 <script defer src="/wasla/ads.js"></script>
 <script defer src="/wasla/overrides.js?v=2"></script>
@@ -89,6 +89,7 @@
         <a class="btn btn-ghost" href="/wasla/stores.html" data-en="Keep shopping">كمّل تسوق</a>
       </div>
       <p style="color:var(--muted);font-size:13px;margin-top:10px" data-en="Cash on delivery. The store contacts you to confirm the order and delivery.">الدفع عند الاستلام. المتجر بيتواصل معاك لتأكيد الطلب والتوصيل.</p>
+      <div id="ordWaWrap"></div>
     </div>
   </div>
 </main>
@@ -211,10 +212,48 @@
       save([]);
       showMsg("تم إرسال الطلب (" + made + " طلب). المتجر هيتواصل معاك على " + phone + " لتأكيد التوصيل.", true);
       btn.textContent = "تم الإرسال ✓";
+      waHandoff(groups, name, phone, note);
     }catch(e){
       showMsg("ما قدرنا نرسل الطلب: " + (e.code || e.message), false);
       btn.disabled = false;
     }
+  }
+
+
+  function waHandoff(groups, name, phone, note){
+    var host = document.getElementById("ordWaWrap");
+    if(!host) return;
+    var cat = (window.WASLA_DATA && window.WASLA_DATA.stores) || [];
+    var links = [];
+    Object.keys(groups).forEach(function(slug){
+      var st = null;
+      for(var i=0;i<cat.length;i++){ if(cat[i].slug===slug){ st=cat[i]; break; } }
+      var num = st && (st.whatsapp || st.phone);
+      if(!num) return;
+      var lines = groups[slug].map(function(x){ return "• " + x.name + " × " + (Number(x.qty)||1) + " — " + (Number(x.price)||0)*(Number(x.qty)||1) + " ر.س"; });
+      var total = groups[slug].reduce(function(a,x){ return a + (Number(x.price)||0)*(Number(x.qty)||1); }, 0);
+      var txt = "طلب جديد من وصلة
+" +
+                "الاسم: " + name + "
+" +
+                "الجوال: " + phone + "
+" +
+                (note ? "ملاحظات: " + note + "
+" : "") +
+                "المنتجات:
+" + lines.join("
+") + "
+" +
+                "الإجمالي: " + total + " ر.س (الدفع عند الاستلام)";
+      var n = String(num).replace(/\D/g,"");
+      if(n.indexOf("966")!==0) n = "966" + n.replace(/^0/,"");
+      links.push('<a class="btn btn-wa btn-block" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/'+n+'?text='+encodeURIComponent(txt)+'">'+
+        '<span>ابعت الطلب على واتساب ' + (st.name_ar||"") + '</span></a>');
+    });
+    if(!links.length) return;
+    host.innerHTML = '<div class="notice" style="margin-top:12px;display:block">' +
+      '<b>خطوة أخيرة:</b> ابعت الطلب للمتجر على واتساب عشان يوصله إشعار فوري ويتأكد منه.' +
+      links.join("") + '</div>';
   }
 
   async function main(){

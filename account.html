@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/wasla/style.css?v=11">
+<link rel="stylesheet" href="/wasla/style.css?v=12">
 <script src="/wasla/firebase-config.js"></script>
 <script defer src="/wasla/ads.js"></script>
 <script defer src="/wasla/overrides.js?v=2"></script>
@@ -319,7 +319,8 @@
   function renderTabs(){
     var list=TABS[state.user.role==='merchant'?'merchant':'customer'];
     tabsEl.innerHTML=list.map(function(t){
-      return '<button type="button" role="tab" data-tab="'+t[0]+'" aria-selected="'+(state.tab===t[0]?'true':'false')+'">'+L(t[1][0],t[1][1])+'</button>';
+      var badge = (t[0]==='orders' && state.newOrders) ? ' <span class="tab-badge">'+state.newOrders+'</span>' : '';
+      return '<button type="button" role="tab" data-tab="'+t[0]+'" aria-selected="'+(state.tab===t[0]?'true':'false')+'">'+L(t[1][0],t[1][1])+badge+'</button>';
     }).join('');
     document.querySelectorAll('.acct-panel').forEach(function(p){
       p.classList.toggle('hide',p.getAttribute('data-panel')!==state.tab);
@@ -432,6 +433,8 @@
         return;
       }
       var orders = await api.list(merchant, storeSlug);
+      state.newOrders = merchant ? orders.filter(function(o){ return o.status === 'new'; }).length : 0;
+      renderTabs();
       if(!orders.length){
         host.innerHTML = '<div class="acct-empty"><h3>'+L('ما فيه طلبات','No orders yet')+'</h3><p>'+
           L('الطلبات الجديدة تظهر هنا لحظة ما تجيك.','New orders appear here the moment they arrive.')+'</p></div>';
