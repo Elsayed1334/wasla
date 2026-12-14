@@ -552,6 +552,7 @@
     var ordersPanel = document.querySelector('.acct-panel[data-panel="orders"]');
     if (!tabs || !ordersPanel) return;
     if (document.getElementById('codesBody')) return; /* نسخة مدمجة في HTML موجودة بالفعل */
+    if (!tabs.querySelector('[data-tab="store"]')) return; /* عميل مش تاجر */
 
     if (!document.getElementById('wsCodesPanel')) {
       var sec = document.createElement('section');
@@ -566,7 +567,7 @@
 
     function ensureTab() {
       if (tabs.querySelector('[data-tab="codes"]')) return;
-      if (!tabs.querySelector('[data-tab="orders"]')) return; /* عميل مش تاجر */
+      if (!tabs.querySelector('[data-tab="store"]')) return; /* عميل مش تاجر */
       var b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('role', 'tab');
