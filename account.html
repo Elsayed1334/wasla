@@ -310,22 +310,93 @@
     });
   }
 
-  function renderOrders(){
-    var merchant=state.user.role==='merchant';
-    var txt = merchant
-      ? L('في هذه النسخة الطلبات تجيك على واتساب المتجر مباشرة، ووصلة ما تستلم أي طلب أو مبلغ. سجل الطلبات داخل لوحة التاجر يحتاج باك-إند وقاعدة بيانات.',
-          'In this version orders come to your store on WhatsApp; Wasla takes no order and no payment. An orders log inside the merchant dashboard needs a backend and a database.')
-      : L('الشراء في وصلة يتم مع المتجر مباشرة على واتساب، فما فيه طلبات محفوظة هنا. احفظ المنتجات اللي تعجبك في المفضلة وترجع لها.',
-          'Buying on Wasla happens with the store on WhatsApp, so there are no orders stored here. Save the products you like in your list.');
-    var icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
-    var links = merchant
-      ? '<a class="btn btn-ghost" href="/wasla/stores.html">'+L('تصفح المتاجر','Browse stores')+'</a>'
-      : '<a class="btn btn-ghost" href="/wasla/favorites.html">'+L('المفضلة','Saved items')+'</a>';
-    links += '<a class="btn btn-ghost" href="/wasla/offers.html">'+L('العروض','Offers')+'</a>';
-    document.getElementById('ordersBody').innerHTML =
-      '<div class="acct-empty big"><div class="empty-ico" style="margin-bottom:10px">'+icon+'</div>'+
-      '<h3>'+L('ما فيه طلبات','No orders yet')+'</h3><p>'+txt+'</p></div>'+
-      '<div class="acct-actions" style="margin-top:14px">'+links+'</div>';
+  var STORE_LIST = [{"slug":"nakheel-fashion","ar":"أزياء النخيل"},{"slug":"barzan-furniture","ar":"أثاث البرزان"},{"slug":"naqra-electronics","ar":"إلكترونيات النقرة"}];
+  var ORD_STATUS = {new:['جديد','New'],contacted:['تم التواصل','Contacted'],delivered:['تم التسليم','Delivered'],canceled:['ملغي','Canceled']};
+
+  function orderCard(o, merchant){
+    var en = isEn();
+    var box = document.createElement('div');
+    box.style.cssText = 'border:1px solid #e6e0d4;border-radius:14px;padding:12px;display:grid;gap:6px;margin-bottom:10px';
+    var head = document.createElement('div');
+    head.style.cssText = 'display:flex;justify-content:space-between;gap:8px;font-weight:700';
+    head.textContent = (o.storeName || o.storeSlug) + ' — ' + (Number(o.total)||0) + ' ر.س';
+    box.appendChild(head);
+    var meta = document.createElement('div');
+    meta.style.cssText = 'color:var(--muted);font-size:13px';
+    meta.textContent = new Date(o.createdAt||0).toLocaleString('ar-SA') + ' · ' + (o.customerName||'') + ' · ' + (o.phone||'');
+    box.appendChild(meta);
+    var items = document.createElement('div');
+    items.style.cssText = 'font-size:14px';
+    items.textContent = (o.items||[]).map(function(x){ return x.name + ' ×' + x.qty; }).join(' · ');
+    box.appendChild(items);
+    if(o.note){ var n=document.createElement('div'); n.style.cssText='color:var(--muted);font-size:13px'; n.textContent='ملاحظة: '+o.note; box.appendChild(n); }
+    var bar = document.createElement('div');
+    bar.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;align-items:center';
+    var badge = document.createElement('span');
+    badge.className = 'badge badge-navy';
+    badge.textContent = (ORD_STATUS[o.status]||[o.status||'—'])[0];
+    bar.appendChild(badge);
+    if(merchant){
+      Object.keys(ORD_STATUS).forEach(function(k){
+        var btn = document.createElement('button');
+        btn.type='button'; btn.className='btn btn-ghost'; btn.style.cssText='padding:4px 10px;font-size:13px';
+        btn.textContent = ORD_STATUS[k][0];
+        if(k === o.status){ btn.disabled = true; }
+        btn.addEventListener('click', async function(){
+          btn.disabled = true;
+          try {
+            await window.WASLA_ORDERS.updateStatus(o.id, k);
+            showMsg('ordMsg', L('تم تحديث حالة الطلب.','Order status updated.'), 'ok');
+            renderOrders();
+          } catch(e) { showMsg('ordMsg', L('ما قدرنا نحدّث: ','Could not update: ')+(e.code||e.message), 'warn'); btn.disabled=false; }
+        });
+        bar.appendChild(btn);
+      });
+    }
+    box.appendChild(bar);
+    return box;
+  }
+
+  async function renderOrders(){
+    var host = document.getElementById('ordersBody');
+    var merchant = state.user.role === 'merchant';
+    host.innerHTML = '<p style="color:var(--muted)">'+L('جاري تحميل الطلبات…','Loading orders…')+'</p>';
+    try {
+      var api = await window.WASLA_ORDERS.ready();
+      var u = api.user;
+      if(!u){ host.innerHTML = '<div class="acct-empty"><h3>'+L('ادخل بحسابك','Sign in')+'</h3><p>'+L('الطلبات تظهر بعد تسجيل الدخول.','Orders show after you sign in.')+'</p></div>'; return; }
+      var storeSlug = null;
+      if(merchant){
+        var prof = await api.getProfile();
+        storeSlug = prof && prof.storeSlug ? prof.storeSlug : null;
+      }
+      if(merchant && !storeSlug){
+        var opts = STORE_LIST.map(function(s){ return '<option value="'+s.slug+'">'+s.ar+'</option>'; }).join('');
+        host.innerHTML = '<div class="acct-empty"><h3>'+L('اربط متجرك','Link your store')+'</h3>'+
+          '<p>'+L('اختر متجرك من القائمة عشان توصلك طلباته هنا.','Pick your store so its orders reach you here.')+'</p>'+
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px">'+
+          '<select id="claimSlug" style="padding:10px;border:1px solid #e6e0d4;border-radius:10px">'+opts+'</select>'+
+          '<button class="btn btn-gold" type="button" id="claimBtn">'+L('اربط','Link')+'</button></div></div>';
+        document.getElementById('claimBtn').addEventListener('click', async function(){
+          var v = document.getElementById('claimSlug').value;
+          try { await api.setStoreSlug(v); showMsg('ordMsg', L('تم ربط المتجر.','Store linked.'), 'ok'); renderOrders(); }
+          catch(e) { showMsg('ordMsg', L('فشل الربط: ','Link failed: ')+(e.code||e.message), 'warn'); }
+        });
+        return;
+      }
+      var orders = await api.list(merchant, storeSlug);
+      if(!orders.length){
+        host.innerHTML = '<div class="acct-empty"><h3>'+L('ما فيه طلبات','No orders yet')+'</h3><p>'+
+          L('الطلبات الجديدة تظهر هنا لحظة ما تجيك.','New orders appear here the moment they arrive.')+'</p></div>';
+        return;
+      }
+      host.innerHTML = '';
+      orders.forEach(function(o){ host.appendChild(orderCard(o, merchant)); });
+      var msg = document.createElement('div'); msg.id='ordMsg'; msg.className='notice hide'; msg.style.marginTop='8px';
+      host.appendChild(msg);
+    } catch(e) {
+      host.innerHTML = '<p style="color:#B8322A">'+L('تعذّر تحميل الطلبات: ','Could not load orders: ')+(e.code||e.message)+'</p>';
+    }
   }
 
   function render(){

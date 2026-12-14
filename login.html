@@ -148,6 +148,47 @@
 </html>
 <script src="/wasla/firebase-config.js?v=7"></script>
 <script src="/wasla/auth.js?v=7"></script>
+<script type="module">
+(function(){
+  var S = "https://www.gstatic.com/firebasejs/10.12.5/";
+  var p = null;
+  window.WASLA_ORDERS = {
+    ready: function(){
+      if(p) return p;
+      p = (async function(){
+        var A = await import(S+"firebase-app.js"), AU = await import(S+"firebase-auth.js"), FS = await import(S+"firebase-firestore.js");
+        var app = A.getApps().length ? A.getApp() : A.initializeApp(window.WASLA_FIREBASE);
+        var auth = AU.getAuth(app), db = FS.getFirestore(app);
+        await new Promise(function(r){ if(auth.currentUser) return r(); var un=AU.onAuthStateChanged(auth,function(){ un(); r(); }); setTimeout(r,3000); });
+        return {
+          user: auth.currentUser, fs: FS, db: db,
+          getProfile: async function(){
+            if(!auth.currentUser) return null;
+            var d = await FS.getDoc(FS.doc(db,"merchants",auth.currentUser.uid));
+            return d.exists() ? d.data() : null;
+          },
+          setStoreSlug: async function(slug){
+            await FS.setDoc(FS.doc(db,"merchants",auth.currentUser.uid), {storeSlug: slug, storeSlugAt: Date.now()}, {merge:true});
+          },
+          list: async function(merchant, storeSlug){
+            var q = merchant
+              ? FS.query(FS.collection(db,"orders"), FS.where("storeSlug","==",storeSlug))
+              : FS.query(FS.collection(db,"orders"), FS.where("uid","==",auth.currentUser.uid));
+            var snap = await FS.getDocs(q);
+            var rows = snap.docs.map(function(d){ var o=d.data(); o.id=d.id; return o; });
+            rows.sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); });
+            return rows;
+          },
+          updateStatus: async function(id, status){
+            await FS.updateDoc(FS.doc(db,"orders",id), {status: status, statusAt: Date.now(), statusBy: auth.currentUser.uid});
+          }
+        };
+      })();
+      return p;
+    }
+  };
+})();
+</script>
 <script>
 (function(){
   var A=window.WASLA_AUTH, form=document.getElementById('loginForm'), msg=document.getElementById('formMsg'),
