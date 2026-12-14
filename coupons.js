@@ -308,6 +308,7 @@
 
   function mountCart() {
     if (cartState.mounting || document.getElementById('wsCouponBox')) return;
+    if (document.getElementById('codeBox')) return; /* نسخة مدمجة في HTML موجودة بالفعل */
     var totalEl = document.getElementById('cartTotal');
     if (!totalEl || !totalEl.parentElement) return;
     cartState.mounting = true;
@@ -550,6 +551,7 @@
     var tabs = document.getElementById('acctTabs');
     var ordersPanel = document.querySelector('.acct-panel[data-panel="orders"]');
     if (!tabs || !ordersPanel) return;
+    if (document.getElementById('codesBody')) return; /* نسخة مدمجة في HTML موجودة بالفعل */
 
     if (!document.getElementById('wsCodesPanel')) {
       var sec = document.createElement('section');
