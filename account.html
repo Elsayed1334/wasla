@@ -270,6 +270,7 @@
           }
         };
       })();
+      p.then(function(api){ window.WASLA_ORDERS.updateStatus = api.updateStatus; });
       return p;
     }
   };
@@ -351,7 +352,7 @@
     });
   }
 
-  var STORE_LIST = [{"slug":"nakheel-fashion","ar":"أزياء النخيل"},{"slug":"barzan-furniture","ar":"أثاث البرزان"},{"slug":"naqra-electronics","ar":"إلكترونيات النقرة"}];
+  var STORE_LIST = [{"slug": "nakheel-fashion", "ar": "أزياء النخيل"}, {"slug": "lamsat-hail", "ar": "لمسة حائل"}, {"slug": "rimal-boutique", "ar": "بوتيك رمال"}, {"slug": "hail-tech", "ar": "تقنية حائل"}, {"slug": "computer-world", "ar": "عالم الحاسب"}, {"slug": "north-audio", "ar": "صوتيات الشمال"}, {"slug": "bait-alkhashab", "ar": "بيت الخشب"}, {"slug": "sidra-furnishings", "ar": "مفروشات السدرة"}, {"slug": "raha-furniture", "ar": "أثاث الراحة"}, {"slug": "khat-altool", "ar": "مقهى خط الطول"}, {"slug": "bait-almandi", "ar": "مطعم بيت المندي"}, {"slug": "louz-sweets", "ar": "حلويات لوز"}, {"slug": "umm-abdullah-abayas", "ar": "عبايات أم عبدالله"}, {"slug": "wadi-hail-honey", "ar": "عسل وادي حائل"}, {"slug": "umm-faisal-cakes", "ar": "كيك بيت أم فيصل"}];
   var ORD_STATUS = {new:['جديد','New'],contacted:['تم التواصل','Contacted'],delivered:['تم التسليم','Delivered'],canceled:['ملغي','Canceled']};
 
   function orderCard(o, merchant){
