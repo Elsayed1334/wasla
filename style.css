@@ -695,3 +695,7 @@ select.input{padding-inline-start:40px;cursor:pointer}
 .acct-empty.big{padding:24px 16px}
 .acct-empty h3{font-family:var(--font-head);font-size:15.5px;color:var(--ink);margin-bottom:4px}
 .acct-empty p{font-size:12.5px;color:var(--muted);max-width:46ch;margin-inline:auto}
+
+/* near-me search (stores page) */
+.near-pill{background:#F4EBD6;color:#8a6a1f;border-radius:999px;padding:1px 8px;font-size:12px;margin-inline-start:4px;white-space:nowrap}
+.near-note{background:#F7F3EA;border:1px solid #E6E0D4;border-radius:12px;padding:10px 12px;margin:10px 0 4px;font-size:13px;color:#5b5346;line-height:1.7}

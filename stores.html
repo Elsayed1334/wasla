@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/wasla/style.css?v=8">
+<link rel="stylesheet" href="/wasla/style.css?v=9">
 <script src="/wasla/firebase-config.js"></script>
 <script defer src="/wasla/ads.js"></script>
 <script defer src="/wasla/overrides.js?v=2"></script>
@@ -77,6 +77,7 @@
           <option value="featured" data-en="Recommended">الأنسب</option>
           <option value="name" data-en="Name (A–Z)">الاسم</option>
           <option value="price" data-en="Cheapest first">الأقل سعرًا</option>
+          <option value="near" data-en="Closest to me">الأقرب لي</option>
         </select>
       </label>
     </div>
@@ -84,13 +85,15 @@
       <button class="chip is-on" type="button" data-cat=""><span data-en="All">الكل</span></button>
       <button class="chip" type="button" data-cat="clothing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9V7.5a2.2 2.2 0 1 1 2.2-2.2"/><path d="m3.5 16.5 8.5-6 8.5 6a1.5 1.5 0 0 1-.8 2.7H4.3a1.5 1.5 0 0 1-.8-2.7Z"/></svg><span data-en="Clothing">ملابس وأزياء</span></button><button class="chip" type="button" data-cat="electronics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.4 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg><span data-en="Electronics">إلكترونيات</span></button><button class="chip" type="button" data-cat="furniture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v9h10V4"/><path d="M5 13h14v3H5z"/><path d="M7 16v4M17 16v4"/></svg><span data-en="Furniture">أثاث ومفروشات</span></button><button class="chip" type="button" data-cat="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h11v6a5.5 5.5 0 0 1-11 0Z"/><path d="M16 9.5h1.8a2.2 2.2 0 0 1 0 4.4H16"/><path d="M5 21h11"/></svg><span data-en="Food &amp; Cafés">مطاعم ومقاهي</span></button><button class="chip" type="button" data-cat="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 8-6.5 8 6.5V20H4Z"/><path d="M9.5 20v-5.5h5V20"/></svg><span data-en="Home businesses">متاجر منزلية</span></button>
       <button class="chip" type="button" id="openOnly" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-en="Open now">مفتوح الآن</span></button>
+      <button class="chip" type="button" id="nearMe" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Near me">قريب مني</span></button>
     </div>
   </div>
+  <div class="near-note hide" id="nearNote" role="status"></div>
 
   <div class="result-line"><span><b id="resCount">15</b> <span data-en="stores">متجر</span></span>
     <span id="resHint" style="display:none"></span></div>
 
-  <div class="card-grid" id="grid"><article class="store-card reveal" data-name="أزياء النخيل al nakheel fashion متجر عبايات وأزياء نسائية في النقرة، نشتغل على أقمشة الكريب والكتان ونفصّل حسب الطلب. تشكيلة متجددة كل موسم وتوصيل داخل حائل. an abaya and womenswear shop in al naqra working with crepe and linen, with made-to-measure options and delivery inside hail." data-cat="clothing" data-hood="naqra" data-min="95" data-featured="1" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
+  <div class="card-grid" id="grid"><article class="store-card reveal" data-name="أزياء النخيل al nakheel fashion متجر عبايات وأزياء نسائية في النقرة، نشتغل على أقمشة الكريب والكتان ونفصّل حسب الطلب. تشكيلة متجددة كل موسم وتوصيل داخل حائل. an abaya and womenswear shop in al naqra working with crepe and linen, with made-to-measure options and delivery inside hail." data-cat="clothing" data-hood="naqra" data-min="95" data-featured="1" data-lat="27.4712" data-lon="41.69775" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
   <a href="/wasla/store-nakheel-fashion.html" class="store-link" aria-label="أزياء النخيل">
     <div class="store-cover" data-tint="navy"><span class="store-logo">ن</span></div>
   </a>
@@ -106,7 +109,7 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120451?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D8%B2%D9%8A%D8%A7%D8%A1%20%D8%A7%D9%84%D9%86%D8%AE%D9%8A%D9%84%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="لمسة حائل lamsat hail ملابس رجالية كلاسيكية وثياب صيفية وشتوية، مع خدمة كي وتجهيز فوري للمناسبات. classic menswear, summer and winter thobes, with pressing and same-day event preparation." data-cat="clothing" data-hood="barzan" data-min="145" data-featured="0" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
+</article><article class="store-card reveal" data-name="لمسة حائل lamsat hail ملابس رجالية كلاسيكية وثياب صيفية وشتوية، مع خدمة كي وتجهيز فوري للمناسبات. classic menswear, summer and winter thobes, with pressing and same-day event preparation." data-cat="clothing" data-hood="barzan" data-min="145" data-featured="0" data-lat="27.53118" data-lon="41.72233" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
   <a href="/wasla/store-lamsat-hail.html" class="store-link" aria-label="لمسة حائل">
     <div class="store-cover" data-tint="slate"><span class="store-logo">ل</span></div>
   </a>
@@ -122,7 +125,7 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120452?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%84%D9%85%D8%B3%D8%A9%20%D8%AD%D8%A7%D8%A6%D9%84%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="بوتيك رمال rimal boutique حقائب وإكسسوارات وعطور مختارة بعناية، قطع محدودة الكمية تُحدَّث أسبوعيًا. curated bags, accessories and perfumes, with limited pieces refreshed weekly." data-cat="clothing" data-hood="malqa" data-min="130" data-featured="1" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:00"], "6": ["18:00", "23:00"]}'>
+</article><article class="store-card reveal" data-name="بوتيك رمال rimal boutique حقائب وإكسسوارات وعطور مختارة بعناية، قطع محدودة الكمية تُحدَّث أسبوعيًا. curated bags, accessories and perfumes, with limited pieces refreshed weekly." data-cat="clothing" data-hood="malqa" data-min="130" data-featured="1" data-lat="27.55833" data-lon="41.66433" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:00"], "6": ["18:00", "23:00"]}'>
   <a href="/wasla/store-rimal-boutique.html" class="store-link" aria-label="بوتيك رمال">
     <div class="store-cover" data-tint="plum"><span class="store-logo">ر</span></div>
   </a>
@@ -138,7 +141,7 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120453?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A8%D9%88%D8%AA%D9%8A%D9%83%20%D8%B1%D9%85%D8%A7%D9%84%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="تقنية حائل hail tech جوالات وإكسسوارات وأجهزة صوتية، مع ضمان سنة على الأجهزة وتركيب الشاشات الواقية في المتجر. phones, accessories and audio gear with a one-year warranty and in-store screen protector fitting." data-cat="electronics" data-hood="jamia" data-min="79" data-featured="1" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
+</article><article class="store-card reveal" data-name="تقنية حائل hail tech جوالات وإكسسوارات وأجهزة صوتية، مع ضمان سنة على الأجهزة وتركيب الشاشات الواقية في المتجر. phones, accessories and audio gear with a one-year warranty and in-store screen protector fitting." data-cat="electronics" data-hood="jamia" data-min="79" data-featured="1" data-lat="27.58" data-lon="41.70192" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
   <a href="/wasla/store-hail-tech.html" class="store-link" aria-label="تقنية حائل">
     <div class="store-cover" data-tint="navy"><span class="store-logo">ت</span></div>
   </a>
@@ -154,7 +157,7 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120454?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AA%D9%82%D9%86%D9%8A%D8%A9%20%D8%AD%D8%A7%D8%A6%D9%84%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="عالم الحاسب computer world حواسيب وملحقات وخدمة صيانة أجهزة داخل المتجر، وتركيب أنظمة ونسخ احتياطية. computers, peripherals and in-store repair, plus system setup and backups." data-cat="electronics" data-hood="sababa" data-min="65" data-featured="0" data-hours='{"0": ["09:00", "14:00"], "1": ["09:00", "14:00"], "2": ["09:00", "14:00"], "3": ["09:00", "14:00"], "4": ["09:00", "14:00"], "6": ["09:00", "14:00"]}'>
+</article><article class="store-card reveal" data-name="عالم الحاسب computer world حواسيب وملحقات وخدمة صيانة أجهزة داخل المتجر، وتركيب أنظمة ونسخ احتياطية. computers, peripherals and in-store repair, plus system setup and backups." data-cat="electronics" data-hood="sababa" data-min="65" data-featured="0" data-lat="27.52192" data-lon="41.66208" data-hours='{"0": ["09:00", "14:00"], "1": ["09:00", "14:00"], "2": ["09:00", "14:00"], "3": ["09:00", "14:00"], "4": ["09:00", "14:00"], "6": ["09:00", "14:00"]}'>
   <a href="/wasla/store-computer-world.html" class="store-link" aria-label="عالم الحاسب">
     <div class="store-cover" data-tint="slate"><span class="store-logo">ع</span></div>
   </a>
@@ -170,7 +173,7 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120455?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B9%D8%A7%D9%84%D9%85%20%D8%A7%D9%84%D8%AD%D8%A7%D8%B3%D8%A8%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="صوتيات الشمال north audio سماعات ومكبرات صوت وأنظمة صوت للمنزل والاستوديو، وتجربة سماع داخل المتجر. headphones, speakers and home or studio sound systems, with an in-store listening room." data-cat="electronics" data-hood="khalidiya" data-min="45" data-featured="0" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
+</article><article class="store-card reveal" data-name="صوتيات الشمال north audio سماعات ومكبرات صوت وأنظمة صوت للمنزل والاستوديو، وتجربة سماع داخل المتجر. headphones, speakers and home or studio sound systems, with an in-store listening room." data-cat="electronics" data-hood="khalidiya" data-min="45" data-featured="0" data-lat="27.52942" data-lon="41.74367" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
   <a href="/wasla/store-north-audio.html" class="store-link" aria-label="صوتيات الشمال">
     <div class="store-cover" data-tint="teal"><span class="store-logo">ص</span></div>
   </a>
@@ -186,7 +189,7 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120456?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B5%D9%88%D8%AA%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%85%D8%A7%D9%84%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="بيت الخشب wood house أثاث خشبي طبيعي وغرف طعام ومكاتب منزلية، تفصيل حسب المقاس مع معاينة قبل التنفيذ. solid-wood furniture, dining sets and home offices, made to measure with a preview before building." data-cat="furniture" data-hood="rawda" data-min="320" data-featured="1" data-hours='{"0": ["10:00", "13:00"], "1": ["16:00", "22:00"], "2": ["16:00", "22:00"], "3": ["16:00", "22:00"], "4": ["16:00", "22:00"], "6": ["16:00", "22:00"]}'>
+</article><article class="store-card reveal" data-name="بيت الخشب wood house أثاث خشبي طبيعي وغرف طعام ومكاتب منزلية، تفصيل حسب المقاس مع معاينة قبل التنفيذ. solid-wood furniture, dining sets and home offices, made to measure with a preview before building." data-cat="furniture" data-hood="rawda" data-min="320" data-featured="1" data-lat="27.55725" data-lon="41.72825" data-hours='{"0": ["10:00", "13:00"], "1": ["16:00", "22:00"], "2": ["16:00", "22:00"], "3": ["16:00", "22:00"], "4": ["16:00", "22:00"], "6": ["16:00", "22:00"]}'>
   <a href="/wasla/store-bait-alkhashab.html" class="store-link" aria-label="بيت الخشب">
     <div class="store-cover" data-tint="gold"><span class="store-logo">ب</span></div>
   </a>
@@ -202,7 +205,7 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120457?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D8%AE%D8%B4%D8%A8%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="مفروشات السدرة sidra furnishings سجاد وستائر ومفارش سرير، مع خدمة قياس وتركيب الستائر داخل حائل. rugs, curtains and bedding, with measuring and curtain installation across hail." data-cat="furniture" data-hood="wasita" data-min="95" data-featured="0" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
+</article><article class="store-card reveal" data-name="مفروشات السدرة sidra furnishings سجاد وستائر ومفارش سرير، مع خدمة قياس وتركيب الستائر داخل حائل. rugs, curtains and bedding, with measuring and curtain installation across hail." data-cat="furniture" data-hood="wasita" data-min="95" data-featured="0" data-lat="27.51108" data-lon="41.691" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
   <a href="/wasla/store-sidra-furnishings.html" class="store-link" aria-label="مفروشات السدرة">
     <div class="store-cover" data-tint="plum"><span class="store-logo">س</span></div>
   </a>
@@ -218,7 +221,7 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120458?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%85%D9%81%D8%B1%D9%88%D8%B4%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D8%AF%D8%B1%D8%A9%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="أثاث الراحة raha furniture غرف نوم وكنب وطاولات، عروض تقسيط داخل المتجر وتوصيل وتركيب في نفس اليوم. bedrooms, sofas and tables, with in-store instalments and same-day delivery and assembly." data-cat="furniture" data-hood="barzan" data-min="620" data-featured="0" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
+</article><article class="store-card reveal" data-name="أثاث الراحة raha furniture غرف نوم وكنب وطاولات، عروض تقسيط داخل المتجر وتوصيل وتركيب في نفس اليوم. bedrooms, sofas and tables, with in-store instalments and same-day delivery and assembly." data-cat="furniture" data-hood="barzan" data-min="620" data-featured="0" data-lat="27.53377" data-lon="41.7215" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
   <a href="/wasla/store-raha-furniture.html" class="store-link" aria-label="أثاث الراحة">
     <div class="store-cover" data-tint="slate"><span class="store-logo">أ</span></div>
   </a>
@@ -234,7 +237,7 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120459?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D8%AB%D8%A7%D8%AB%20%D8%A7%D9%84%D8%B1%D8%A7%D8%AD%D8%A9%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="مقهى خط الطول khat al tool coffee قهوة مختصة محمصة محليًا، حبوب أسبوعية ووصفات v60 ولاتيه، وجلسات داخلية هادئة. specialty coffee roasted locally, weekly beans, v60 and latte, with quiet indoor seating." data-cat="food" data-hood="naqra" data-min="16" data-featured="1" data-hours='{"0": ["06:00", "23:30"], "1": ["06:00", "23:30"], "2": ["06:00", "23:30"], "3": ["06:00", "23:30"], "4": ["06:00", "23:30"], "5": ["06:00", "23:30"], "6": ["06:00", "23:30"]}'>
+</article><article class="store-card reveal" data-name="مقهى خط الطول khat al tool coffee قهوة مختصة محمصة محليًا، حبوب أسبوعية ووصفات v60 ولاتيه، وجلسات داخلية هادئة. specialty coffee roasted locally, weekly beans, v60 and latte, with quiet indoor seating." data-cat="food" data-hood="naqra" data-min="16" data-featured="1" data-lat="27.47045" data-lon="41.69708" data-hours='{"0": ["06:00", "23:30"], "1": ["06:00", "23:30"], "2": ["06:00", "23:30"], "3": ["06:00", "23:30"], "4": ["06:00", "23:30"], "5": ["06:00", "23:30"], "6": ["06:00", "23:30"]}'>
   <a href="/wasla/store-khat-altool.html" class="store-link" aria-label="مقهى خط الطول">
     <div class="store-cover" data-tint="gold"><span class="store-logo">خ</span></div>
   </a>
@@ -250,7 +253,7 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120460?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%85%D9%82%D9%87%D9%89%20%D8%AE%D8%B7%20%D8%A7%D9%84%D8%B7%D9%88%D9%84%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="مطعم بيت المندي bait al mandi مندي لحم ودجاج على الحطب، مع غرف عائلية وخدمة طلبات للمناسبات والولائم. wood-fired lamb and chicken mandi, with family rooms and catering for gatherings." data-cat="food" data-hood="jamia" data-min="18" data-featured="1" data-hours='{"0": ["11:30", "23:30"], "1": ["11:30", "23:30"], "2": ["11:30", "23:30"], "3": ["11:30", "23:30"], "4": ["11:30", "23:30"], "5": ["11:30", "23:30"], "6": ["11:30", "23:30"]}'>
+</article><article class="store-card reveal" data-name="مطعم بيت المندي bait al mandi مندي لحم ودجاج على الحطب، مع غرف عائلية وخدمة طلبات للمناسبات والولائم. wood-fired lamb and chicken mandi, with family rooms and catering for gatherings." data-cat="food" data-hood="jamia" data-min="18" data-featured="1" data-lat="27.5795" data-lon="41.70208" data-hours='{"0": ["11:30", "23:30"], "1": ["11:30", "23:30"], "2": ["11:30", "23:30"], "3": ["11:30", "23:30"], "4": ["11:30", "23:30"], "5": ["11:30", "23:30"], "6": ["11:30", "23:30"]}'>
   <a href="/wasla/store-bait-almandi.html" class="store-link" aria-label="مطعم بيت المندي">
     <div class="store-cover" data-tint="navy"><span class="store-logo">م</span></div>
   </a>
@@ -266,7 +269,7 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120461?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%AF%D9%8A%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="حلويات لوز louz sweets حلويات شرقية ومعمول وبقلاوة تُحضَّر يوميًا، وتوزيعات مناسبات بطلب مسبق. eastern sweets, maamoul and baklava made daily, plus made-to-order occasion trays." data-cat="food" data-hood="malqa" data-min="65" data-featured="0" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
+</article><article class="store-card reveal" data-name="حلويات لوز louz sweets حلويات شرقية ومعمول وبقلاوة تُحضَّر يوميًا، وتوزيعات مناسبات بطلب مسبق. eastern sweets, maamoul and baklava made daily, plus made-to-order occasion trays." data-cat="food" data-hood="malqa" data-min="65" data-featured="0" data-lat="27.55792" data-lon="41.663" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
   <a href="/wasla/store-louz-sweets.html" class="store-link" aria-label="حلويات لوز">
     <div class="store-cover" data-tint="plum"><span class="store-logo">ح</span></div>
   </a>
@@ -282,7 +285,7 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120462?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA%20%D9%84%D9%88%D8%B2%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="عبايات أم عبدالله umm abdullah abayas مشغل منزلي للعبايات المطرزة يدويًا، تفصيل على المقاس وتسليم خلال أسبوع. a home atelier for hand-embroidered abayas, made to measure with one-week delivery." data-cat="home" data-hood="sababa" data-min="40" data-featured="0" data-hours='{"0": ["10:00", "20:00"], "1": ["10:00", "20:00"], "2": ["10:00", "20:00"], "3": ["10:00", "20:00"], "4": ["10:00", "20:00"], "5": ["10:00", "20:00"], "6": ["10:00", "20:00"]}'>
+</article><article class="store-card reveal" data-name="عبايات أم عبدالله umm abdullah abayas مشغل منزلي للعبايات المطرزة يدويًا، تفصيل على المقاس وتسليم خلال أسبوع. a home atelier for hand-embroidered abayas, made to measure with one-week delivery." data-cat="home" data-hood="sababa" data-min="40" data-featured="0" data-lat="27.51975" data-lon="41.66108" data-hours='{"0": ["10:00", "20:00"], "1": ["10:00", "20:00"], "2": ["10:00", "20:00"], "3": ["10:00", "20:00"], "4": ["10:00", "20:00"], "5": ["10:00", "20:00"], "6": ["10:00", "20:00"]}'>
   <a href="/wasla/store-umm-abdullah-abayas.html" class="store-link" aria-label="عبايات أم عبدالله">
     <div class="store-cover" data-tint="plum"><span class="store-logo">أ</span></div>
   </a>
@@ -298,7 +301,7 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120463?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B9%D8%A8%D8%A7%D9%8A%D8%A7%D8%AA%20%D8%A3%D9%85%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="عسل وادي حائل wadi hail honey عسل سدر وطلح من مناحل محلية، معصور على البارد بعبوات زجاجية مختومة. sidr and talh honey from local apiaries, cold-extracted in sealed glass jars." data-cat="home" data-hood="rawda" data-min="90" data-featured="1" data-hours='{"0": ["09:00", "21:00"], "1": ["09:00", "21:00"], "2": ["09:00", "21:00"], "3": ["09:00", "21:00"], "4": ["09:00", "21:00"], "5": ["09:00", "21:00"], "6": ["09:00", "21:00"]}'>
+</article><article class="store-card reveal" data-name="عسل وادي حائل wadi hail honey عسل سدر وطلح من مناحل محلية، معصور على البارد بعبوات زجاجية مختومة. sidr and talh honey from local apiaries, cold-extracted in sealed glass jars." data-cat="home" data-hood="rawda" data-min="90" data-featured="1" data-lat="27.55908" data-lon="41.72767" data-hours='{"0": ["09:00", "21:00"], "1": ["09:00", "21:00"], "2": ["09:00", "21:00"], "3": ["09:00", "21:00"], "4": ["09:00", "21:00"], "5": ["09:00", "21:00"], "6": ["09:00", "21:00"]}'>
   <a href="/wasla/store-wadi-hail-honey.html" class="store-link" aria-label="عسل وادي حائل">
     <div class="store-cover" data-tint="gold"><span class="store-logo">ع</span></div>
   </a>
@@ -314,7 +317,7 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120464?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B9%D8%B3%D9%84%20%D9%88%D8%A7%D8%AF%D9%8A%20%D8%AD%D8%A7%D8%A6%D9%84%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="كيك بيت أم فيصل umm faisal cakes كيك وتشيز كيك وتوزيعات مناسبات تُخبز حسب الطلب، مع خيارات بدون سكر مضاف. cakes, cheesecakes and occasion boxes baked to order, with a no-added-sugar option." data-cat="home" data-hood="wasita" data-min="85" data-featured="0" data-hours='{"0": ["10:00", "22:00"], "1": ["10:00", "22:00"], "2": ["10:00", "22:00"], "3": ["10:00", "22:00"], "4": ["10:00", "22:00"], "5": ["10:00", "22:00"], "6": ["10:00", "22:00"]}'>
+</article><article class="store-card reveal" data-name="كيك بيت أم فيصل umm faisal cakes كيك وتشيز كيك وتوزيعات مناسبات تُخبز حسب الطلب، مع خيارات بدون سكر مضاف. cakes, cheesecakes and occasion boxes baked to order, with a no-added-sugar option." data-cat="home" data-hood="wasita" data-min="85" data-featured="0" data-lat="27.51" data-lon="41.692" data-hours='{"0": ["10:00", "22:00"], "1": ["10:00", "22:00"], "2": ["10:00", "22:00"], "3": ["10:00", "22:00"], "4": ["10:00", "22:00"], "5": ["10:00", "22:00"], "6": ["10:00", "22:00"]}'>
   <a href="/wasla/store-umm-faisal-cakes.html" class="store-link" aria-label="كيك بيت أم فيصل">
     <div class="store-cover" data-tint="teal"><span class="store-logo">ك</span></div>
   </a>
@@ -389,6 +392,37 @@
       resCount=document.getElementById('resCount'),openOnly=document.getElementById('openOnly');
   var cards=[].slice.call(grid.querySelectorAll('.store-card'));
   var cat='';
+  var me=null,nearBtn=document.getElementById('nearMe'),nearNote=document.getElementById('nearNote');
+  function km(a,b,c,d){var R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,
+    s=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);
+    return 2*R*Math.asin(Math.sqrt(s));}
+  function note(t){nearNote.textContent=t||'';nearNote.classList.toggle('hide',!t);}
+  function paintDist(){
+    cards.forEach(function(el){
+      var d=km(me.lat,me.lon,+el.getAttribute('data-lat'),+el.getAttribute('data-lon'));
+      el.setAttribute('data-dist',d.toFixed(2));
+      var meta=el.querySelector('.store-meta');if(!meta)return;
+      var pill=meta.querySelector('.near-pill');
+      if(!pill){pill=document.createElement('span');pill.className='near-pill';meta.appendChild(pill);}
+      pill.textContent='~'+(d<1?Math.round(d*1000)+' م':d.toFixed(1)+' كم');
+    });
+  }
+  function dropDist(){cards.forEach(function(el){el.removeAttribute('data-dist');var p=el.querySelector('.near-pill');if(p)p.remove();});}
+  nearBtn.addEventListener('click',function(){
+    if(me){me=null;nearBtn.setAttribute('aria-pressed','false');nearBtn.classList.remove('is-on');
+      dropDist();note('');if(sort.value==='near')sort.value='featured';apply();return;}
+    if(!navigator.geolocation){note('متصفحك ما يدعم تحديد الموقع. اختار الحي من الفلتر.');return;}
+    note('بنحدد موقعك…');
+    navigator.geolocation.getCurrentPosition(function(p){
+      me={lat:p.coords.latitude,lon:p.coords.longitude};
+      nearBtn.setAttribute('aria-pressed','true');nearBtn.classList.add('is-on');
+      paintDist();sort.value='near';
+      note('المسافات تقريبية من موقعك الحالي. موقعك بيتحدد جوه متصفحك بس، ما يتخزنش ولا يتبعت لأي جهة.');
+      apply();
+    },function(){
+      note('ما قدرنا نحدد موقعك. اختار الحي من الفلتر عشان تلاقي المتاجر القريبة.');
+    },{timeout:9000,maximumAge:120000});
+  });
   var params=new URLSearchParams(location.search);
   if(params.get('q')) q.value=params.get('q');
   if(params.get('cat')) cat=params.get('cat');
@@ -417,6 +451,7 @@
     var sorted=list.slice().sort(function(a,b){
       if(s==='name') return a[0].getAttribute('data-name').localeCompare(b[0].getAttribute('data-name'));
       if(s==='price') return (+a[0].getAttribute('data-min'))-(+b[0].getAttribute('data-min'));
+      if(s==='near' && me) return (+a[0].getAttribute('data-dist'))-(+b[0].getAttribute('data-dist'));
       return (+b[0].getAttribute('data-featured'))-(+a[0].getAttribute('data-featured'));
     });
     sorted.forEach(function(p){grid.appendChild(p[0])});
@@ -439,6 +474,7 @@
     openOnly.classList.toggle('is-on',!on);apply();
   });
   [q,hood,price,sort].forEach(function(el){el.addEventListener('input',apply);el.addEventListener('change',apply)});
+  sort.addEventListener('change',function(){if(sort.value==='near'&&!me)nearBtn.click();});
   document.getElementById('clearAll').addEventListener('click',function(){
     q.value='';hood.value='';price.value='0';cat='';openOnly.setAttribute('aria-pressed','false');openOnly.classList.remove('is-on');
     document.querySelectorAll('.chip[data-cat]').forEach(function(x){x.classList.toggle('is-on',x.getAttribute('data-cat')==='')});
