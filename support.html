@@ -149,9 +149,11 @@
       }
     }
     var uid = auth.currentUser.uid;
-    var q = FS.query(FS.collection(db, "messages"), FS.where("threadId", "==", uid), FS.orderBy("createdAt", "asc"));
+    var q = FS.query(FS.collection(db, "messages"), FS.where("uid", "==", uid));
     FS.onSnapshot(q, function(snap){
-      paint(snap.docs.map(function(d){ var o=d.data(); o.id=d.id; return o; }));
+      var list = snap.docs.map(function(d){ var o=d.data(); o.id=d.id; return o; });
+      list.sort(function(a,b){ return (a.createdAt||0)-(b.createdAt||0); });
+      paint(list);
     }, function(err){
       msg("تعذّر تحميل الرسائل: " + (err.code || err.message), false);
     });
