@@ -381,6 +381,42 @@
     return 'WS-' + out;
   }
 
+  var dashOrders = null;
+
+  /* يوضّح على كارت الطلب إنه اتخصم منه كود، للتاجر */
+  function annotateOrders(orders) {
+    var host = document.getElementById('ordersBody');
+    if (!host || !orders || !orders.length) return;
+    var cards = Array.prototype.slice.call(host.children).filter(function (n) {
+      return n.tagName === 'DIV' && (n.textContent || '').indexOf('ر.س') >= 0;
+    });
+    cards.forEach(function (card) {
+      if (card.querySelector('[data-ws-code]')) return;
+      var txt = card.textContent || '';
+      var hit = null;
+      for (var i = 0; i < orders.length; i++) {
+        var o = orders[i];
+        if (!o.code) continue;
+        if (txt.indexOf((Number(o.total) || 0) + ' ر.س') < 0) continue;
+        if (o.phone && txt.indexOf(String(o.phone)) < 0) continue;
+        hit = o; break;
+      }
+      if (!hit) return;
+      var d = document.createElement('div');
+      d.setAttribute('data-ws-code', '1');
+      d.style.cssText = 'font-size:13px;color:#1f7a4d;font-weight:700';
+      d.textContent = 'كود الخصم: ' + hit.code + ' — خصم ' + (Number(hit.discount) || 0) + ' ر.س'
+        + (hit.subtotal ? (' (قبل الخصم ' + (Number(hit.subtotal) || 0) + ' ر.س)') : '');
+      card.appendChild(d);
+    });
+  }
+
+  async function loadDashOrders(fb, slug) {
+    var snap = await fb.FS.getDocs(fb.FS.query(fb.FS.collection(fb.db, 'orders'), fb.FS.where('storeSlug', '==', slug)));
+    dashOrders = snap.docs.map(function (d) { return d.data() || {}; });
+    return dashOrders;
+  }
+
   async function renderCodes() {
     var host = document.getElementById('wsCodesBody');
     if (!host) return;
@@ -405,10 +441,8 @@
       var codes = (prof && Array.isArray(prof.codes)) ? prof.codes.slice() : [];
 
       var orders = [];
-      try {
-        var snap = await FS.getDocs(FS.query(FS.collection(db, 'orders'), FS.where('storeSlug', '==', slug)));
-        orders = snap.docs.map(function (d) { return d.data() || {}; });
-      } catch (e) { orders = []; }
+      try { orders = await loadDashOrders(fb, slug); } catch (e) { orders = []; }
+      annotateOrders(orders);
       var counts = {};
       orders.forEach(function (o) {
         if (o.code) {
@@ -578,6 +612,28 @@
     }
     ensureTab();
     new MutationObserver(ensureTab).observe(tabs, { childList: true });
+
+    var ordersBody = document.getElementById('ordersBody');
+    if (ordersBody) {
+      var tmr = null;
+      new MutationObserver(function () {
+        if (tmr) clearTimeout(tmr);
+        tmr = setTimeout(async function () {
+          try {
+            if (!dashOrders) {
+              var fb = await boot();
+              var u = fb.auth.currentUser;
+              if (!u) return;
+              var profSnap = await fb.FS.getDoc(fb.FS.doc(fb.db, 'merchants', u.uid));
+              var slug = profSnap.exists() ? (profSnap.data().storeSlug || '') : '';
+              if (!slug) return;
+              await loadDashOrders(fb, slug);
+            }
+            annotateOrders(dashOrders);
+          } catch (e) {}
+        }, 400);
+      }).observe(ordersBody, { childList: true });
+    }
 
     var panel = document.getElementById('wsCodesPanel');
     new MutationObserver(function () {
