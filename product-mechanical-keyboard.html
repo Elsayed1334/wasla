@@ -238,14 +238,16 @@
       var A=await import(S+'firebase-app.js'), FS=await import(S+'firebase-firestore.js');
       for(var i=0;i<25 && !window.WASLA_FIREBASE;i++){ await new Promise(function(r){setTimeout(r,150)}); }
       if(!window.WASLA_FIREBASE) return;
-      var app=A.getApps().length?A.getApp():A.initializeApp(window.WASLA_FIREBASE);
+      var app;
+      try { app=A.getApp('wasla-views'); }
+      catch(e) { app=A.initializeApp(window.WASLA_FIREBASE,'wasla-views'); }
       var db=FS.getFirestore(app);
-      try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
       await FS.addDoc(FS.collection(db,'views'), {
         storeSlug: 'computer-world' || 'mechanical-keyboard',
         productSlug: 'mechanical-keyboard' || null,
         ts: Date.now()
       });
+      try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
     }catch(e){}
   })();
 })();
