@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>السلة — وصلة</title>
+<meta name="description" content="سلة مشترياتك في وصلة: راجع المنتجات وأرسل الطلب للمتجر.">
+<link rel="canonical" href="https://elsayed1334.github.io/wasla/cart.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="وصلة | WASLA">
+<meta property="og:title" content="السلة — وصلة">
+<meta property="og:description" content="سلة مشترياتك في وصلة: راجع المنتجات وأرسل الطلب للمتجر.">
+<meta property="og:image" content="https://elsayed1334.github.io/wasla/logo-full.jpg">
+<meta property="og:url" content="https://elsayed1334.github.io/wasla/cart.html">
+<meta name="theme-color" content="#0E2A5A">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/wasla/favicon.png" sizes="any">
+<link rel="apple-touch-icon" href="/wasla/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/wasla/style.css?v=7">
+<script src="/wasla/firebase-config.js"></script>
+<script defer src="/wasla/ads.js"></script>
+<meta name="robots" content="noindex"><script src="/wasla/firebase-config.js"></script></head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="/wasla/" aria-label="وصلة — الصفحة الرئيسية">
+      <img src="/wasla/emblem.png" alt="شعار وصلة" width="150" height="70">
+      <span class="brand-txt"><span class="brand-ar">وصلة</span><span class="brand-en">WASLA</span></span>
+    </a>
+    <nav class="nav-main" aria-label="التنقل الرئيسي">
+      <a href="/wasla/" data-en="Home">الرئيسية</a>
+      <a href="/wasla/stores.html" data-en="Stores">المتاجر</a>
+      <a href="/wasla/offers.html" data-en="Offers">العروض</a>
+      <a href="/wasla/about.html" data-en="About">عن وصلة</a>
+    </nav>
+    <div class="header-tools">
+      <button class="lang-toggle" type="button" aria-label="تبديل اللغة"><span class="lbl">EN</span></button>
+      <a class="icon-btn" href="/wasla/favorites.html" aria-label="المفضلة" data-en-aria="Saved items">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg><span class="fav-count" data-show="0">0</span>
+      </a>
+      <a class="icon-btn" href="/wasla/cart.html" aria-label="السلة" data-en-aria="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="fav-count cart-count" data-show="0">0</span></a>
+      <a class="icon-btn" href="/wasla/account.html" aria-label="حسابي" data-en-aria="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></a>
+    </div>
+  </div>
+</header>
+<div id="adsBar" role="complementary" aria-label="إعلانات"></div>
+<main class="wrap" style="padding-block:20px 40px">
+  <h1 style="font-size:clamp(22px,3.2vw,30px);margin-bottom:4px" data-en="Your cart">سلتك</h1>
+  <p style="color:var(--muted);margin-top:0" data-en="Review your items, then send the order. Payment is on delivery.">راجع المنتجات وبعدها ابعت الطلب. الدفع عند الاستلام.</p>
+
+  <div id="cartEmpty" class="empty hide">
+    <div class="empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></div>
+    <h3 data-en="Your cart is empty">السلة فاضية</h3>
+    <p data-en="Add products from any store page.">ضيف منتجات من صفحة أي متجر.</p>
+    <a class="btn btn-gold" href="/wasla/stores.html" data-en="Browse stores">تصفح المتاجر</a>
+  </div>
+
+  <div id="cartWrap" class="hide">
+    <div class="panel" style="margin-top:14px">
+      <div id="cartList" style="display:grid;gap:10px"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid #e6e0d4">
+        <span data-en="Total">الإجمالي</span><strong id="cartTotal">0</strong>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <h2 style="margin-bottom:8px" data-en="Order details">بيانات الطلب</h2>
+      <div style="display:grid;gap:10px;max-width:520px">
+        <label><span data-en="Your name">اسمك</span>
+          <input id="ordName" type="text" placeholder="الاسم الكامل" style="width:100%;padding:10px;border:1px solid #e6e0d4;border-radius:10px;margin-top:4px"></label>
+        <label><span data-en="Mobile number">رقم الجوال</span>
+          <input id="ordPhone" type="tel" inputmode="tel" placeholder="05XXXXXXXX" style="width:100%;padding:10px;border:1px solid #e6e0d4;border-radius:10px;margin-top:4px"></label>
+        <label><span data-en="Address / notes">العنوان أو ملاحظات</span>
+          <textarea id="ordNote" rows="2" placeholder="الحي، أقرب علامة، أو أي ملاحظة" style="width:100%;padding:10px;border:1px solid #e6e0d4;border-radius:10px;margin-top:4px"></textarea></label>
+      </div>
+      <div id="ordMsg" class="notice hide" style="margin-top:12px"></div>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <button id="ordSend" class="btn btn-gold" type="button" data-en="Send the order">ابعت الطلب</button>
+        <a class="btn btn-ghost" href="/wasla/stores.html" data-en="Keep shopping">كمّل تسوق</a>
+      </div>
+      <p style="color:var(--muted);font-size:13px;margin-top:10px" data-en="Cash on delivery. The store contacts you to confirm the order and delivery.">الدفع عند الاستلام. المتجر بيتواصل معاك لتأكيد الطلب والتوصيل.</p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <div>
+        <div class="footer-brand">
+          <span class="footer-chip"><img src="/wasla/emblem.png" alt="وصلة" width="120" height="56"></span>
+          <span><span class="ar">وصلة</span><br><span class="en">WASLA</span></span>
+        </div>
+        <p class="footer-note" data-en="A directory that brings Hail's stores, products and offers into one place, and connects customers straight to the shop.">دليل يجمع متاجر حائل ومنتجاتها وعروضها في مكان واحد، ويوصّل العميل بالمتجر مباشرة.</p>
+        <p class="footer-note" style="margin-top:8px"><span class="demo-pill">بيانات تجريبية للعرض</span></p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Browse">تصفح</h4>
+        <a href="/wasla/stores.html" data-en="All stores">كل المتاجر</a>
+        <a href="/wasla/offers.html" data-en="Offers">العروض</a>
+        <a href="/wasla/favorites.html" data-en="Saved items">المفضلة</a>
+        <a href="/wasla/about.html" data-en="About Wasla">عن وصلة</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="For merchants">لأصحاب المتاجر</h4>
+        <a href="/wasla/signup.html?role=merchant" data-en="Merchant sign-up">تسجيل تاجر</a>
+        <a href="/wasla/login.html?role=merchant" data-en="Merchant sign-in">دخول التاجر</a>
+        <a href="/wasla/about.html#merchants" data-en="Add your store">أضف متجرك</a>
+        <a href="/wasla/about.html#faq" data-en="FAQ">الأسئلة الشائعة</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Your account">حسابك</h4>
+        <a href="/wasla/login.html" data-en="Sign in">تسجيل الدخول</a>
+        <a href="/wasla/signup.html" data-en="Create an account">حساب جديد</a>
+        <a href="/wasla/account.html" data-en="My account">حسابي</a>
+        <a href="/wasla/about.html#policy" data-en="Listing policy">سياسة الإدراج</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 وصلة — كل الأسواق.. في وصلة واحدة</span>
+      <span data-en="Demo build for Hail · no online payment">نسخة تجريبية لحائل · بدون دفع إلكتروني</span>
+    </div>
+  </div>
+</footer>
+<script src="/wasla/app.js?v=7" defer></script>
+</body>
+</html>
+<nav class="tabbar" aria-label="التنقل السفلي"><a href="/wasla/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 8-6.5 8 6.5V20H4Z"/><path d="M9.5 20v-5.5h5V20"/></svg><span data-en="Home">الرئيسية</span></a><a href="/wasla/stores.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9h16v-9"/><path d="M3 10l1.6-5.5h14.8L21 10a3 3 0 0 1-5.4 1.2A3 3 0 0 1 12 12a3 3 0 0 1-3.6-.8A3 3 0 0 1 3 10Z"/><path d="M9.5 19v-4.5h5V19"/></svg><span data-en="Stores">المتاجر</span></a><a href="/wasla/offers.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 3.5H20v7.4l-8.6 8.6a2 2 0 0 1-2.8 0L4 14.9a2 2 0 0 1 0-2.8Z"/><circle cx="16.5" cy="7.5" r="1.2"/></svg><span data-en="Offers">العروض</span></a><a href="/wasla/favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg><span data-en="Saved">المفضلة</span></a><a href="/wasla/account.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg><span data-en="Account">حسابي</span></a></nav>
+<script type="module">
+(function(){
+  var S = "https://www.gstatic.com/firebasejs/10.12.5/";
+  var LS = 'wasla_cart';
+  var ctx = {};
+  function items(){ try { return JSON.parse(localStorage.getItem(LS)) || []; } catch(e) { return []; } }
+  function save(l){ try { localStorage.setItem(LS, JSON.stringify(l)); } catch(e) {} paint(); }
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  function money(n){ return (Number(n)||0).toLocaleString("en-US") + " ر.س"; }
+  function showMsg(text, ok){
+    var m=document.getElementById("ordMsg"); m.className="notice"; m.classList.remove("hide");
+    m.style.borderColor = ok ? "var(--gold)" : "#c0392b"; m.textContent=text;
+  }
+
+  function paint(){
+    var list = items();
+    var wrap = document.getElementById("cartWrap"), empty = document.getElementById("cartEmpty"), host = document.getElementById("cartList");
+    if(!list.length){ wrap.classList.add("hide"); empty.classList.remove("hide"); return; }
+    empty.classList.add("hide"); wrap.classList.remove("hide");
+    host.innerHTML = "";
+    var total = 0;
+    list.forEach(function(it, i){
+      total += (Number(it.price)||0) * (Number(it.qty)||1);
+      var row = el("div");
+      row.style.cssText = "display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid #f0eade;padding-bottom:8px";
+      var info = el("div");
+      var nm = el("div", null, it.name || it.slug); nm.style.fontWeight = "700";
+      var st = el("div", null, it.storeName || it.store); st.style.cssText = "color:var(--muted);font-size:13px";
+      info.appendChild(nm); info.appendChild(st);
+      var right = el("div"); right.style.cssText = "display:flex;align-items:center;gap:8px";
+      var minus = el("button", "btn btn-ghost", "−"); minus.type="button"; minus.style.padding="4px 10px";
+      var qty = el("strong", null, String(it.qty||1));
+      var plus = el("button", "btn btn-ghost", "+"); plus.type="button"; plus.style.padding="4px 10px";
+      var price = el("strong", null, money((Number(it.price)||0)*(Number(it.qty)||1)));
+      minus.addEventListener("click", function(){ var l=items(); if((l[i].qty||1)>1) l[i].qty=(l[i].qty||1)-1; else l.splice(i,1); save(l); });
+      plus.addEventListener("click", function(){ var l=items(); l[i].qty=(l[i].qty||1)+1; save(l); });
+      var del = el("button", "btn btn-ghost", "حذف"); del.type="button"; del.style.cssText="padding:4px 10px;color:#B8322A";
+      del.addEventListener("click", function(){ var l=items(); l.splice(i,1); save(l); });
+      right.appendChild(minus); right.appendChild(qty); right.appendChild(plus); right.appendChild(price); right.appendChild(del);
+      row.appendChild(info); row.appendChild(right);
+      host.appendChild(row);
+    });
+    document.getElementById("cartTotal").textContent = money(total);
+  }
+
+  async function send(){
+    var list = items();
+    if(!list.length) return;
+    var name = document.getElementById("ordName").value.trim();
+    var phone = document.getElementById("ordPhone").value.trim();
+    var note = document.getElementById("ordNote").value.trim();
+    if(!name || !phone){ showMsg("اكتب اسمك ورقم جوالك الأول.", false); return; }
+    if(!/^05\d{8}$/.test(phone)){ showMsg("رقم الجوال لازم يبدأ بـ 05 ويكون 10 أرقام.", false); return; }
+    var user = ctx.auth && ctx.auth.currentUser;
+    if(!user){ showMsg("لازم تدخل بحسابك الأول عشان نبعت الطلب ونقدر نتابعه معاك.", false); setTimeout(function(){ location.href="/wasla/login.html"; }, 1200); return; }
+    var btn = document.getElementById("ordSend"); btn.disabled = true;
+    var groups = {};
+    list.forEach(function(it){ var k = it.store || "store"; (groups[k] = groups[k] || []).push(it); });
+    var made = 0;
+    try{
+      for(var slug in groups){
+        var its = groups[slug].map(function(x){ return { slug:x.slug, name:x.name, price:Number(x.price)||0, qty:Number(x.qty)||1 }; });
+        var total = its.reduce(function(a,x){ return a + x.price*x.qty; }, 0);
+        await ctx.fs.addDoc(ctx.fs.collection(ctx.db, "orders"), {
+          uid: user.uid, email: user.email || "",
+          storeSlug: slug, storeName: groups[slug][0].storeName || "",
+          items: its, total: total, currency: "SAR",
+          customerName: name, phone: phone, note: note,
+          status: "new", createdAt: Date.now()
+        });
+        made++;
+      }
+      save([]);
+      showMsg("تم إرسال الطلب (" + made + " طلب). المتجر هيتواصل معاك على " + phone + " لتأكيد التوصيل.", true);
+      btn.textContent = "تم الإرسال ✓";
+    }catch(e){
+      showMsg("ما قدرنا نرسل الطلب: " + (e.code || e.message), false);
+      btn.disabled = false;
+    }
+  }
+
+  async function main(){
+    var A = await import(S + "firebase-app.js");
+    var AU = await import(S + "firebase-auth.js");
+    var FS = await import(S + "firebase-firestore.js");
+    var app = A.getApps().length ? A.getApp() : A.initializeApp(window.WASLA_FIREBASE);
+    ctx = { fs: FS, db: FS.getFirestore(app), auth: AU.getAuth(app) };
+    var u = ctx.auth.currentUser;
+    if(u){ document.getElementById("ordName").value = (u.displayName||""); }
+    document.getElementById("ordSend").addEventListener("click", send);
+    paint();
+  }
+  main().catch(function(){ paint(); });
+})();
+</script>

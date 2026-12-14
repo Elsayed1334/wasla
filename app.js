@@ -228,4 +228,42 @@
   } else {
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
+
+  /* ---------- cart ---------- */
+  var LS_CART = 'wasla_cart';
+  function cartItems() { try { return JSON.parse(localStorage.getItem(LS_CART)) || []; } catch (e) { return []; } }
+  function saveCart(list) { try { localStorage.setItem(LS_CART, JSON.stringify(list)); } catch (e) {} paintCart(); }
+  function paintCart() {
+    var n = cartItems().reduce(function (a, x) { return a + (x.qty || 1); }, 0);
+    var badges = document.querySelectorAll('.cart-count');
+    for (var i = 0; i < badges.length; i++) {
+      badges[i].textContent = n;
+      badges[i].setAttribute('data-show', n > 0 ? '1' : '0');
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-cart-add]');
+    if (!btn) return;
+    var slug = btn.getAttribute('data-cart-slug');
+    var list = cartItems();
+    var found = null;
+    for (var i = 0; i < list.length; i++) { if (list[i].slug === slug) { found = list[i]; break; } }
+    if (found) { found.qty = (found.qty || 1) + 1; }
+    else {
+      list.push({
+        slug: slug,
+        name: btn.getAttribute('data-cart-name') || '',
+        price: Number(btn.getAttribute('data-cart-price')) || 0,
+        store: btn.getAttribute('data-cart-store') || '',
+        storeName: btn.getAttribute('data-cart-storename') || '',
+        qty: 1
+      });
+    }
+    saveCart(list);
+    var old = btn.innerHTML;
+    btn.innerHTML = '<span>تمت الإضافة ✓</span>';
+    setTimeout(function () { btn.innerHTML = old; }, 1400);
+  });
+  window.WASLA_CART = { items: cartItems, save: saveCart, paint: paintCart };
+  paintCart();
 })();
