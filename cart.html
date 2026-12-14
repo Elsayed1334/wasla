@@ -232,18 +232,11 @@
       if(!num) return;
       var lines = groups[slug].map(function(x){ return "• " + x.name + " × " + (Number(x.qty)||1) + " — " + (Number(x.price)||0)*(Number(x.qty)||1) + " ر.س"; });
       var total = groups[slug].reduce(function(a,x){ return a + (Number(x.price)||0)*(Number(x.qty)||1); }, 0);
-      var txt = "طلب جديد من وصلة
-" +
-                "الاسم: " + name + "
-" +
-                "الجوال: " + phone + "
-" +
-                (note ? "ملاحظات: " + note + "
-" : "") +
-                "المنتجات:
-" + lines.join("
-") + "
-" +
+      var txt = "طلب جديد من وصلة\n" +
+                "الاسم: " + name + "\n" +
+                "الجوال: " + phone + "\n" +
+                (note ? "ملاحظات: " + note + "\n" : "") +
+                "المنتجات:\n" + lines.join("\n") + "\n" +
                 "الإجمالي: " + total + " ر.س (الدفع عند الاستلام)";
       var n = String(num).replace(/\D/g,"");
       if(n.indexOf("966")!==0) n = "966" + n.replace(/^0/,"");
