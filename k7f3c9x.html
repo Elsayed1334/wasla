@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/wasla/style.css?v=13">
+<link rel="stylesheet" href="/wasla/style.css?v=14">
 <script src="/wasla/firebase-config.js"></script>
 <script defer src="/wasla/ads.js"></script>
-<script defer src="/wasla/overrides.js?v=2"></script>
+<script defer src="/wasla/overrides.js?v=3"></script>
 <meta name="robots" content="noindex"><script src="/wasla/firebase-config.js"></script><script src="/wasla/catalog.js"></script><link rel="manifest" href="/wasla/manifest.json">
 <link rel="apple-touch-icon" href="/wasla/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -278,6 +278,24 @@
         saveP.disabled = false;
       });
       right.appendChild(pr); right.appendChild(saveP);
+    }
+
+    if(kind === "store"){
+      var vok = el("button","btn btn-gold","توثيق المتجر"); vok.type="button"; vok.style.cssText="padding:4px 10px;font-size:13px";
+      vok.addEventListener("click", async function(){
+        vok.disabled = true;
+        try { await ctx.fs.setDoc(ovRef(key), { verified: true, verifiedAt: Date.now(), verifiedBy: ctx.auth.currentUser.uid }, {merge:true});
+              msg("تم توثيق " + name + " — الشارة هتظهر على كارت المتجر وصفحته.", true); }
+        catch(e) { msg("ما قدرنا نوثّق: " + (e.code||e.message), false); vok.disabled = false; }
+      });
+      var vno = el("button","btn btn-ghost","إلغاء التوثيق"); vno.type="button"; vno.style.cssText="padding:4px 10px;font-size:13px";
+      vno.addEventListener("click", async function(){
+        vno.disabled = true;
+        try { await ctx.fs.setDoc(ovRef(key), { verified: false, updatedAt: Date.now(), updatedBy: ctx.auth.currentUser.uid }, {merge:true});
+              msg("تم إلغاء توثيق " + name + ".", true); }
+        catch(e) { msg("ما قدرنا نلغي التوثيق: " + (e.code||e.message), false); vno.disabled = false; }
+      });
+      right.appendChild(vok); right.appendChild(vno);
     }
 
     var hide = el("button","btn btn-ghost","إخفاء"); hide.type="button"; hide.style.cssText="padding:4px 10px;font-size:13px;color:#B8322A";

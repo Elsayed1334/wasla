@@ -45,6 +45,17 @@
       var sh = document.querySelector('h1');
       if (sh) sh.textContent = self.name_ar;
     }
+    if (storeMatch && self && self.verified) {
+      var sh2 = document.querySelector('h1');
+      if (sh2 && !sh2.querySelector('.verified-badge')) {
+        var vb = document.createElement('span');
+        vb.className = 'verified-badge';
+        vb.textContent = '\u2713 \u0645\u0648\u062b\u0651\u0642';
+        vb.setAttribute('data-en', 'Verified');
+        vb.title = '\u0645\u062a\u062c\u0631 \u0645\u0648\u062b\u0651\u0642 \u0645\u0646 \u0641\u0631\u064a\u0642 \u0648\u0635\u0644\u0629';
+        sh2.appendChild(vb);
+      }
+    }
 
     var offEls = document.querySelectorAll('[data-offer]');
     for (var j = 0; j < offEls.length; j++) {
@@ -59,9 +70,17 @@
       if (!m) continue;
       var key = (m[1] === 'store' ? 'store:' : 'product:') + m[2];
       var ov = map[key];
+      var card = links[i].closest('article, .store-card, .prod-card, li, .offer-card');
       if (ov && ov.hidden) {
-        var card = links[i].closest('article, .store-card, .prod-card, li, .offer-card');
         if (card) card.style.display = 'none';
+      }
+      if (ov && ov.verified && m[1] === 'store' && card && !card.querySelector('.verified-badge')) {
+        var meta = card.querySelector('.store-meta') || card.querySelector('.store-body') || card;
+        var cb = document.createElement('span');
+        cb.className = 'verified-badge';
+        cb.textContent = '\u2713 \u0645\u0648\u062b\u0651\u0642';
+        cb.setAttribute('data-en', 'Verified');
+        meta.appendChild(cb);
       }
     }
   }
@@ -72,7 +91,7 @@
     data.documents.forEach(function (d) {
       var id = d.name.split('/').pop();
       var f = d.fields || {};
-      map[id] = { hidden: fieldVal(f, 'hidden'), name_ar: fieldVal(f, 'name_ar'), price: fieldVal(f, 'price') };
+      map[id] = { hidden: fieldVal(f, 'hidden'), name_ar: fieldVal(f, 'name_ar'), price: fieldVal(f, 'price'), verified: fieldVal(f, 'verified') };
     });
     if (Object.keys(map).length) apply(map);
   }).catch(function () {});
