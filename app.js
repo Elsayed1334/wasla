@@ -267,3 +267,44 @@
   window.WASLA_CART = { items: cartItems, save: saveCart, paint: paintCart };
   paintCart();
 })();
+/* ---------- PWA: service worker + install bar ---------- */
+(function(){
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('/wasla/sw.js',{scope:'/wasla/'}).catch(function(){});
+  }
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if(standalone) return;
+  try{ if(localStorage.getItem('wasla_install_off')==='1') return; }catch(e){}
+  var deferred=null, shown=false;
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent||'');
+  function close(){
+    var bar=document.getElementById('installBar');
+    if(bar && bar.parentNode) bar.parentNode.removeChild(bar);
+    try{ localStorage.setItem('wasla_install_off','1'); }catch(e){}
+  }
+  function show(installable){
+    if(shown) return; shown=true;
+    var bar=document.createElement('div');
+    bar.id='installBar';
+    bar.setAttribute('role','dialog');
+    bar.innerHTML='<div class="ib-ico">و</div>'+
+      '<div class="ib-txt"><b>ثبّت وصلة على جوالك</b><span>'+
+      (installable ? 'تفتح زي التطبيق من غير متصفح، وأسرع في الفتح.'
+                   : 'من سفاري: زر المشاركة ← «إضافة إلى الشاشة الرئيسية».')+
+      '</span></div>'+
+      (installable ? '<button class="ib-go" type="button">تثبيت</button>' : '')+
+      '<button class="ib-no" type="button" aria-label="إغلاق">×</button>';
+    document.body.appendChild(bar);
+    var go=bar.querySelector('.ib-go');
+    if(go) go.addEventListener('click',function(){
+      if(!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function(){ deferred=null; close(); });
+    });
+    bar.querySelector('.ib-no').addEventListener('click',close);
+  }
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferred=e; show(true);
+  });
+  if(isIOS) setTimeout(function(){ show(false); }, 4000);
+})();
