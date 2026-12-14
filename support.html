@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تواصل مع وصلة</title>
+<meta name="description" content="ابعت رسالتك لفريق وصلة من الموقع وشوف الرد هنا.">
+<link rel="canonical" href="https://elsayed1334.github.io/wasla/support.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="وصلة | WASLA">
+<meta property="og:title" content="تواصل مع وصلة">
+<meta property="og:description" content="ابعت رسالتك لفريق وصلة من الموقع وشوف الرد هنا.">
+<meta property="og:image" content="https://elsayed1334.github.io/wasla/logo-full.jpg">
+<meta property="og:url" content="https://elsayed1334.github.io/wasla/support.html">
+<meta name="theme-color" content="#0E2A5A">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/wasla/favicon.png" sizes="any">
+<link rel="apple-touch-icon" href="/wasla/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/wasla/style.css?v=8">
+<script src="/wasla/firebase-config.js"></script>
+<script defer src="/wasla/ads.js"></script>
+<meta name="robots" content="noindex"><script src="/wasla/firebase-config.js"></script></head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="/wasla/" aria-label="وصلة — الصفحة الرئيسية">
+      <img src="/wasla/emblem.png" alt="شعار وصلة" width="150" height="70">
+      <span class="brand-txt"><span class="brand-ar">وصلة</span><span class="brand-en">WASLA</span></span>
+    </a>
+    <nav class="nav-main" aria-label="التنقل الرئيسي">
+      <a href="/wasla/" data-en="Home">الرئيسية</a>
+      <a href="/wasla/stores.html" data-en="Stores">المتاجر</a>
+      <a href="/wasla/offers.html" data-en="Offers">العروض</a>
+      <a href="/wasla/about.html" data-en="About">عن وصلة</a>
+    </nav>
+    <div class="header-tools">
+      <button class="lang-toggle" type="button" aria-label="تبديل اللغة"><span class="lbl">EN</span></button>
+      <a class="icon-btn" href="/wasla/favorites.html" aria-label="المفضلة" data-en-aria="Saved items">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg><span class="fav-count" data-show="0">0</span>
+      </a>
+      <a class="icon-btn" href="/wasla/support.html" aria-label="تواصل معنا" data-en-aria="Contact us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m4.5 7 7.5 5.5L19.5 7"/></svg></a>
+      <a class="icon-btn" href="/wasla/cart.html" aria-label="السلة" data-en-aria="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="fav-count cart-count" data-show="0">0</span></a>
+      <a class="icon-btn" href="/wasla/account.html" aria-label="حسابي" data-en-aria="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></a>
+    </div>
+  </div>
+</header>
+<div id="adsBar" role="complementary" aria-label="إعلانات"></div>
+<main class="wrap" style="padding-block:20px 40px">
+  <h1 style="font-size:clamp(22px,3.2vw,30px);margin-bottom:4px" data-en="Talk to Wasla">كلّم وصلة</h1>
+  <p style="color:var(--muted);margin-top:0" data-en="Send your question or note here and the reply shows up in this same window.">ابعت سؤالك أو ملاحظتك هنا، والرد هيظهر في نفس النافذة دي.</p>
+
+  <div class="panel" style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+    <div id="chatLog" style="display:flex;flex-direction:column;gap:8px;min-height:180px;max-height:52vh;overflow-y:auto"></div>
+    <div id="chatMsg" class="notice hide"></div>
+    <div style="display:flex;gap:8px;align-items:flex-end">
+      <textarea id="chatText" rows="2" placeholder="اكتب رسالتك…" style="flex:1;padding:10px;border:1px solid #e6e0d4;border-radius:10px"></textarea>
+      <button id="chatSend" class="btn btn-gold" type="button" data-en="Send">إرسال</button>
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin:0" data-en="Your messages stay tied to this browser so you can come back and see the reply.">رسائلك مرتبطة بالمتصفح ده، فتقدر ترجع تشوف الرد في أي وقت.</p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <div>
+        <div class="footer-brand">
+          <span class="footer-chip"><img src="/wasla/emblem.png" alt="وصلة" width="120" height="56"></span>
+          <span><span class="ar">وصلة</span><br><span class="en">WASLA</span></span>
+        </div>
+        <p class="footer-note" data-en="A directory that brings Hail's stores, products and offers into one place, and connects customers straight to the shop.">دليل يجمع متاجر حائل ومنتجاتها وعروضها في مكان واحد، ويوصّل العميل بالمتجر مباشرة.</p>
+        <p class="footer-note" style="margin-top:8px"><span class="demo-pill">بيانات تجريبية للعرض</span></p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Browse">تصفح</h4>
+        <a href="/wasla/stores.html" data-en="All stores">كل المتاجر</a>
+        <a href="/wasla/offers.html" data-en="Offers">العروض</a>
+        <a href="/wasla/favorites.html" data-en="Saved items">المفضلة</a>
+        <a href="/wasla/about.html" data-en="About Wasla">عن وصلة</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="For merchants">لأصحاب المتاجر</h4>
+        <a href="/wasla/signup.html?role=merchant" data-en="Merchant sign-up">تسجيل تاجر</a>
+        <a href="/wasla/login.html?role=merchant" data-en="Merchant sign-in">دخول التاجر</a>
+        <a href="/wasla/about.html#merchants" data-en="Add your store">أضف متجرك</a>
+        <a href="/wasla/about.html#faq" data-en="FAQ">الأسئلة الشائعة</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Your account">حسابك</h4>
+        <a href="/wasla/login.html" data-en="Sign in">تسجيل الدخول</a>
+        <a href="/wasla/signup.html" data-en="Create an account">حساب جديد</a>
+        <a href="/wasla/account.html" data-en="My account">حسابي</a>
+        <a href="/wasla/about.html#policy" data-en="Listing policy">سياسة الإدراج</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 وصلة — كل الأسواق.. في وصلة واحدة</span>
+      <span data-en="Demo build for Hail · no online payment">نسخة تجريبية لحائل · بدون دفع إلكتروني</span>
+    </div>
+  </div>
+</footer>
+<script src="/wasla/app.js?v=8" defer></script>
+</body>
+</html>
+<nav class="tabbar" aria-label="التنقل السفلي"><a href="/wasla/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 8-6.5 8 6.5V20H4Z"/><path d="M9.5 20v-5.5h5V20"/></svg><span data-en="Home">الرئيسية</span></a><a href="/wasla/stores.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9h16v-9"/><path d="M3 10l1.6-5.5h14.8L21 10a3 3 0 0 1-5.4 1.2A3 3 0 0 1 12 12a3 3 0 0 1-3.6-.8A3 3 0 0 1 3 10Z"/><path d="M9.5 19v-4.5h5V19"/></svg><span data-en="Stores">المتاجر</span></a><a href="/wasla/offers.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 3.5H20v7.4l-8.6 8.6a2 2 0 0 1-2.8 0L4 14.9a2 2 0 0 1 0-2.8Z"/><circle cx="16.5" cy="7.5" r="1.2"/></svg><span data-en="Offers">العروض</span></a><a href="/wasla/favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg><span data-en="Saved">المفضلة</span></a><a href="/wasla/account.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg><span data-en="Account">حسابي</span></a></nav>
+<script type="module">
+(function(){
+  var S = "https://www.gstatic.com/firebasejs/10.12.5/";
+  var ctx = {};
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  function msg(text, ok){
+    var m=document.getElementById("chatMsg"); m.className="notice"; m.classList.remove("hide");
+    m.style.borderColor = ok ? "var(--gold)" : "#c0392b"; m.textContent=text;
+  }
+  function bubble(m){
+    var fromAdmin = (m.from === 'admin');
+    var row = el("div");
+    row.style.cssText = "max-width:85%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.5;" +
+      (fromAdmin ? "align-self:flex-start;background:#F3EFE4;color:#0E2A5A;border:1px solid #e6e0d4"
+                 : "align-self:flex-end;background:#0E2A5A;color:#fff");
+    var who = el("div", null, fromAdmin ? "فريق وصلة" : "أنت");
+    who.style.cssText = "font-size:11px;opacity:.7;margin-bottom:2px";
+    row.appendChild(who);
+    row.appendChild(el("div", null, m.text || ""));
+    return row;
+  }
+  function paint(list){
+    var log = document.getElementById("chatLog"); log.innerHTML = "";
+    if(!list.length){ var p = el("p", null, "مفيش رسائل لسه — اكتب أول رسالة."); p.style.color="var(--muted)"; log.appendChild(p); return; }
+    list.forEach(function(m){ log.appendChild(bubble(m)); });
+    log.scrollTop = log.scrollHeight;
+  }
+
+  async function main(){
+    var A = await import(S + "firebase-app.js");
+    var AU = await import(S + "firebase-auth.js");
+    var FS = await import(S + "firebase-firestore.js");
+    var app = A.getApps().length ? A.getApp() : A.initializeApp(window.WASLA_FIREBASE);
+    var auth = AU.getAuth(app), db = FS.getFirestore(app);
+    ctx = { auth: auth, db: db, fs: FS };
+    await new Promise(function(r){ if(auth.currentUser) return r(); var un=AU.onAuthStateChanged(auth,function(){ un(); r(); }); setTimeout(r, 2500); });
+    if(!auth.currentUser){
+      try { await AU.signInAnonymously(auth); }
+      catch(e) {
+        msg("الشات محتاج تفعيل الدخول التلقائي. جرّب تحديث الصفحة أو ادخل بحسابك.", false);
+        return;
+      }
+    }
+    var uid = auth.currentUser.uid;
+    var q = FS.query(FS.collection(db, "messages"), FS.where("threadId", "==", uid), FS.orderBy("createdAt", "asc"));
+    FS.onSnapshot(q, function(snap){
+      paint(snap.docs.map(function(d){ var o=d.data(); o.id=d.id; return o; }));
+    }, function(err){
+      msg("تعذّر تحميل الرسائل: " + (err.code || err.message), false);
+    });
+
+    document.getElementById("chatSend").addEventListener("click", async function(){
+      var box = document.getElementById("chatText");
+      var text = box.value.trim();
+      if(!text) return;
+      var btn = document.getElementById("chatSend"); btn.disabled = true;
+      try {
+        await FS.addDoc(FS.collection(db, "messages"), {
+          threadId: uid, uid: uid, from: "visitor", text: text, createdAt: Date.now(),
+          name: (auth.currentUser.displayName || "زائر")
+        });
+        box.value = "";
+      } catch(e) { msg("ما قدرنا نرسل: " + (e.code || e.message), false); }
+      btn.disabled = false;
+    });
+  }
+  main().catch(function(e){ msg("خطأ: " + (e.code || e.message), false); });
+})();
+</script>

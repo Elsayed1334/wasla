@@ -41,6 +41,7 @@
       <a class="icon-btn" href="/wasla/favorites.html" aria-label="المفضلة" data-en-aria="Saved items">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg><span class="fav-count" data-show="0">0</span>
       </a>
+      <a class="icon-btn" href="/wasla/support.html" aria-label="تواصل معنا" data-en-aria="Contact us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m4.5 7 7.5 5.5L19.5 7"/></svg></a>
       <a class="icon-btn" href="/wasla/cart.html" aria-label="السلة" data-en-aria="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="fav-count cart-count" data-show="0">0</span></a>
       <a class="icon-btn" href="/wasla/account.html" aria-label="حسابي" data-en-aria="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></a>
     </div>
@@ -81,6 +82,11 @@
       <h2 data-en="Subscription requests">طلبات الاشتراك</h2>
       <div id="admSubs" style="display:grid;gap:10px;margin-top:10px"></div>
     </section>
+    <section class="panel" style="margin-top:16px">
+      <h2 data-en="Visitor chat">رسائل الزوار</h2>
+      <div id="admChat" style="display:grid;gap:10px;margin-top:10px"></div>
+    </section>
+
     <div id="admMsg" class="notice hide" style="margin-top:14px"></div>
   </div>
 </main>
@@ -218,6 +224,40 @@
     bar.appendChild(ok); bar.appendChild(no); box.appendChild(bar); return box;
   }
 
+  function chatThread(threadId, msgs){
+    var box = el("div"); box.style.cssText="border:1px solid #e6e0d4;border-radius:14px;padding:12px;display:grid;gap:8px";
+    var head = el("div"); head.style.cssText="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)";
+    head.appendChild(el("span", null, "محادثة " + threadId.slice(0, 6)));
+    var when = msgs.length ? new Date(msgs[msgs.length-1].createdAt || 0).toLocaleString("ar-SA") : "";
+    head.appendChild(el("span", null, when));
+    box.appendChild(head);
+    msgs.forEach(function(m){
+      var r = el("div");
+      r.style.cssText = "padding:8px 10px;border-radius:10px;font-size:14px;" +
+        (m.from === 'admin' ? "background:#F3EFE4;color:#0E2A5A" : "background:#0E2A5A;color:#fff");
+      r.textContent = (m.from === 'admin' ? "أنت: " : "الزائر: ") + (m.text || "");
+      box.appendChild(r);
+    });
+    var wrap = el("div"); wrap.style.cssText="display:flex;gap:8px;align-items:flex-end;margin-top:4px";
+    var ta = el("textarea"); ta.rows = 2; ta.placeholder = "اكتب الرد…";
+    ta.style.cssText = "flex:1;padding:8px;border:1px solid #e6e0d4;border-radius:10px";
+    var send = el("button","btn btn-gold","رد"); send.type="button";
+    send.addEventListener("click", async function(){
+      var text = ta.value.trim(); if(!text) return;
+      send.disabled = true;
+      try{
+        await ctx.fs.addDoc(ctx.fs.collection(ctx.db, "messages"), {
+          threadId: threadId, uid: threadId, from: "admin", text: text, createdAt: Date.now(),
+          adminUid: ctx.auth.currentUser.uid, name: "فريق وصلة"
+        });
+        ta.value = ""; msg("تم إرسال الرد.", true);
+      }catch(e){ msg("ما قدرنا نرد: " + (e.code||e.message), false); }
+      send.disabled = false;
+    });
+    wrap.appendChild(ta); wrap.appendChild(send); box.appendChild(wrap);
+    return box;
+  }
+
   function fill(id, docs, fn, emptyText){
     var host = document.getElementById(id); host.innerHTML = "";
     if(!docs.length){ var p = el("p", null, emptyText); p.style.color="var(--muted)"; host.appendChild(p); return; }
@@ -246,6 +286,19 @@
     fill("admAds", ads.docs, adRow, "مفيش إعلانات معلّقة.");
     var subs = await FS.getDocs(FS.query(FS.collection(ctx.db, "subscriptions"), FS.where("status","==","pending")));
     fill("admSubs", subs.docs, subRow, "مفيش طلبات اشتراك معلّقة.");
+    var msgsSnap = await FS.getDocs(FS.query(FS.collection(ctx.db, "messages"), FS.orderBy("createdAt","desc"), FS.limit(300)));
+    var byThread = {}, order = [];
+    msgsSnap.docs.forEach(function(d){
+      var m = d.data(); m.id = d.id;
+      if(!byThread[m.threadId]){ byThread[m.threadId] = []; order.push(m.threadId); }
+      byThread[m.threadId].push(m);
+    });
+    var chatHost = document.getElementById("admChat"); chatHost.innerHTML = "";
+    if(!order.length){ var ph = el("p", null, "مفيش رسائل من الزوار."); ph.style.color="var(--muted)"; chatHost.appendChild(ph); }
+    order.forEach(function(tid){
+      var list = byThread[tid].slice().sort(function(a,b){ return (a.createdAt||0)-(b.createdAt||0); });
+      chatHost.appendChild(chatThread(tid, list));
+    });
   }
   main().catch(function(e){ document.getElementById("admLoading").textContent = "خطأ: " + (e.code||e.message); });
 })();
