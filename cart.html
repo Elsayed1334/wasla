@@ -65,8 +65,21 @@
   <div id="cartWrap" class="hide">
     <div class="panel" style="margin-top:14px">
       <div id="cartList" style="display:grid;gap:10px"></div>
-      <div style="display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid #e6e0d4">
-        <span data-en="Total">الإجمالي</span><strong id="cartTotal">0</strong>
+      <div style="display:grid;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid #e6e0d4">
+        <div style="display:flex;justify-content:space-between"><span data-en="Subtotal">الإجمالي الفرعي</span><strong id="cartSub">0</strong></div>
+        <div id="discRow" style="display:none;justify-content:space-between;color:#1f7a4d"><span id="discLbl" data-en="Discount">الخصم</span><strong id="discVal">0</strong></div>
+        <div style="display:flex;justify-content:space-between;border-top:1px dashed #e6e0d4;padding-top:6px"><span data-en="Total after discount">الإجمالي بعد الخصم</span><strong id="cartTotal">0</strong></div>
+      </div>
+
+      <div id="codeBox" style="margin-top:14px;border-top:1px solid #e6e0d4;padding-top:12px">
+        <label for="codeInput" style="display:block;font-weight:600" data-en="Have a discount code from the store?">عندك كود خصم من المتجر؟</label>
+        <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
+          <input id="codeInput" class="input" style="flex:1;min-width:150px;letter-spacing:2px;text-transform:uppercase" placeholder="WASLA10" dir="ltr" autocomplete="off">
+          <button id="codeApply" class="btn btn-gold" type="button" data-en="Apply">تطبيق</button>
+          <button id="codeClear" class="btn btn-ghost hide" type="button" data-en="Remove">إلغاء الكود</button>
+        </div>
+        <div id="codeMsg" class="form-msg" style="display:none" role="status" aria-live="polite"></div>
+        <p style="color:var(--muted);font-size:13px;margin:6px 0 0" data-en="One code per order, and only on your first order at that store.">كود واحد بس لكل طلب، وأول طلب لكل عميل من المتجر.</p>
       </div>
     </div>
 
@@ -136,7 +149,10 @@
 (function(){
   var S = "https://www.gstatic.com/firebasejs/10.12.5/";
   var LS = 'wasla_cart';
+  var LSCODE = 'wasla_code_applied';
   var ctx = {};
+  var applied = null;
+
   function items(){ try { return JSON.parse(localStorage.getItem(LS)) || []; } catch(e) { return []; } }
   function save(l){ try { localStorage.setItem(LS, JSON.stringify(l)); } catch(e) {} paint(); }
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
@@ -145,11 +161,48 @@
     var m=document.getElementById("ordMsg"); m.className="notice"; m.classList.remove("hide");
     m.style.borderColor = ok ? "var(--gold)" : "#c0392b"; m.textContent=text;
   }
+  function codeMsg(text, kind){
+    var m=document.getElementById('codeMsg'); if(!m) return;
+    m.textContent=text||''; m.className='form-msg '+(kind||'');
+    m.style.display = text ? 'block' : 'none';
+  }
+  function groupOf(list){
+    var g={};
+    list.forEach(function(it){ var k=it.store||'store'; (g[k]=g[k]||[]).push(it); });
+    return g;
+  }
+  function subtotal(list){
+    return (list||[]).reduce(function(a,x){ return a + (Number(x.price)||0)*(Number(x.qty)||1); }, 0);
+  }
+  function groupSubtotal(slug){
+    var g=groupOf(items());
+    return g[slug] ? subtotal(g[slug]) : 0;
+  }
+  function discountFor(slug){
+    if(!applied || applied.storeSlug!==slug) return 0;
+    var sub=groupSubtotal(slug);
+    var d = applied.type==='percent' ? Math.round(sub*(Number(applied.value)||0)/100) : (Number(applied.value)||0);
+    if(d<0) d=0;
+    if(d>sub) d=sub;
+    return d;
+  }
+  function rememberCode(code){
+    try{ if(code) sessionStorage.setItem(LSCODE, code); else sessionStorage.removeItem(LSCODE); }catch(e){}
+  }
+  function recallCode(){ try{ return sessionStorage.getItem(LSCODE)||''; }catch(e){ return ''; } }
 
   function paint(){
     var list = items();
     var wrap = document.getElementById("cartWrap"), empty = document.getElementById("cartEmpty"), host = document.getElementById("cartList");
-    if(!list.length){ wrap.classList.add("hide"); empty.classList.remove("hide"); return; }
+    if(!applied){
+      var ci=document.getElementById('codeInput'); if(ci) ci.value='';
+      var cc=document.getElementById('codeClear'); if(cc) cc.classList.add('hide');
+    }
+    if(!list.length){
+      applied=null; rememberCode('');
+      wrap.classList.add("hide"); empty.classList.remove("hide");
+      return;
+    }
     empty.classList.add("hide"); wrap.classList.remove("hide");
     host.innerHTML = "";
     var total = 0;
@@ -174,7 +227,84 @@
       row.appendChild(info); row.appendChild(right);
       host.appendChild(row);
     });
-    document.getElementById("cartTotal").textContent = money(total);
+
+    var disc = 0;
+    if(applied){
+      if(!groupOf(list)[applied.storeSlug]){ applied=null; rememberCode(''); }
+      else disc = discountFor(applied.storeSlug);
+    }
+    var after = Math.max(0, total - disc);
+    document.getElementById("cartSub").textContent = money(total);
+    var dRow = document.getElementById("discRow"), dVal = document.getElementById("discVal"), dLbl = document.getElementById("discLbl");
+    if(disc>0){
+      dRow.style.display = "flex";
+      dLbl.textContent = "الخصم (كود " + applied.code + ")";
+      dVal.textContent = "− " + money(disc);
+    } else {
+      dRow.style.display = "none";
+    }
+    document.getElementById("cartTotal").textContent = money(after);
+    var ci2=document.getElementById('codeInput'), cc2=document.getElementById('codeClear');
+    if(ci2 && applied) ci2.value = applied.code;
+    if(cc2) cc2.classList.toggle('hide', !applied);
+  }
+
+  /* التحقق من الكود: وجود، حالة، صلاحية، متجر، أقل مبلغ، مرة واحدة لكل عميل */
+  async function verifyCode(raw){
+    var code = String(raw||'').trim().toUpperCase().replace(/\s+/g,'');
+    if(!code) return { ok:false, msg:'اكتب الكود الأول.' };
+    var user = ctx.auth && ctx.auth.currentUser;
+    if(!user) return { ok:false, needAuth:true, msg:'لازم تدخل بحسابك الأول عشان نتحقق من الكود ونمنع استخدامه مرتين.' };
+    var FS = ctx.fs, db = ctx.db;
+    var snap = await FS.getDocs(FS.query(FS.collection(db,'merchants'), FS.where('codeKeys','array-contains',code)));
+    var hit=null, c=null;
+    snap.forEach(function(d){
+      var data=d.data()||{}, arr=Array.isArray(data.codes)?data.codes:[];
+      for(var i=0;i<arr.length;i++){
+        if(String(arr[i].code||'').toUpperCase()===code){ hit={ uid:d.id, slug:data.storeSlug||'', storeName:data.storeName||'' }; c=arr[i]; break; }
+      }
+    });
+    if(!hit || !c) return { ok:false, msg:'الكود ده مش موجود. اتأكد من الحروف والأرقام تاني.' };
+    if(c.active===false) return { ok:false, msg:'الكود ده موقوف عند المتجر.' };
+    if(c.expiresAt && Date.now()>Number(c.expiresAt)) return { ok:false, msg:'الكود ده انتهت مدته.' };
+    if(Number(c.maxUses)>0 && Number(c.usedCount||0)>=Number(c.maxUses)) return { ok:false, msg:'الكود ده خلص عدد استخداماته.' };
+    if(!hit.slug) return { ok:false, msg:'المتجر لسه مربوطش الكود بمتجره. اتواصل معاه.' };
+    var g = groupOf(items());
+    if(!g[hit.slug]) return { ok:false, msg:'الكود ده لمتجر تاني مش موجود في سلتك.' };
+    var sub = subtotal(g[hit.slug]);
+    if(Number(c.minTotal)>0 && sub<Number(c.minTotal)) return { ok:false, msg:'الكود يحتاج طلب بـ '+money(c.minTotal)+' على الأقل من المتجر ده.' };
+    var os = await FS.getDocs(FS.query(FS.collection(db,'orders'), FS.where('uid','==',user.uid)));
+    var usedBefore = os.docs.some(function(d){
+      var o=d.data()||{};
+      return (o.code && String(o.code).toUpperCase()===code) || (Array.isArray(o.codesUsed) && o.codesUsed.indexOf(code)>=0);
+    });
+    if(usedBefore) return { ok:false, msg:'انت استخدمت الكود ده قبل كده. الكود لأول طلب بس.' };
+    var disc = c.type==='percent' ? Math.round(sub*(Number(c.value)||0)/100) : (Number(c.value)||0);
+    if(disc>sub) disc=sub;
+    if(!(disc>0)) return { ok:false, msg:'الكود مش بيعمل خصم على الطلب ده.' };
+    return { ok:true, code:{ code:code, type:c.type==='amount'?'amount':'percent', value:Number(c.value)||0,
+      merchantUid:hit.uid, storeSlug:hit.slug, storeName:hit.storeName, discount:disc, subtotal:sub } };
+  }
+
+  async function applyCode(raw){
+    var btn=document.getElementById('codeApply');
+    if(btn) btn.disabled=true;
+    try{
+      var r = await verifyCode(raw);
+      if(!r.ok){
+        applied=null; rememberCode(''); paint(); codeMsg(r.msg,'err');
+        if(r.needAuth) setTimeout(function(){ location.href='/wasla/login.html'; }, 1400);
+        return;
+      }
+      var replaced = !!(applied && applied.code && applied.code!==r.code.code);
+      applied=r.code; rememberCode(applied.code); paint();
+      codeMsg('تم تطبيق الكود '+applied.code+' — خصم '+money(discountFor(applied.storeSlug))+' على '+applied.storeName+'.'
+        + (replaced?' الكود الجديد بدل القديم، مفيش تجميع بين كودين.':''),'ok');
+    }catch(e){
+      codeMsg('ما قدرنا نتحقق من الكود: '+(e.code||e.message),'err');
+    }finally{
+      if(btn) btn.disabled=false;
+    }
   }
 
   async function send(){
@@ -188,25 +318,40 @@
     var user = ctx.auth && ctx.auth.currentUser;
     if(!user){ showMsg("لازم تدخل بحسابك الأول عشان نبعت الطلب ونقدر نتابعه معاك.", false); setTimeout(function(){ location.href="/wasla/login.html"; }, 1200); return; }
     var btn = document.getElementById("ordSend"); btn.disabled = true;
-    var groups = {};
-    list.forEach(function(it){ var k = it.store || "store"; (groups[k] = groups[k] || []).push(it); });
-    var made = 0;
+    var groups = groupOf(list);
+    var made = 0, usedCode = null;
     try{
+      if(applied){
+        var chk = await verifyCode(applied.code);
+        if(!chk.ok){ applied=null; rememberCode(''); paint(); codeMsg(chk.msg,'err'); btn.disabled=false; return; }
+        usedCode = chk.code;
+      }
       for(var slug in groups){
         var its = groups[slug].map(function(x){ return { slug:x.slug, name:x.name, price:Number(x.price)||0, qty:Number(x.qty)||1 }; });
-        var total = its.reduce(function(a,x){ return a + x.price*x.qty; }, 0);
-        await ctx.fs.addDoc(ctx.fs.collection(ctx.db, "orders"), {
+        var sub = subtotal(groups[slug]);
+        var disc = (usedCode && usedCode.storeSlug===slug) ? discountFor(slug) : 0;
+        var payload = {
           uid: user.uid, email: user.email || "",
           storeSlug: slug, storeName: groups[slug][0].storeName || "",
-          items: its, total: total, currency: "SAR",
+          items: its, subtotal: sub, total: Math.max(0, sub-disc), currency: "SAR",
           customerName: name, phone: phone, note: note,
           status: "new", createdAt: Date.now()
-        });
+        };
+        if(disc>0){
+          payload.code = usedCode.code;
+          payload.codesUsed = [usedCode.code];
+          payload.codeType = usedCode.type;
+          payload.codeValue = usedCode.value;
+          payload.discount = disc;
+        }
+        await ctx.fs.addDoc(ctx.fs.collection(ctx.db, "orders"), payload);
         made++;
       }
       save([]);
-      showMsg("تم إرسال الطلب (" + made + " طلب). المتجر هيتواصل معاك على " + phone + " لتأكيد التوصيل.", true);
-      btn.textContent = "تم الإرسال ✓";
+      applied=null; rememberCode('');
+      document.getElementById("ordSend").textContent = "تم الإرسال ✓";
+      showMsg("تم إرسال الطلب (" + made + " طلب)" + (usedCode?(" بكود الخصم "+usedCode.code):"") + ". المتجر هيتواصل معاك على " + phone + " لتأكيد التوصيل.", true);
+      paint();
     }catch(e){
       showMsg("ما قدرنا نرسل الطلب: " + (e.code || e.message), false);
       btn.disabled = false;
@@ -220,9 +365,16 @@
     var app = A.getApps().length ? A.getApp() : A.initializeApp(window.WASLA_FIREBASE);
     ctx = { fs: FS, db: FS.getFirestore(app), auth: AU.getAuth(app) };
     var u = ctx.auth.currentUser;
-    if(u){ document.getElementById("ordName").value = (u.displayName||""); }
+    if(u){ document.getElementById("ordName").value = (u.displayName||"").replace(/^(merchant|customer):/,''); }
     document.getElementById("ordSend").addEventListener("click", send);
+    document.getElementById("codeApply").addEventListener("click", function(){ applyCode(document.getElementById("codeInput").value); });
+    document.getElementById("codeInput").addEventListener("keydown", function(e){ if(e.key==='Enter'){ e.preventDefault(); applyCode(this.value); } });
+    document.getElementById("codeClear").addEventListener("click", function(){
+      applied=null; rememberCode(''); paint(); codeMsg('اتشال الكود.','');
+    });
     paint();
+    var kept = recallCode();
+    if(kept && items().length){ applyCode(kept); }
   }
   main().catch(function(){ paint(); });
 })();
