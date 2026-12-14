@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.wasla.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.wasla.app"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(System.getenv("WASLA_KEYSTORE") ?: "wasla.keystore")
+            storePassword System.getenv("WASLA_STORE_PASSWORD")
+            keyAlias System.getenv("WASLA_KEY_ALIAS")
+            keyPassword System.getenv("WASLA_KEY_PASSWORD")
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+}

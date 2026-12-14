@@ -1,0 +1,60 @@
+name: Build Wasla APK
+
+on:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: Decode the signing keystore
+        working-directory: android
+        run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > wasla.keystore
+
+      - name: Build the signed release APK
+        working-directory: android
+        env:
+          WASLA_KEYSTORE: wasla.keystore
+          WASLA_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          WASLA_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          WASLA_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Check the APK is signed
+        working-directory: android
+        run: |
+          APK=app/build/outputs/apk/release/app-release.apk
+          ls -la "$APK"
+          keytool -printcert -jarfile "$APK" | head -20
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wasla-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-v1.0.0
+          name: Wasla APK v1.0.0
+          body: "تطبيق وصلة — يفتح https://elsayed1334.github.io/wasla/ داخل التطبيق."
+          files: android/app/build/outputs/apk/release/app-release.apk
