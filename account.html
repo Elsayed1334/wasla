@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/wasla/style.css?v=12">
+<link rel="stylesheet" href="/wasla/style.css?v=13">
 <script src="/wasla/firebase-config.js"></script>
 <script defer src="/wasla/ads.js"></script>
 <script defer src="/wasla/overrides.js?v=2"></script>
@@ -185,6 +185,14 @@
       </div>
     </section>
 
+    <section class="acct-panel hide" data-panel="analytics">
+      <div class="panel">
+        <h2 data-en="Store analytics">تحليلات المتجر</h2>
+        <p style="color:var(--muted);font-size:13px;margin:0 0 10px" data-en="Numbers calculated from your store's real data over the last 30 days.">أرقام محسوبة من بيانات متجرك الفعلية في آخر 30 يوم.</p>
+        <div id="anBody"><p style="color:var(--muted)">جاري التحميل…</p></div>
+      </div>
+    </section>
+
     <section class="acct-panel hide" data-panel="orders">
       <div class="panel">
         <h2 data-en="Orders">الطلبات</h2>
@@ -312,7 +320,7 @@
   }
 
   var TABS={
-    merchant:[['store',['متجري','My store']],['products',['منتجاتي','My products']],['orders',['الطلبات','Orders']],['profile',['بياناتي','My details']]],
+    merchant:[['store',['متجري','My store']],['products',['منتجاتي','My products']],['orders',['الطلبات','Orders']],['analytics',['التحليلات','Analytics']],['profile',['بياناتي','My details']]],
     customer:[['profile',['بياناتي','My details']],['orders',['طلباتي','My orders']]]
   };
 
@@ -359,6 +367,7 @@
   }
 
   var STORE_LIST = [{"slug": "nakheel-fashion", "ar": "أزياء النخيل"}, {"slug": "lamsat-hail", "ar": "لمسة حائل"}, {"slug": "rimal-boutique", "ar": "بوتيك رمال"}, {"slug": "hail-tech", "ar": "تقنية حائل"}, {"slug": "computer-world", "ar": "عالم الحاسب"}, {"slug": "north-audio", "ar": "صوتيات الشمال"}, {"slug": "bait-alkhashab", "ar": "بيت الخشب"}, {"slug": "sidra-furnishings", "ar": "مفروشات السدرة"}, {"slug": "raha-furniture", "ar": "أثاث الراحة"}, {"slug": "khat-altool", "ar": "مقهى خط الطول"}, {"slug": "bait-almandi", "ar": "مطعم بيت المندي"}, {"slug": "louz-sweets", "ar": "حلويات لوز"}, {"slug": "umm-abdullah-abayas", "ar": "عبايات أم عبدالله"}, {"slug": "wadi-hail-honey", "ar": "عسل وادي حائل"}, {"slug": "umm-faisal-cakes", "ar": "كيك بيت أم فيصل"}];
+  var PROD_LIST = [{"slug": "abaya-plain-crepe", "ar": "عباية سادة بقماش الكريب", "store": "nakheel-fashion"}, {"slug": "cotton-shayla-embroidered", "ar": "شيلة قطن مطرزة", "store": "nakheel-fashion"}, {"slug": "velvet-evening-dress", "ar": "فستان سهرة مخمل", "store": "nakheel-fashion"}, {"slug": "abaya-shayla-set", "ar": "طقم عباية مع شيلة", "store": "nakheel-fashion"}, {"slug": "summer-thobe", "ar": "ثوب رجالي صيفي", "store": "lamsat-hail"}, {"slug": "shemagh-premium", "ar": "شماغ فاخر", "store": "lamsat-hail"}, {"slug": "classic-chinos", "ar": "بنطال قماش كلاسيكي", "store": "lamsat-hail"}, {"slug": "light-winter-jacket", "ar": "جاكيت شتوي خفيف", "store": "lamsat-hail"}, {"slug": "leather-handbag", "ar": "حقيبة يد جلد", "store": "rimal-boutique"}, {"slug": "oriental-perfume-50", "ar": "عطر شرقي 50 مل", "store": "rimal-boutique"}, {"slug": "silk-scarf", "ar": "سكارف حرير", "store": "rimal-boutique"}, {"slug": "silver-set", "ar": "طقم إكسسوارات فضة", "store": "rimal-boutique"}, {"slug": "bt-earbuds", "ar": "سماعة بلوتوث لاسلكية", "store": "hail-tech"}, {"slug": "fast-charger-45", "ar": "شاحن سريع 45 واط", "store": "hail-tech"}, {"slug": "powerbank-20000", "ar": "باور بانك 20000 مللي أمبير", "store": "hail-tech"}, {"slug": "smart-watch", "ar": "ساعة ذكية", "store": "hail-tech"}, {"slug": "laptop-15-i5", "ar": "لابتوب 15 بوصة i5", "store": "computer-world"}, {"slug": "silent-wireless-mouse", "ar": "ماوس لاسلكي صامت", "store": "computer-world"}, {"slug": "mechanical-keyboard", "ar": "كيبورد ميكانيكي", "store": "computer-world"}, {"slug": "laptop-service", "ar": "صيانة وتنظيف جهاز", "store": "computer-world"}, {"slug": "portable-speaker", "ar": "مكبر صوت محمول", "store": "north-audio"}, {"slug": "studio-headphones", "ar": "سماعة رأس احترافية", "store": "north-audio"}, {"slug": "podcast-mic", "ar": "ميكروفون بودكاست", "store": "north-audio"}, {"slug": "audio-cables", "ar": "وصلات صوت احترافية", "store": "north-audio"}, {"slug": "dining-table-6", "ar": "طاولة طعام 6 كراسي", "store": "bait-alkhashab"}, {"slug": "study-desk", "ar": "مكتب دراسة خشب", "store": "bait-alkhashab"}, {"slug": "wall-bookshelf", "ar": "رف كتب جداري", "store": "bait-alkhashab"}, {"slug": "rocking-chair", "ar": "كرسي هزاز", "store": "bait-alkhashab"}, {"slug": "rug-200x300", "ar": "سجاد 200×300 سم", "store": "sidra-furnishings"}, {"slug": "velvet-curtains", "ar": "ستائر مخمل لغرفة", "store": "sidra-furnishings"}, {"slug": "bedding-set", "ar": "طقم مفارش سرير", "store": "sidra-furnishings"}, {"slug": "memory-foam-pillow", "ar": "وسادة ميموري فوم", "store": "sidra-furnishings"}, {"slug": "bedroom-set", "ar": "غرفة نوم كاملة", "store": "raha-furniture"}, {"slug": "three-seat-sofa", "ar": "كنب ثلاثي", "store": "raha-furniture"}, {"slug": "marble-coffee-table", "ar": "طاولة قهوة رخام", "store": "raha-furniture"}, {"slug": "dresser-mirror", "ar": "تسريحة مع مرآة", "store": "raha-furniture"}, {"slug": "v60-coffee", "ar": "قهوة مختصة V60", "store": "khat-altool"}, {"slug": "iced-latte", "ar": "لاتيه مثلج", "store": "khat-altool"}, {"slug": "almond-croissant", "ar": "كرواسون لوز", "store": "khat-altool"}, {"slug": "beans-250", "ar": "بكج حبوب 250 جرام", "store": "khat-altool"}, {"slug": "lamb-mandi-single", "ar": "مندي لحم (فردي)", "store": "bait-almandi"}, {"slug": "half-goat-mandi", "ar": "نصف تيس مندي", "store": "bait-almandi"}, {"slug": "grilled-chicken-rice", "ar": "دجاج مشوي مع أرز", "store": "bait-almandi"}, {"slug": "mixed-starters", "ar": "مقبلات مشكلة", "store": "bait-almandi"}, {"slug": "maamoul-1kg", "ar": "علبة معمول مشكل 1 كجم", "store": "louz-sweets"}, {"slug": "honey-cake", "ar": "كيكة عسل", "store": "louz-sweets"}, {"slug": "baklava-500", "ar": "بقلاوة 500 جرام", "store": "louz-sweets"}, {"slug": "birthday-box", "ar": "توزيعات عيد ميلاد", "store": "louz-sweets"}, {"slug": "hand-embroidered-abaya", "ar": "عباية مطرزة يدويًا", "store": "umm-abdullah-abayas"}, {"slug": "flared-linen-abaya", "ar": "عباية كلوش كتان", "store": "umm-abdullah-abayas"}, {"slug": "abaya-alteration", "ar": "تعديل وتقصير عباية", "store": "umm-abdullah-abayas"}, {"slug": "embroidered-shayla", "ar": "شيلة مطرزة", "store": "umm-abdullah-abayas"}, {"slug": "sidr-honey-1kg", "ar": "عسل سدر 1 كجم", "store": "wadi-hail-honey"}, {"slug": "talh-honey-500", "ar": "عسل طلح 500 جرام", "store": "wadi-hail-honey"}, {"slug": "black-seed-oil", "ar": "زيت حبة البركة معصور", "store": "wadi-hail-honey"}, {"slug": "olive-oil-1l", "ar": "زيت زيتون بلدي 1 لتر", "store": "wadi-hail-honey"}, {"slug": "honey-nut-cake", "ar": "كيكة عسل بالمكسرات", "store": "umm-faisal-cakes"}, {"slug": "cheesecake-8", "ar": "تشيز كيك 8 قطع", "store": "umm-faisal-cakes"}, {"slug": "cupcakes-12", "ar": "كب كيك 12 حبة", "store": "umm-faisal-cakes"}, {"slug": "occasion-boxes", "ar": "توزيعات مناسبات", "store": "umm-faisal-cakes"}];
   var ORD_STATUS = {new:['جديد','New'],contacted:['تم التواصل','Contacted'],delivered:['تم التسليم','Delivered'],canceled:['ملغي','Canceled']};
 
   function orderCard(o, merchant){
@@ -403,6 +412,63 @@
     }
     box.appendChild(bar);
     return box;
+  }
+
+  function anCard(label, value, hint){
+    return '<div class="an-card"><b>'+value+'</b><span>'+label+'</span>'+(hint?'<i>'+hint+'</i>':'')+'</div>';
+  }
+
+  async function renderAnalytics(){
+    var host = document.getElementById('anBody');
+    if(!host) return;
+    host.innerHTML = '<p style="color:var(--muted)">'+L('جاري التحميل…','Loading…')+'</p>';
+    try {
+      var api = await window.WASLA_ORDERS.ready();
+      var u = api.user;
+      if(!u){ host.innerHTML = '<p style="color:var(--muted)">'+L('ادخل بحسابك عشان تشوف التحليلات.','Sign in to see analytics.')+'</p>'; return; }
+      var prof = await api.getProfile();
+      var slug = prof && prof.storeSlug ? prof.storeSlug : null;
+      if(!slug){ host.innerHTML = '<p style="color:var(--muted)">'+L('اربط متجرك الأول من تاب «الطلبات» عشان تظهر التحليلات.','Link your store from the Orders tab first.')+'</p>'; return; }
+      var fs = api.fs, db = api.db;
+      var since = Date.now() - 30*24*60*60*1000;
+      var vs = await fs.getDocs(fs.query(fs.collection(db,'views'), fs.where('storeSlug','==',slug), fs.limit(2000)));
+      var orders = await api.list(true, slug);
+      var storeViews = 0, prodViews = 0, byProd = {};
+      vs.docs.forEach(function(d){
+        var v = d.data();
+        if((v.ts||0) < since) return;
+        if(v.productSlug){ prodViews++; byProd[v.productSlug] = (byProd[v.productSlug]||0)+1; }
+        else storeViews++;
+      });
+      var recent = orders.filter(function(o){ return (o.createdAt||0) >= since; });
+      var newCount = orders.filter(function(o){ return o.status === 'new'; }).length;
+      var sum = recent.reduce(function(a,o){ return a + (Number(o.total)||0); }, 0);
+      var aov = recent.length ? Math.round(sum / recent.length) : 0;
+      if(!storeViews && !prodViews && !recent.length){
+        host.innerHTML = '<div class="acct-empty"><h3>'+L('لسه مفيش بيانات','No data yet')+'</h3><p>'+
+          L('التحليلات بتبدأ تتجمع لما حد يفتح صفحة متجرك أو يعمل طلب. ارجع هنا بعد شوية.',
+            'Analytics start collecting when someone opens your store page or places an order. Check back later.')+'</p></div>';
+        return;
+      }
+      var top = Object.keys(byProd).map(function(k){ return [k, byProd[k]]; })
+        .sort(function(a,b){ return b[1]-a[1]; }).slice(0,5);
+      var nameOf = function(sl){ for(var i=0;i<PROD_LIST.length;i++){ if(PROD_LIST[i].slug===sl) return PROD_LIST[i].ar; } return sl; };
+      var rows = top.map(function(t,i){
+        return '<div class="an-row"><span>'+(i+1)+'. '+nameOf(t[0])+'</span><b>'+t[1]+' '+L('مشاهدة','views')+'</b></div>';
+      }).join('') || '<p style="color:var(--muted);font-size:13px">'+L('مفيش مشاهدات منتجات مسجلة لسه.','No product views recorded yet.')+'</p>';
+      host.innerHTML =
+        '<div class="an-grid">' +
+          anCard(L('زيارات صفحة المتجر','Store page views'), storeViews) +
+          anCard(L('مشاهدات المنتجات','Product views'), prodViews) +
+          anCard(L('الطلبات (30 يوم)','Orders (30 days)'), recent.length, L('منها ','')+newCount+L(' جديد',' new')) +
+          anCard(L('متوسط قيمة الطلب','Average order value'), aov ? aov+' ر.س' : '—') +
+        '</div>' +
+        '<h3 style="margin:16px 0 8px;font-size:16px">'+L('الأكثر مشاهدة','Most viewed')+'</h3>' + rows +
+        '<p style="color:var(--muted);font-size:12px;margin-top:14px">'+L('المشاهدات بتتسجل مرة واحدة لكل جلسة تصفح، والأرقام دي كلها من قاعدة بيانات المتجر نفسه.',
+          'A view is counted once per browsing session. All numbers come from the store database.')+'</p>';
+    } catch(e) {
+      host.innerHTML = '<p style="color:#B8322A">'+L('تعذّر تحميل التحليلات: ','Could not load analytics: ')+(e.code||e.message)+'</p>';
+    }
   }
 
   async function renderOrders(){
@@ -485,6 +551,7 @@
     tabsEl.addEventListener('click',function(e){
       var b=e.target.closest('[data-tab]');if(!b)return;
       state.tab=b.getAttribute('data-tab');render();
+      if(state.tab==='analytics') renderAnalytics();
     });
     document.addEventListener('wasla:lang',function(){if(state.user)render()});
 

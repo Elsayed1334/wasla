@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/wasla/style.css?v=12">
+<link rel="stylesheet" href="/wasla/style.css?v=13">
 <script src="/wasla/firebase-config.js"></script>
 <script defer src="/wasla/ads.js"></script>
 <script defer src="/wasla/overrides.js?v=2"></script>
@@ -375,6 +375,26 @@
       navigator.clipboard.writeText(i.value).then(function(){done(true)},function(){ try{document.execCommand('copy');done(true)}catch(e){done(false)} });
     } else { try{document.execCommand('copy');done(true)}catch(e){done(false)} }
   });
+})();
+</script>
+  <script>
+(function(){
+  var KEY='wasla_v_store_umm-abdullah-abayas';
+  try{ if(sessionStorage.getItem(KEY)) return; sessionStorage.setItem(KEY,'1'); }catch(e){}
+  var S='https://www.gstatic.com/firebasejs/10.12.5/';
+  (async function(){
+    try{
+      var A=await import(S+'firebase-app.js'), FS=await import(S+'firebase-firestore.js');
+      if(!window.WASLA_FIREBASE) return;
+      var app=A.getApps().length?A.getApp():A.initializeApp(window.WASLA_FIREBASE);
+      var db=FS.getFirestore(app);
+      await FS.addDoc(FS.collection(db,'views'), {
+        storeSlug: '' || 'umm-abdullah-abayas',
+        productSlug: '' || null,
+        ts: Date.now()
+      });
+    }catch(e){}
+  })();
 })();
 </script>
 </main>
