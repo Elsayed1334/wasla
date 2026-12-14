@@ -237,6 +237,107 @@
       </aside>
     </div>
   </div>
+  <section class="section" id="reviews">
+  <div class="section-head"><div><h2 data-en="Reviews">تقييمات المتجر</h2>
+    <p data-en="Ratings from customers. A review shows after the Wasla team approves it.">تقييمات العملاء. المراجعة تظهر بعد موافقة فريق وصلة.</p></div></div>
+  <div id="revSummary" style="display:flex;gap:10px;align-items:center;margin-bottom:10px;color:var(--muted)">
+    <span id="revAvg" style="font-size:22px;font-weight:700;color:var(--navy)">—</span>
+    <span id="revCount">—</span>
+  </div>
+  <div id="revList" style="display:grid;gap:10px"></div>
+  <div class="panel" style="margin-top:14px">
+    <h3 style="margin-bottom:8px" data-en="Add your review">أضف تقييمك</h3>
+    <div id="revMsg" class="notice hide"></div>
+    <div style="display:flex;gap:6px;margin:6px 0" id="revStars">
+      <button class="btn btn-ghost rev-star" type="button" data-v="1">★</button>
+      <button class="btn btn-ghost rev-star" type="button" data-v="2">★</button>
+      <button class="btn btn-ghost rev-star" type="button" data-v="3">★</button>
+      <button class="btn btn-ghost rev-star" type="button" data-v="4">★</button>
+      <button class="btn btn-ghost rev-star" type="button" data-v="5">★</button>
+    </div>
+    <textarea id="revText" rows="2" placeholder="اكتب تجربتك مع المتجر…" style="width:100%;padding:10px;border:1px solid #e6e0d4;border-radius:10px"></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button id="revSend" class="btn btn-gold" type="button" data-en="Send review">أرسل التقييم</button>
+      <span style="color:var(--muted);font-size:13px" data-en="Needs a Wasla account">محتاج حساب في وصلة</span>
+    </div>
+  </div>
+</section>
+<script type="module">
+(function(){
+  var S = "https://www.gstatic.com/firebasejs/10.12.5/";
+  var SLUG = 'computer-world';
+  var rating = 0, ctx = {};
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  function msg(t, ok){ var m=document.getElementById("revMsg"); m.className="notice"; m.classList.remove("hide"); m.style.borderColor = ok ? "var(--gold)" : "#c0392b"; m.textContent=t; }
+  function stars(n){ return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5-n); }
+
+  function paint(list){
+    var host = document.getElementById("revList"); host.innerHTML = "";
+    var avgEl = document.getElementById("revAvg"), cntEl = document.getElementById("revCount");
+    if(!list.length){
+      avgEl.textContent = "—"; cntEl.textContent = "مفيش تقييمات معتمدة لسه.";
+      return;
+    }
+    var sum = 0;
+    list.forEach(function(r){
+      sum += Number(r.rating)||0;
+      var box = el("div"); box.style.cssText = "border:1px solid #e6e0d4;border-radius:12px;padding:10px;display:grid;gap:4px";
+      var head = el("div"); head.style.cssText = "display:flex;justify-content:space-between;gap:8px";
+      head.appendChild(el("strong", null, r.name || "عميل وصلة"));
+      var st = el("span", null, stars(Number(r.rating)||0)); st.style.color = "#D3A53C";
+      head.appendChild(st);
+      box.appendChild(head);
+      if(r.text){ var p = el("div", null, r.text); p.style.cssText="font-size:14px;color:var(--muted)"; box.appendChild(p); }
+      host.appendChild(box);
+    });
+    avgEl.textContent = (sum/list.length).toFixed(1);
+    cntEl.textContent = list.length + " تقييم";
+  }
+
+  async function main(){
+    var A = await import(S+"firebase-app.js"), AU = await import(S+"firebase-auth.js"), FS = await import(S+"firebase-firestore.js");
+    var app = A.getApps().length ? A.getApp() : A.initializeApp(window.WASLA_FIREBASE);
+    var auth = AU.getAuth(app), db = FS.getFirestore(app);
+    ctx = { fs: FS, db: db, auth: auth };
+
+    try {
+      var q = FS.query(FS.collection(db, "reviews"), FS.where("storeSlug","==",SLUG), FS.where("status","==","approved"));
+      FS.onSnapshot(q, function(snap){
+        paint(snap.docs.map(function(d){ var o=d.data(); o.id=d.id; return o; }));
+      }, function(){});
+    } catch(e) {}
+
+    document.querySelectorAll(".rev-star").forEach(function(b){
+      b.addEventListener("click", function(){
+        rating = Number(b.getAttribute("data-v"));
+        document.querySelectorAll(".rev-star").forEach(function(x){
+          x.style.color = Number(x.getAttribute("data-v")) <= rating ? "#D3A53C" : "";
+        });
+      });
+    });
+
+    document.getElementById("revSend").addEventListener("click", async function(){
+      var btn = this;
+      var text = document.getElementById("revText").value.trim();
+      if(!rating){ msg("اختر عدد النجوم الأول.", false); return; }
+      var user = auth.currentUser;
+      if(!user){ msg("لازم تدخل بحسابك عشان ننسب التقييم لك.", false); setTimeout(function(){ location.href="/wasla/login.html"; }, 1200); return; }
+      btn.disabled = true;
+      try {
+        await ctx.fs.addDoc(ctx.fs.collection(ctx.db, "reviews"), {
+          storeSlug: SLUG, uid: user.uid, name: (user.displayName || "عميل وصلة"),
+          rating: rating, text: text, status: "pending", createdAt: Date.now()
+        });
+        msg("تم إرسال تقييمك. هيظهر بعد موافقة فريق وصلة.", true);
+        document.getElementById("revText").value = ""; rating = 0;
+        document.querySelectorAll(".rev-star").forEach(function(x){ x.style.color = ""; });
+      } catch(e) { msg("ما قدرنا نرسل التقييم: " + (e.code||e.message), false); }
+      btn.disabled = false;
+    });
+  }
+  main().catch(function(){});
+})();
+</script>
 </main>
 <nav class="tabbar" aria-label="التنقل السفلي"><a href="/wasla/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 8-6.5 8 6.5V20H4Z"/><path d="M9.5 20v-5.5h5V20"/></svg><span data-en="Home">الرئيسية</span></a><a href="/wasla/stores.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9h16v-9"/><path d="M3 10l1.6-5.5h14.8L21 10a3 3 0 0 1-5.4 1.2A3 3 0 0 1 12 12a3 3 0 0 1-3.6-.8A3 3 0 0 1 3 10Z"/><path d="M9.5 19v-4.5h5V19"/></svg><span data-en="Stores">المتاجر</span></a><a href="/wasla/offers.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 3.5H20v7.4l-8.6 8.6a2 2 0 0 1-2.8 0L4 14.9a2 2 0 0 1 0-2.8Z"/><circle cx="16.5" cy="7.5" r="1.2"/></svg><span data-en="Offers">العروض</span></a><a href="/wasla/favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg><span data-en="Saved">المفضلة</span></a><a href="/wasla/account.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg><span data-en="Account">حسابي</span></a></nav>
 <footer class="site-footer">

@@ -91,6 +91,11 @@
     </section>
 
     <section class="panel" style="margin-top:16px">
+      <h2 data-en="Reviews waiting for approval">تقييمات تحتاج موافقة</h2>
+      <div id="admReviews" style="display:grid;gap:8px;margin-top:8px"></div>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
       <h2 data-en="Accounts">الحسابات</h2>
       <p style="color:var(--muted);font-size:13px;margin-top:0" data-en="Every merchant account that signed up, with its store. Blocking a store hides it from the site immediately.">كل حسابات التجار اللي سجلت، ومعاها متجرها. حجب المتجر بيخفيه من الموقع فورًا.</p>
       <div id="admUsers" style="display:grid;gap:8px;max-height:40vh;overflow:auto;margin-top:8px"></div>
@@ -290,6 +295,40 @@
     return row;
   }
 
+  async function renderReviews(){
+    var host = document.getElementById("admReviews");
+    if(!host) return;
+    try {
+      var snap = await ctx.fs.getDocs(ctx.fs.query(ctx.fs.collection(ctx.db, "reviews"), ctx.fs.where("status","==","pending")));
+      host.innerHTML = "";
+      if(!snap.size){ var p = el("p", null, "مفيش تقييمات معلّقة."); p.style.color="var(--muted)"; host.appendChild(p); return; }
+      snap.docs.forEach(function(d){
+        var r = d.data();
+        var box = el("div"); box.style.cssText="border:1px solid #e6e0d4;border-radius:12px;padding:10px;display:grid;gap:6px";
+        var head = el("div"); head.style.cssText="display:flex;justify-content:space-between;gap:8px";
+        head.appendChild(el("strong", null, r.storeSlug + " — " + (r.name||"")));
+        var st = el("span", null, "★".repeat(Number(r.rating)||0)); st.style.color="#D3A53C"; head.appendChild(st);
+        box.appendChild(head);
+        if(r.text){ var t = el("div", null, r.text); t.style.cssText="font-size:14px;color:var(--muted)"; box.appendChild(t); }
+        var bar = el("div"); bar.style.cssText="display:flex;gap:6px;margin-top:4px";
+        var ok = el("button","btn btn-gold","موافقة ونشر"); ok.type="button"; ok.style.cssText="padding:4px 10px;font-size:13px";
+        ok.addEventListener("click", async function(){
+          ok.disabled = true;
+          try { await ctx.fs.updateDoc(d.ref, {status:"approved", approvedAt:Date.now(), approvedBy:ctx.auth.currentUser.uid});
+                msg("تم نشر التقييم.", true); renderReviews(); } catch(e) { msg("ما قدرنا: "+(e.code||e.message), false); ok.disabled=false; }
+        });
+        var no = el("button","btn btn-ghost","رفض"); no.type="button"; no.style.cssText="padding:4px 10px;font-size:13px;color:#B8322A";
+        no.addEventListener("click", async function(){
+          no.disabled = true;
+          try { await ctx.fs.updateDoc(d.ref, {status:"rejected", rejectedAt:Date.now(), rejectedBy:ctx.auth.currentUser.uid});
+                msg("تم رفض التقييم.", true); renderReviews(); } catch(e) { msg("ما قدرنا: "+(e.code||e.message), false); no.disabled=false; }
+        });
+        bar.appendChild(ok); bar.appendChild(no); box.appendChild(bar);
+        host.appendChild(box);
+      });
+    } catch(e) { host.textContent = "تعذّر تحميل التقييمات: " + (e.code||e.message); }
+  }
+
   async function renderUsers(){
     var host = document.getElementById("admUsers");
     if(!host) return;
@@ -316,7 +355,8 @@
               await ctx.fs.setDoc(ctx.fs.doc(ctx.db, "overrides", "store:" + m.storeSlug), {hidden: next, updatedAt: Date.now(), updatedBy: ctx.auth.currentUser.uid}, {merge:true});
             }
             msg(next ? "تم حجب الحساب وإخفاء متجره من الموقع." : "تم إلغاء الحجب وإرجاع المتجر.", true);
-            renderUsers();
+            renderReviews();
+    renderUsers();
           } catch(e) { msg("ما قدرنا: " + (e.code||e.message), false); blk.disabled = false; }
         });
         bar.appendChild(blk);
