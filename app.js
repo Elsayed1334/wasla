@@ -61,10 +61,20 @@
       var v = n.nodeValue;
       if (!v || !/[\u0600-\u06FF]/.test(v)) continue;
       var t = v.trim(), en = XTRA_EN[t];
-      if (isEn && en) { if (n.__arX === undefined) n.__arX = v; n.nodeValue = v.replace(t, en); }
+      if (isEn && en) { if (t === en) continue; if (n.__arX === undefined) n.__arX = v; n.nodeValue = v.replace(t, en); }
       else if (!isEn && n.__arX !== undefined) { n.nodeValue = n.__arX; }
       else if (isEn && v.indexOf('،') > -1) { if (n.__arX === undefined) n.__arX = v; n.nodeValue = v.replace(/،/g, ','); }
     }
+  }
+
+  var __xt = null;
+  function watchExtra(isEn) {
+    if (__xt) { __xt.disconnect(); __xt = null; }
+    __xt = new MutationObserver(function () {
+      clearTimeout(__xt._t);
+      __xt._t = setTimeout(function () { extraStrings(isEn); }, 80);
+    });
+    __xt.observe(document.body, { childList: true, subtree: true });
   }
 
   function applyLang(lang) {
@@ -92,6 +102,7 @@
     }
     storeInitials(isEn);
     extraStrings(isEn);
+    watchExtra(isEn);
     var tgl = document.querySelectorAll('.lang-toggle .lbl');
     for (var t = 0; t < tgl.length; t++) tgl[t].textContent = isEn ? 'عربي' : 'EN';
     try { localStorage.setItem(LS_LANG, lang); } catch (e) {}
