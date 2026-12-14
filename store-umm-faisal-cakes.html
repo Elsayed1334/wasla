@@ -283,7 +283,7 @@
       sum += Number(r.rating)||0;
       var box = el("div"); box.style.cssText = "border:1px solid #e6e0d4;border-radius:12px;padding:10px;display:grid;gap:4px";
       var head = el("div"); head.style.cssText = "display:flex;justify-content:space-between;gap:8px";
-      head.appendChild(el("strong", null, r.name || "عميل وصلة"));
+      head.appendChild(el("strong", null, (r.name || "").replace(/^(merchant|customer):/, "") || "عميل وصلة"));
       var st = el("span", null, stars(Number(r.rating)||0)); st.style.color = "#D3A53C";
       head.appendChild(st);
       box.appendChild(head);
@@ -325,7 +325,7 @@
       btn.disabled = true;
       try {
         await ctx.fs.addDoc(ctx.fs.collection(ctx.db, "reviews"), {
-          storeSlug: SLUG, uid: user.uid, name: (user.displayName || "عميل وصلة"),
+          storeSlug: SLUG, uid: user.uid, name: ((user.displayName || "").replace(/^(merchant|customer):/, "") || "عميل وصلة"),
           rating: rating, text: text, status: "pending", createdAt: Date.now()
         });
         msg("تم إرسال تقييمك. هيظهر بعد موافقة فريق وصلة.", true);

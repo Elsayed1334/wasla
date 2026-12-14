@@ -168,7 +168,7 @@
       try {
         await FS.addDoc(FS.collection(db, "messages"), {
           threadId: uid, uid: uid, from: "visitor", text: text, createdAt: Date.now(),
-          name: (auth.currentUser.displayName || "زائر")
+          name: ((auth.currentUser.displayName || "").replace(/^(merchant|customer):/, "") || "زائر")
         });
         box.value = "";
       } catch(e) { msg("ما قدرنا نرسل: " + (e.code || e.message), false); }
