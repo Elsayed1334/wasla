@@ -398,6 +398,7 @@
   (async function(){
     try{
       var A=await import(S+'firebase-app.js'), FS=await import(S+'firebase-firestore.js');
+      for(var i=0;i<25 && !window.WASLA_FIREBASE;i++){ await new Promise(function(r){setTimeout(r,150)}); }
       if(!window.WASLA_FIREBASE) return;
       var app=A.getApps().length?A.getApp():A.initializeApp(window.WASLA_FIREBASE);
       var db=FS.getFirestore(app);
