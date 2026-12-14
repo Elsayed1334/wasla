@@ -22,7 +22,8 @@
 <link rel="stylesheet" href="/wasla/style.css?v=8">
 <script src="/wasla/firebase-config.js"></script>
 <script defer src="/wasla/ads.js"></script>
-<meta name="robots" content="noindex"><script src="/wasla/firebase-config.js"></script><script src="https://elsayed1334.github.io/ads/ads.js" defer></script></head>
+<script defer src="/wasla/overrides.js"></script>
+<meta name="robots" content="noindex"><script src="/wasla/firebase-config.js"></script><script src="/wasla/catalog.js"></script><script src="https://elsayed1334.github.io/ads/ads.js" defer></script></head>
 <body>
 <header class="site-header">
   <div class="wrap header-in">
@@ -82,6 +83,13 @@
       <h2 data-en="Subscription requests">طلبات الاشتراك</h2>
       <div id="admSubs" style="display:grid;gap:10px;margin-top:10px"></div>
     </section>
+    <section class="panel" style="margin-top:16px">
+      <h2 data-en="Stores and products">المتاجر والمنتجات</h2>
+      <p style="color:var(--muted);font-size:13px;margin-top:0" data-en="Hide or edit any store or product. Changes apply on the site immediately, without a rebuild.">اخفِ أو عدّل أي متجر أو منتج. التغيير بيظهر على الموقع فورًا بدون إعادة بناء.</p>
+      <input id="catSearch" type="search" placeholder="ابحث باسم المتجر أو المنتج…" style="width:100%;padding:10px;border:1px solid #e6e0d4;border-radius:10px;margin:8px 0">
+      <div id="admCatalog" style="display:grid;gap:8px;max-height:60vh;overflow:auto"></div>
+    </section>
+
     <section class="panel" style="margin-top:16px">
       <h2 data-en="Visitor chat">رسائل الزوار</h2>
       <div id="admChat" style="display:grid;gap:10px;margin-top:10px"></div>
@@ -225,6 +233,69 @@
     bar.appendChild(ok); bar.appendChild(no); box.appendChild(bar); return box;
   }
 
+  function ovRef(key){ return ctx.fs.doc(ctx.db, "overrides", key); }
+
+  function catRow(kind, slug, name, price){
+    var key = kind + ":" + slug;
+    var row = el("div");
+    row.style.cssText = "display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid #e6e0d4;border-radius:12px;padding:8px 10px";
+    var left = el("div"); left.style.cssText="min-width:0";
+    var nm = el("div", null, name); nm.style.cssText="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
+    var sub = el("div", null, (kind === "store" ? "متجر" : "منتج") + " · " + slug);
+    sub.style.cssText="color:var(--muted);font-size:12px";
+    left.appendChild(nm); left.appendChild(sub);
+    var right = el("div"); right.style.cssText="display:flex;gap:6px;align-items:center;flex-wrap:wrap";
+
+    if(kind === "product"){
+      var pr = el("input"); pr.type="number"; pr.value = price || 0; pr.style.cssText="width:90px;padding:6px;border:1px solid #e6e0d4;border-radius:8px";
+      var saveP = el("button","btn btn-ghost","حفظ السعر"); saveP.type="button"; saveP.style.cssText="padding:4px 10px;font-size:13px";
+      saveP.addEventListener("click", async function(){
+        saveP.disabled = true;
+        try { await ctx.fs.setDoc(ovRef(key), { price: Number(pr.value)||0, updatedAt: Date.now(), updatedBy: ctx.auth.currentUser.uid }, {merge:true});
+              msg("تم تحديث سعر " + name, true); }
+        catch(e) { msg("ما قدرنا نحفظ السعر: " + (e.code||e.message), false); }
+        saveP.disabled = false;
+      });
+      right.appendChild(pr); right.appendChild(saveP);
+    }
+
+    var hide = el("button","btn btn-ghost","إخفاء"); hide.type="button"; hide.style.cssText="padding:4px 10px;font-size:13px;color:#B8322A";
+    hide.addEventListener("click", async function(){
+      hide.disabled = true;
+      try { await ctx.fs.setDoc(ovRef(key), { hidden: true, updatedAt: Date.now(), updatedBy: ctx.auth.currentUser.uid }, {merge:true});
+            hide.textContent = "مخفي"; msg("تم إخفاء " + name + " من الموقع.", true); }
+      catch(e) { msg("ما قدرنا نخفي: " + (e.code||e.message), false); hide.disabled = false; }
+    });
+    var show = el("button","btn btn-ghost","إرجاع"); show.type="button"; show.style.cssText="padding:4px 10px;font-size:13px";
+    show.addEventListener("click", async function(){
+      show.disabled = true;
+      try { await ctx.fs.setDoc(ovRef(key), { hidden: false, updatedAt: Date.now(), updatedBy: ctx.auth.currentUser.uid }, {merge:true});
+            hide.textContent = "إخفاء"; msg("تم إرجاع " + name + " للموقع.", true); }
+      catch(e) { msg("ما قدرنا نرجّع: " + (e.code||e.message), false); show.disabled = false; }
+    });
+    right.appendChild(hide); right.appendChild(show);
+    row.appendChild(left); row.appendChild(right);
+    return row;
+  }
+
+  function renderCatalog(filter){
+    var host = document.getElementById("admCatalog");
+    if(!host || !window.WASLA_DATA) return;
+    var q = (filter||"").trim();
+    host.innerHTML = "";
+    var rows = [];
+    (window.WASLA_DATA.stores||[]).forEach(function(s){ rows.push(["store", s.slug, s.name_ar, null]); });
+    (window.WASLA_DATA.products||[]).forEach(function(p){ rows.push(["product", p.slug, p.name_ar + " — " + p.store_ar, p.price]); });
+    var shown = 0;
+    rows.forEach(function(r){
+      if(q && r[2].indexOf(q) === -1) return;
+      if(shown > 120) return;
+      host.appendChild(catRow(r[0], r[1], r[2], r[3]));
+      shown++;
+    });
+    if(!shown){ var p = el("p", null, "مفيش نتائج."); p.style.color="var(--muted)"; host.appendChild(p); }
+  }
+
   function chatThread(threadId, msgs){
     var box = el("div"); box.style.cssText="border:1px solid #e6e0d4;border-radius:14px;padding:12px;display:grid;gap:8px";
     var head = el("div"); head.style.cssText="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)";
@@ -287,6 +358,9 @@
     fill("admAds", ads.docs, adRow, "مفيش إعلانات معلّقة.");
     var subs = await FS.getDocs(FS.query(FS.collection(ctx.db, "subscriptions"), FS.where("status","==","pending")));
     fill("admSubs", subs.docs, subRow, "مفيش طلبات اشتراك معلّقة.");
+    renderCatalog("");
+    var cs = document.getElementById("catSearch");
+    if(cs) cs.addEventListener("input", function(){ renderCatalog(cs.value); });
     var msgsSnap = await FS.getDocs(FS.query(FS.collection(ctx.db, "messages"), FS.orderBy("createdAt","desc"), FS.limit(300)));
     var byThread = {}, order = [];
     msgsSnap.docs.forEach(function(d){
