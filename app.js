@@ -22,61 +22,6 @@
     'toast.copied': 'Link copied'
   };
 
-
-  // Latin initials for store monograms in English mode
-  var STORE_EN = {
-    'bait-alkhashab': 'B', 'bait-almandi': 'B', 'computer-world': 'C', 'hail-tech': 'H',
-    'khat-altool': 'K', 'lamsat-hail': 'L', 'louz-sweets': 'L', 'nakheel-fashion': 'N',
-    'north-audio': 'N', 'raha-furniture': 'R', 'rimal-boutique': 'R', 'sidra-furnishings': 'S',
-    'umm-abdullah-abayas': 'U', 'umm-faisal-cakes': 'U', 'wadi-hail-honey': 'W'
-  };
-  function storeInitials(isEn) {
-    var cards = document.querySelectorAll('.store-link');
-    for (var i = 0; i < cards.length; i++) {
-      var a = cards[i];
-      var m = /store-([a-z0-9-]+)\.html/.exec(a.getAttribute('href') || '');
-      var el = a.querySelector('.store-logo');
-      if (!m || !el) continue;
-      if (el.getAttribute('data-ar-l') === null) el.setAttribute('data-ar-l', el.textContent.trim());
-      el.textContent = (isEn && STORE_EN[m[1]]) ? STORE_EN[m[1]] : el.getAttribute('data-ar-l');
-    }
-    var lg = document.querySelector('.store-logo-lg');
-    if (lg) {
-      var mm = /store-([a-z0-9-]+)/.exec(location.pathname);
-      if (lg.getAttribute('data-ar-l') === null) lg.setAttribute('data-ar-l', lg.textContent.trim());
-      lg.textContent = (isEn && mm && STORE_EN[mm[1]]) ? STORE_EN[mm[1]] : lg.getAttribute('data-ar-l');
-    }
-  }
-
-
-  // leftover store-page strings that have no data-en attribute
-  var XTRA_EN = {
-    'مفيش تقييمات معتمدة لسه.': 'No verified reviews yet.',
-    'بيانات تجريبية للعرض': 'Demo data for preview',
-    '© 2026 وصلة — كل الأسواق.. في وصلة واحدة': '© 2026 Wasla — every market, one link'
-  };
-  function extraStrings(isEn) {
-    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
-    while ((n = w.nextNode())) {
-      var v = n.nodeValue;
-      if (!v || !/[\u0600-\u06FF]/.test(v)) continue;
-      var t = v.trim(), en = XTRA_EN[t];
-      if (isEn && en) { if (t === en) continue; if (n.__arX === undefined) n.__arX = v; n.nodeValue = v.replace(t, en); }
-      else if (!isEn && n.__arX !== undefined) { n.nodeValue = n.__arX; }
-      else if (isEn && v.indexOf('،') > -1) { if (n.__arX === undefined) n.__arX = v; n.nodeValue = v.replace(/،/g, ','); }
-    }
-  }
-
-  var __xt = null;
-  function watchExtra(isEn) {
-    if (__xt) { __xt.disconnect(); __xt = null; }
-    __xt = new MutationObserver(function () {
-      clearTimeout(__xt._t);
-      __xt._t = setTimeout(function () { extraStrings(isEn); }, 80);
-    });
-    __xt.observe(document.body, { childList: true, subtree: true });
-  }
-
   function applyLang(lang) {
     var isEn = lang === 'en';
     html.setAttribute('lang', isEn ? 'en' : 'ar');
@@ -100,9 +45,6 @@
       if (!a.dataset.arAria) a.dataset.arAria = a.getAttribute('aria-label') || '';
       a.setAttribute('aria-label', isEn ? a.dataset.enAria : a.dataset.arAria);
     }
-    storeInitials(isEn);
-    extraStrings(isEn);
-    watchExtra(isEn);
     var tgl = document.querySelectorAll('.lang-toggle .lbl');
     for (var t = 0; t < tgl.length; t++) tgl[t].textContent = isEn ? 'عربي' : 'EN';
     try { localStorage.setItem(LS_LANG, lang); } catch (e) {}
@@ -328,7 +270,7 @@
 /* ---------- PWA: service worker + install bar ---------- */
 (function(){
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('sw.js',{scope:''}).catch(function(){});
+    navigator.serviceWorker.register('/wasla/sw.js',{scope:'/wasla/'}).catch(function(){});
   }
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   if(standalone) return;
