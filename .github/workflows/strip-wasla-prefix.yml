@@ -1,6 +1,8 @@
 name: serve-from-domain-root
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -8,6 +10,7 @@ permissions:
 
 jobs:
   strip-prefix:
+    if: ${{ !contains(github.event.head_commit.message, '[rewrite]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,11 +19,12 @@ jobs:
           set -e
           grep -rlZ --exclude-dir=.git --exclude-dir=.github 'https://elsayed1334.github.io/wasla/' . | xargs -0 -r sed -i 's|https://elsayed1334.github.io/wasla/|https://wasla.itqan-ifrs.com/|g'
           grep -rlZ --exclude-dir=.git --exclude-dir=.github '/wasla/' . | xargs -0 -r sed -i 's|/wasla/||g'
+          echo "remaining: $(grep -ro '/wasla/' . --exclude-dir=.git --exclude-dir=.github | wc -l)"
       - name: Commit
         run: |
           git config user.name "Elsayed1334"
           git config user.email "Elsayedi870@gmail.com"
           git add -A
           if git diff --cached --quiet; then echo "nothing to change"; exit 0; fi
-          git commit -m "paths: serve from domain root (drop /wasla/ prefix, absolute URLs to wasla.itqan-ifrs.com)"
+          git commit -m "paths: serve from domain root (drop /wasla/ prefix) [rewrite]"
           git push
