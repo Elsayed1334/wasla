@@ -27,7 +27,7 @@
         main.innerHTML = '<div class="wrap" style="padding-block:60px"><div class="empty">' +
           '<h3>هذا المحتوى غير متاح حاليًا</h3>' +
           '<p>الصفحة اتشالت من الدليل. تصفح باقي المتاجر من الصفحة الرئيسية.</p>' +
-          '<a class="btn btn-gold" href="/wasla/stores.html">كل المتاجر</a></div></div>';
+          '<a class="btn btn-gold" href="stores.html">كل المتاجر</a></div></div>';
       }
       document.title = 'غير متاح — وصلة';
       return;

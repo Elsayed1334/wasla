@@ -9,7 +9,7 @@ self.addEventListener('activate',e=>{
 self.addEventListener('fetch',e=>{
   var u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin)return;
-  if(u.pathname.indexOf('/wasla/')!==0)return;
+  if(u.pathname.indexOf('')!==0)return;
   e.respondWith(
     fetch(e.request).then(function(r){
       if(r.ok){var c=r.clone();caches.open(CACHE).then(function(ca){ca.put(e.request,c)}).catch(function(){})}

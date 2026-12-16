@@ -328,7 +328,7 @@
 /* ---------- PWA: service worker + install bar ---------- */
 (function(){
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('/wasla/sw.js',{scope:'/wasla/'}).catch(function(){});
+    navigator.serviceWorker.register('sw.js',{scope:''}).catch(function(){});
   }
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   if(standalone) return;

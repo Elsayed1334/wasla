@@ -14,7 +14,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
-    private static final String HOME = "https://elsayed1334.github.io/wasla/";
+    private static final String HOME = "https://wasla.itqan-ifrs.com/";
     private WebView web;
 
     @Override

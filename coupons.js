@@ -206,7 +206,7 @@
         rememberCode('');
         refreshCartTotals();
         msg(box, r.msg, 'err');
-        if (r.needAuth) setTimeout(function () { location.href = '/wasla/login.html'; }, 1500);
+        if (r.needAuth) setTimeout(function () { location.href = 'login.html'; }, 1500);
         return;
       }
       var replaced = !!(cartState.applied && cartState.applied.code !== r.code.code);
@@ -246,7 +246,7 @@
     var user = fb.auth.currentUser;
     if (!user) {
       showOrderNotice('لازم تدخل بحسابك الأول عشان نبعت الطلب ونقدر نتابعه معاك.', false);
-      setTimeout(function () { location.href = '/wasla/login.html'; }, 1400);
+      setTimeout(function () { location.href = 'login.html'; }, 1400);
       return;
     }
     var btn = document.getElementById('wsSend');
@@ -368,7 +368,7 @@
   var dashP = null;
 
   function shareText(c, storeName) {
-    var base = 'https://elsayed1334.github.io/wasla/';
+    var base = 'https://wasla.itqan-ifrs.com/';
     return 'عرض من ' + storeName + ' على وصلة 🎁\n'
       + 'كود الخصم: ' + c.code + '\n'
       + 'خصم ' + codeValue(c) + ' على أول طلب' + (Number(c.minTotal) > 0 ? (' فوق ' + (Number(c.minTotal) || 0) + ' ر.س') : '') + '.\n'
