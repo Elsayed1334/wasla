@@ -1,8 +1,0 @@
-/* ===== هوية A على وصلة ===== */
-:root{
-  --navy:#0b6b4f; --navy-900:#084f3b; --navy-700:#0d7d5c; --navy-50:#eef5f1;
-  --gold:#a97a12; --gold-600:#8a6d2c; --gold-50:#f3ead6;
-  --ink:#1d2a24; --muted:#5a6a61; --muted-2:#7b8880;
-  --line:#e3dbc9; --line-2:#efe8d8; --bg:#f7f3e9;
-}
-body.v-a{ background:#f7f3e9; color:#1d2a24; font-family:"Cairo","Noto Sans Arabic","Segoe UI",system-ui,sans-serif; }
