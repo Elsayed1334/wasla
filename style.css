@@ -742,3 +742,12 @@ h1 .verified-badge{font-size:13px;padding:2px 10px}
 /* English mode: show the Latin brand only */
 html.lang-en .brand-ar{display:none}
 html.lang-en .footer-brand .ar{display:none}
+
+/* ================= THEME v2 — سلامة العرض واللمس (طبقة آمنة) ================= */
+html{overflow-x:clip}
+body{overflow-x:clip;max-width:100%}
+img,video,iframe{max-width:100%}
+:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media (max-width:640px){
+  button,[role="button"],.btn,.chip,.tab,.more{min-height:44px}
+}
