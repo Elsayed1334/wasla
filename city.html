@@ -52,8 +52,10 @@
 
   <div class="card-grid" id="grid" aria-live="polite"></div>
 
-  <h2 style="font-size:18px;margin:26px 0 0" data-en="Other cities">مدن تانية</h2>
-  <div class="city-other" id="otherCities"></div>
+  <section id="otherCitiesSec">
+    <h2 style="font-size:18px;margin:26px 0 0" data-en="Other cities">مدن تانية</h2>
+    <div class="city-other" id="otherCities"></div>
+  </section>
 </main>
 
 <footer class="site-foot">
@@ -145,7 +147,7 @@
         a.textContent='متاجر '+c+' ('+byCity[c].length+')';
         other.appendChild(a);
       });
-      if(!other.children.length) other.parentElement.classList.add('hide');
+      if(!other.children.length) document.getElementById('otherCitiesSec').classList.add('hide');
     }
   }).catch(function(e){
     document.getElementById('empty').classList.remove('hide');
