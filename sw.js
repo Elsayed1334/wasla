@@ -1,5 +1,5 @@
-const CACHE='wasla-v2';
-const SHELL=['./','./manifest.json','./icon-192.png','./icon-512.png','./style.css?v=11','./app.js?v=9'];
+const CACHE='wasla-v3';
+const SHELL=['./','./manifest.json','./icon-192.png','./icon-512.png','./style.css?v=18','./app.js?v=10'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));
 });
