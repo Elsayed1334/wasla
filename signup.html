@@ -144,9 +144,25 @@
               </div>
             </div>
             <div class="field">
+              <label for="storeRegion" data-en="Region">المنطقة</label>
+              <div class="input-wrap"><span class="in-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+                <select class="input" id="storeRegion"><option value="hail" selected>حائل</option><option value="riyadh">الرياض</option><option value="makkah">مكة المكرمة</option><option value="madinah">المدينة المنورة</option><option value="qassim">القصيم</option><option value="eastern">المنطقة الشرقية</option><option value="asir">عسير</option><option value="tabuk">تبوك</option><option value="northern">الحدود الشمالية</option><option value="jazan">جازان</option><option value="najran">نجران</option><option value="bahah">الباحة</option><option value="jawf">الجوف</option></select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="storeCity" data-en="City">المدينة</label>
+                <div class="input-wrap"><span class="in-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l4-3 4 3v11"/><path d="M12 20V12h8v8"/><path d="M7 20v-4h2v4"/></svg></span>
+                  <input class="input" id="storeCity" type="text" placeholder="مثال: حائل" value="حائل">
+                </div>
+                <span class="field-err" data-err="storeCity"></span>
+              </div>
+              <div class="field">
               <label for="storeHood" data-en="District">الحي</label>
               <div class="input-wrap"><span class="in-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
                 <select class="input" id="storeHood"><option value="naqra" data-en="Al Naqra">النقرة</option><option value="barzan" data-en="Barzan">برزان</option><option value="malqa" data-en="Al Malqa">الملقا</option><option value="jamia" data-en="Al Jamia&#x27;in">الجامعيين</option><option value="sababa" data-en="Sababa">صبابة</option><option value="khalidiya" data-en="Al Khalidiya">الخالدية</option><option value="rawda" data-en="Al Rawda">الروضة</option><option value="wasita" data-en="Al Wasita">الوسيطاء</option></select>
+              </div>
+            </div>
               </div>
             </div>
           </div>
@@ -266,7 +282,8 @@
     if(role==='merchant'){
       var sn=document.getElementById('storeName').value.trim();
       if(sn.length<3){setErr('storeName',L('اكتب اسم المتجر.','Enter the store name.'));ok=false}
-      store={name:sn,cat:document.getElementById('storeCat').value,hood:document.getElementById('storeHood').value};
+      store={name:sn,cat:document.getElementById('storeCat').value,hood:document.getElementById('storeHood').value,
+             region:document.getElementById('storeRegion').value,city:document.getElementById('storeCity').value.trim()};
     }
     if(!terms){setErr('terms',L('لازم توافق على سياسة الإدراج.','You need to accept the listing policy.'));ok=false}
     if(!ok)return;
