@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=16">
+<link rel="stylesheet" href="/style.css?v=17">
 <script src="/firebase-config.js?v=1"></script>
 <script defer src="/overrides.js?v=4"></script>
 <link rel="manifest" href="/manifest.js?v=1on">
@@ -85,8 +85,29 @@
       </label>
     </div>
     <div class="chip-scroll">
+      
       <button class="chip is-on" type="button" data-cat=""><span data-en="All">الكل</span></button>
-      <button class="chip" type="button" data-cat="clothing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9V7.5a2.2 2.2 0 1 1 2.2-2.2"/><path d="m3.5 16.5 8.5-6 8.5 6a1.5 1.5 0 0 1-.8 2.7H4.3a1.5 1.5 0 0 1-.8-2.7Z"/></svg><span data-en="Clothing">ملابس وأزياء</span></button><button class="chip" type="button" data-cat="electronics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.4 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg><span data-en="Electronics">إلكترونيات</span></button><button class="chip" type="button" data-cat="furniture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v9h10V4"/><path d="M5 13h14v3H5z"/><path d="M7 16v4M17 16v4"/></svg><span data-en="Furniture">أثاث ومفروشات</span></button><button class="chip" type="button" data-cat="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h11v6a5.5 5.5 0 0 1-11 0Z"/><path d="M16 9.5h1.8a2.2 2.2 0 0 1 0 4.4H16"/><path d="M5 21h11"/></svg><span data-en="Food &amp; Cafés">مطاعم ومقاهي</span></button><button class="chip" type="button" data-cat="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 8-6.5 8 6.5V20H4Z"/><path d="M9.5 20v-5.5h5V20"/></svg><span data-en="Home businesses">متاجر منزلية</span></button>
+      <button class="chip" type="button" data-cat="abayas"><span data-en="Abayas">عبايات</span></button>
+      <button class="chip" type="button" data-cat="fabrics"><span data-en="Fabrics">أقمشة</span></button>
+      <button class="chip" type="button" data-cat="clothing"><span data-en="Clothing">ملابس وأزياء</span></button>
+      <button class="chip" type="button" data-cat="bags"><span data-en="Bags">حقائب</span></button>
+      <button class="chip" type="button" data-cat="shoes"><span data-en="Shoes">أحذية</span></button>
+      <button class="chip" type="button" data-cat="gold"><span data-en="Gold & Jewellery">ذهب ومجوهرات</span></button>
+      <button class="chip" type="button" data-cat="sweets"><span data-en="Sweets">حلويات</span></button>
+      <button class="chip" type="button" data-cat="cafes"><span data-en="Cafés">كافيهات</span></button>
+      <button class="chip" type="button" data-cat="food"><span data-en="Restaurants">مطاعم</span></button>
+      <button class="chip" type="button" data-cat="grocery"><span data-en="Groceries">بقالة</span></button>
+      <button class="chip" type="button" data-cat="pharmacy"><span data-en="Pharmacies">صيدليات</span></button>
+      <button class="chip" type="button" data-cat="home-supplies"><span data-en="Home supplies">مستلزمات منزلية</span></button>
+      <button class="chip" type="button" data-cat="furniture"><span data-en="Furniture">أثاث ومفروشات</span></button>
+      <button class="chip" type="button" data-cat="mobiles"><span data-en="Mobiles">جوالات</span></button>
+      <button class="chip" type="button" data-cat="electronics"><span data-en="Electronics">إلكترونيات</span></button>
+      <button class="chip" type="button" data-cat="repairs"><span data-en="Repairs & workshops">ورش وصيانة</span></button>
+      <button class="chip" type="button" data-cat="stationery"><span data-en="Stationery">أدوات مدرسية</span></button>
+      <button class="chip" type="button" data-cat="flowers"><span data-en="Flowers & gifts">ورد وهدايا</span></button>
+      <button class="chip" type="button" data-cat="sports"><span data-en="Sports">رياضة</span></button>
+      <button class="chip" type="button" data-cat="kids"><span data-en="Kids">أطفال</span></button>
+      <button class="chip" type="button" data-cat="home"><span data-en="Home businesses">متاجر منزلية</span></button>
       <button class="chip" type="button" id="openOnly" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-en="Open now">مفتوح الآن</span></button>
       <button class="chip" type="button" id="nearMe" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Near me">قريب مني</span></button>
     </div>
@@ -96,13 +117,13 @@
   <div class="result-line"><span><b id="resCount">15</b> <span data-en="stores">متجر</span></span>
     <span id="resHint" style="display:none"></span></div>
 
-  <div class="card-grid" id="grid"><article class="store-card reveal" data-name="أزياء النخيل al nakheel fashion متجر عبايات وأزياء نسائية في النقرة، نشتغل على أقمشة الكريب والكتان ونفصّل حسب الطلب. تشكيلة متجددة كل موسم وتوصيل داخل حائل. an abaya and womenswear shop in al naqra working with crepe and linen, with made-to-measure options and delivery inside hail." data-cat="clothing" data-hood="naqra" data-min="95" data-featured="1" data-lat="27.4712" data-lon="41.69775" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
+  <div class="card-grid" id="grid"><article class="store-card reveal" data-name="أزياء النخيل al nakheel fashion متجر عبايات وأزياء نسائية في النقرة، نشتغل على أقمشة الكريب والكتان ونفصّل حسب الطلب. تشكيلة متجددة كل موسم وتوصيل داخل حائل. an abaya and womenswear shop in al naqra working with crepe and linen, with made-to-measure options and delivery inside hail." data-cat="abayas" data-hood="naqra" data-min="95" data-featured="1" data-lat="27.4712" data-lon="41.69775" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
   <a href="/store-nakheel-fashion.html" class="store-link" aria-label="أزياء النخيل">
     <div class="store-cover" data-tint="navy"><span class="store-logo">ن</span></div>
   </a>
   <div class="store-body">
     <a href="/store-nakheel-fashion.html"><h3 class="store-name" data-en="Al Nakheel Fashion">أزياء النخيل</h3></a>
-    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Naqra">النقرة</span><span>·</span><span data-en="Clothing">ملابس وأزياء</span></div>
+    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Naqra">النقرة</span><span>·</span><span data-en="Abayas">عبايات</span></div>
     <div class="store-tags">
       <span class="badge badge-navy" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}' data-24h="0"></span>
       <span class="badge badge-off" data-en="Abayas">عبايات</span>
@@ -128,13 +149,13 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120452?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%84%D9%85%D8%B3%D8%A9%20%D8%AD%D8%A7%D8%A6%D9%84%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="بوتيك رمال rimal boutique حقائب وإكسسوارات وعطور مختارة بعناية، قطع محدودة الكمية تُحدَّث أسبوعيًا. curated bags, accessories and perfumes, with limited pieces refreshed weekly." data-cat="clothing" data-hood="malqa" data-min="130" data-featured="1" data-lat="27.55833" data-lon="41.66433" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:00"], "6": ["18:00", "23:00"]}'>
+</article><article class="store-card reveal" data-name="بوتيك رمال rimal boutique حقائب وإكسسوارات وعطور مختارة بعناية، قطع محدودة الكمية تُحدَّث أسبوعيًا. curated bags, accessories and perfumes, with limited pieces refreshed weekly." data-cat="bags" data-hood="malqa" data-min="130" data-featured="1" data-lat="27.55833" data-lon="41.66433" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:00"], "6": ["18:00", "23:00"]}'>
   <a href="/store-rimal-boutique.html" class="store-link" aria-label="بوتيك رمال">
     <div class="store-cover" data-tint="plum"><span class="store-logo">ر</span></div>
   </a>
   <div class="store-body">
     <a href="/store-rimal-boutique.html"><h3 class="store-name" data-en="Rimal Boutique">بوتيك رمال</h3></a>
-    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Malqa">الملقا</span><span>·</span><span data-en="Clothing">ملابس وأزياء</span></div>
+    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Malqa">الملقا</span><span>·</span><span data-en="Bags">حقائب</span></div>
     <div class="store-tags">
       <span class="badge badge-navy" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:00"], "6": ["18:00", "23:00"]}' data-24h="0"></span>
       <span class="badge badge-off" data-en="Bags">حقائب</span>
@@ -144,13 +165,13 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120453?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A8%D9%88%D8%AA%D9%8A%D9%83%20%D8%B1%D9%85%D8%A7%D9%84%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="تقنية حائل hail tech جوالات وإكسسوارات وأجهزة صوتية، مع ضمان سنة على الأجهزة وتركيب الشاشات الواقية في المتجر. phones, accessories and audio gear with a one-year warranty and in-store screen protector fitting." data-cat="electronics" data-hood="jamia" data-min="79" data-featured="1" data-lat="27.58" data-lon="41.70192" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
+</article><article class="store-card reveal" data-name="تقنية حائل hail tech جوالات وإكسسوارات وأجهزة صوتية، مع ضمان سنة على الأجهزة وتركيب الشاشات الواقية في المتجر. phones, accessories and audio gear with a one-year warranty and in-store screen protector fitting." data-cat="mobiles" data-hood="jamia" data-min="79" data-featured="1" data-lat="27.58" data-lon="41.70192" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
   <a href="/store-hail-tech.html" class="store-link" aria-label="تقنية حائل">
     <div class="store-cover" data-tint="navy"><span class="store-logo">ت</span></div>
   </a>
   <div class="store-body">
     <a href="/store-hail-tech.html"><h3 class="store-name" data-en="Hail Tech">تقنية حائل</h3></a>
-    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Jamia&#x27;in">الجامعيين</span><span>·</span><span data-en="Electronics">إلكترونيات</span></div>
+    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Jamia&#x27;in">الجامعيين</span><span>·</span><span data-en="Mobiles">جوالات</span></div>
     <div class="store-tags">
       <span class="badge badge-navy" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}' data-24h="0"></span>
       <span class="badge badge-off" data-en="Phones">جوالات</span>
@@ -240,13 +261,13 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120459?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D8%AB%D8%A7%D8%AB%20%D8%A7%D9%84%D8%B1%D8%A7%D8%AD%D8%A9%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="مقهى خط الطول khat al tool coffee قهوة مختصة محمصة محليًا، حبوب أسبوعية ووصفات v60 ولاتيه، وجلسات داخلية هادئة. specialty coffee roasted locally, weekly beans, v60 and latte, with quiet indoor seating." data-cat="food" data-hood="naqra" data-min="16" data-featured="1" data-lat="27.47045" data-lon="41.69708" data-hours='{"0": ["06:00", "23:30"], "1": ["06:00", "23:30"], "2": ["06:00", "23:30"], "3": ["06:00", "23:30"], "4": ["06:00", "23:30"], "5": ["06:00", "23:30"], "6": ["06:00", "23:30"]}'>
+</article><article class="store-card reveal" data-name="مقهى خط الطول khat al tool coffee قهوة مختصة محمصة محليًا، حبوب أسبوعية ووصفات v60 ولاتيه، وجلسات داخلية هادئة. specialty coffee roasted locally, weekly beans, v60 and latte, with quiet indoor seating." data-cat="cafes" data-hood="naqra" data-min="16" data-featured="1" data-lat="27.47045" data-lon="41.69708" data-hours='{"0": ["06:00", "23:30"], "1": ["06:00", "23:30"], "2": ["06:00", "23:30"], "3": ["06:00", "23:30"], "4": ["06:00", "23:30"], "5": ["06:00", "23:30"], "6": ["06:00", "23:30"]}'>
   <a href="/store-khat-altool.html" class="store-link" aria-label="مقهى خط الطول">
     <div class="store-cover" data-tint="gold"><span class="store-logo">خ</span></div>
   </a>
   <div class="store-body">
     <a href="/store-khat-altool.html"><h3 class="store-name" data-en="Khat Al Tool Coffee">مقهى خط الطول</h3></a>
-    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Naqra">النقرة</span><span>·</span><span data-en="Food &amp; Cafés">مطاعم ومقاهي</span></div>
+    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Naqra">النقرة</span><span>·</span><span data-en="Cafés">كافيهات</span></div>
     <div class="store-tags">
       <span class="badge badge-navy" data-hours='{"0": ["06:00", "23:30"], "1": ["06:00", "23:30"], "2": ["06:00", "23:30"], "3": ["06:00", "23:30"], "4": ["06:00", "23:30"], "5": ["06:00", "23:30"], "6": ["06:00", "23:30"]}' data-24h="0"></span>
       <span class="badge badge-off" data-en="Specialty coffee">قهوة مختصة</span>
@@ -262,7 +283,7 @@
   </a>
   <div class="store-body">
     <a href="/store-bait-almandi.html"><h3 class="store-name" data-en="Bait Al Mandi">مطعم بيت المندي</h3></a>
-    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Jamia&#x27;in">الجامعيين</span><span>·</span><span data-en="Food &amp; Cafés">مطاعم ومقاهي</span></div>
+    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Jamia&#x27;in">الجامعيين</span><span>·</span><span data-en="Restaurants">مطاعم</span></div>
     <div class="store-tags">
       <span class="badge badge-navy" data-hours='{"0": ["11:30", "23:30"], "1": ["11:30", "23:30"], "2": ["11:30", "23:30"], "3": ["11:30", "23:30"], "4": ["11:30", "23:30"], "5": ["11:30", "23:30"], "6": ["11:30", "23:30"]}' data-24h="0"></span>
       <span class="badge badge-off" data-en="Mandi">مندي</span>
@@ -272,13 +293,13 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120461?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%AF%D9%8A%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="حلويات لوز louz sweets حلويات شرقية ومعمول وبقلاوة تُحضَّر يوميًا، وتوزيعات مناسبات بطلب مسبق. eastern sweets, maamoul and baklava made daily, plus made-to-order occasion trays." data-cat="food" data-hood="malqa" data-min="65" data-featured="0" data-lat="27.55792" data-lon="41.663" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
+</article><article class="store-card reveal" data-name="حلويات لوز louz sweets حلويات شرقية ومعمول وبقلاوة تُحضَّر يوميًا، وتوزيعات مناسبات بطلب مسبق. eastern sweets, maamoul and baklava made daily, plus made-to-order occasion trays." data-cat="sweets" data-hood="malqa" data-min="65" data-featured="0" data-lat="27.55792" data-lon="41.663" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}'>
   <a href="/store-louz-sweets.html" class="store-link" aria-label="حلويات لوز">
     <div class="store-cover" data-tint="plum"><span class="store-logo">ح</span></div>
   </a>
   <div class="store-body">
     <a href="/store-louz-sweets.html"><h3 class="store-name" data-en="Louz Sweets">حلويات لوز</h3></a>
-    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Malqa">الملقا</span><span>·</span><span data-en="Food &amp; Cafés">مطاعم ومقاهي</span></div>
+    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Malqa">الملقا</span><span>·</span><span data-en="Sweets">حلويات</span></div>
     <div class="store-tags">
       <span class="badge badge-navy" data-hours='{"0": ["16:00", "23:00"], "1": ["16:00", "23:00"], "2": ["16:00", "23:00"], "3": ["16:00", "23:00"], "4": ["16:00", "23:30"], "5": ["16:00", "23:30"], "6": ["16:00", "23:00"]}' data-24h="0"></span>
       <span class="badge badge-off" data-en="Maamoul">معمول</span>
@@ -288,13 +309,13 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120462?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA%20%D9%84%D9%88%D8%B2%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="عبايات أم عبدالله umm abdullah abayas مشغل منزلي للعبايات المطرزة يدويًا، تفصيل على المقاس وتسليم خلال أسبوع. a home atelier for hand-embroidered abayas, made to measure with one-week delivery." data-cat="home" data-hood="sababa" data-min="40" data-featured="0" data-lat="27.51975" data-lon="41.66108" data-hours='{"0": ["10:00", "20:00"], "1": ["10:00", "20:00"], "2": ["10:00", "20:00"], "3": ["10:00", "20:00"], "4": ["10:00", "20:00"], "5": ["10:00", "20:00"], "6": ["10:00", "20:00"]}'>
+</article><article class="store-card reveal" data-name="عبايات أم عبدالله umm abdullah abayas مشغل منزلي للعبايات المطرزة يدويًا، تفصيل على المقاس وتسليم خلال أسبوع. a home atelier for hand-embroidered abayas, made to measure with one-week delivery." data-cat="abayas" data-hood="sababa" data-min="40" data-featured="0" data-lat="27.51975" data-lon="41.66108" data-hours='{"0": ["10:00", "20:00"], "1": ["10:00", "20:00"], "2": ["10:00", "20:00"], "3": ["10:00", "20:00"], "4": ["10:00", "20:00"], "5": ["10:00", "20:00"], "6": ["10:00", "20:00"]}'>
   <a href="/store-umm-abdullah-abayas.html" class="store-link" aria-label="عبايات أم عبدالله">
     <div class="store-cover" data-tint="plum"><span class="store-logo">أ</span></div>
   </a>
   <div class="store-body">
     <a href="/store-umm-abdullah-abayas.html"><h3 class="store-name" data-en="Umm Abdullah Abayas">عبايات أم عبدالله</h3></a>
-    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Sababa">صبابة</span><span>·</span><span data-en="Home businesses">متاجر منزلية</span></div>
+    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Sababa">صبابة</span><span>·</span><span data-en="Abayas">عبايات</span></div>
     <div class="store-tags">
       <span class="badge badge-navy" data-hours='{"0": ["10:00", "20:00"], "1": ["10:00", "20:00"], "2": ["10:00", "20:00"], "3": ["10:00", "20:00"], "4": ["10:00", "20:00"], "5": ["10:00", "20:00"], "6": ["10:00", "20:00"]}' data-24h="0"></span>
       <span class="badge badge-off" data-en="Hand embroidery">تطريز يدوي</span>
@@ -304,13 +325,13 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120463?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B9%D8%A8%D8%A7%D9%8A%D8%A7%D8%AA%20%D8%A3%D9%85%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="عسل وادي حائل wadi hail honey عسل سدر وطلح من مناحل محلية، معصور على البارد بعبوات زجاجية مختومة. sidr and talh honey from local apiaries, cold-extracted in sealed glass jars." data-cat="home" data-hood="rawda" data-min="90" data-featured="1" data-lat="27.55908" data-lon="41.72767" data-hours='{"0": ["09:00", "21:00"], "1": ["09:00", "21:00"], "2": ["09:00", "21:00"], "3": ["09:00", "21:00"], "4": ["09:00", "21:00"], "5": ["09:00", "21:00"], "6": ["09:00", "21:00"]}'>
+</article><article class="store-card reveal" data-name="عسل وادي حائل wadi hail honey عسل سدر وطلح من مناحل محلية، معصور على البارد بعبوات زجاجية مختومة. sidr and talh honey from local apiaries, cold-extracted in sealed glass jars." data-cat="grocery" data-hood="rawda" data-min="90" data-featured="1" data-lat="27.55908" data-lon="41.72767" data-hours='{"0": ["09:00", "21:00"], "1": ["09:00", "21:00"], "2": ["09:00", "21:00"], "3": ["09:00", "21:00"], "4": ["09:00", "21:00"], "5": ["09:00", "21:00"], "6": ["09:00", "21:00"]}'>
   <a href="/store-wadi-hail-honey.html" class="store-link" aria-label="عسل وادي حائل">
     <div class="store-cover" data-tint="gold"><span class="store-logo">ع</span></div>
   </a>
   <div class="store-body">
     <a href="/store-wadi-hail-honey.html"><h3 class="store-name" data-en="Wadi Hail Honey">عسل وادي حائل</h3></a>
-    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Rawda">الروضة</span><span>·</span><span data-en="Home businesses">متاجر منزلية</span></div>
+    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Rawda">الروضة</span><span>·</span><span data-en="Groceries">بقالة</span></div>
     <div class="store-tags">
       <span class="badge badge-navy" data-hours='{"0": ["09:00", "21:00"], "1": ["09:00", "21:00"], "2": ["09:00", "21:00"], "3": ["09:00", "21:00"], "4": ["09:00", "21:00"], "5": ["09:00", "21:00"], "6": ["09:00", "21:00"]}' data-24h="0"></span>
       <span class="badge badge-off" data-en="Sidr honey">عسل سدر</span>
@@ -320,13 +341,13 @@
     <span class="count"><b>4</b> <span data-en="products">منتج</span> · <b>2</b> <span data-en="offers">عرض</span></span>
     <a class="mini-wa" href="https://wa.me/966555120464?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B9%D8%B3%D9%84%20%D9%88%D8%A7%D8%AF%D9%8A%20%D8%AD%D8%A7%D8%A6%D9%84%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D9%88%D8%B5%D9%84%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M9 9.2c.2 2 2 4 4.2 4.4l1.1-1.3 1.7.8-.3 1.4c-1.6.4-4.4-.9-5.7-2.2-1.2-1.3-2.2-3.6-1.8-5l1.4-.3.8 1.7L9 9.2Z"/></svg><span data-en="Chat">تواصل</span></a>
   </div>
-</article><article class="store-card reveal" data-name="كيك بيت أم فيصل umm faisal cakes كيك وتشيز كيك وتوزيعات مناسبات تُخبز حسب الطلب، مع خيارات بدون سكر مضاف. cakes, cheesecakes and occasion boxes baked to order, with a no-added-sugar option." data-cat="home" data-hood="wasita" data-min="85" data-featured="0" data-lat="27.51" data-lon="41.692" data-hours='{"0": ["10:00", "22:00"], "1": ["10:00", "22:00"], "2": ["10:00", "22:00"], "3": ["10:00", "22:00"], "4": ["10:00", "22:00"], "5": ["10:00", "22:00"], "6": ["10:00", "22:00"]}'>
+</article><article class="store-card reveal" data-name="كيك بيت أم فيصل umm faisal cakes كيك وتشيز كيك وتوزيعات مناسبات تُخبز حسب الطلب، مع خيارات بدون سكر مضاف. cakes, cheesecakes and occasion boxes baked to order, with a no-added-sugar option." data-cat="sweets" data-hood="wasita" data-min="85" data-featured="0" data-lat="27.51" data-lon="41.692" data-hours='{"0": ["10:00", "22:00"], "1": ["10:00", "22:00"], "2": ["10:00", "22:00"], "3": ["10:00", "22:00"], "4": ["10:00", "22:00"], "5": ["10:00", "22:00"], "6": ["10:00", "22:00"]}'>
   <a href="/store-umm-faisal-cakes.html" class="store-link" aria-label="كيك بيت أم فيصل">
     <div class="store-cover" data-tint="teal"><span class="store-logo">ك</span></div>
   </a>
   <div class="store-body">
     <a href="/store-umm-faisal-cakes.html"><h3 class="store-name" data-en="Umm Faisal Cakes">كيك بيت أم فيصل</h3></a>
-    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Wasita">الوسيطاء</span><span>·</span><span data-en="Home businesses">متاجر منزلية</span></div>
+    <div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Al Wasita">الوسيطاء</span><span>·</span><span data-en="Sweets">حلويات</span></div>
     <div class="store-tags">
       <span class="badge badge-navy" data-hours='{"0": ["10:00", "22:00"], "1": ["10:00", "22:00"], "2": ["10:00", "22:00"], "3": ["10:00", "22:00"], "4": ["10:00", "22:00"], "5": ["10:00", "22:00"], "6": ["10:00", "22:00"]}' data-24h="0"></span>
       <span class="badge badge-off" data-en="Cakes">كيك</span>
@@ -386,6 +407,25 @@
 </footer>
 <script src="/app.js?v=10" defer></script>
 <!--itqan-net-footer--><nav class="itqan-net" aria-label="مواقع شبكة إتقان" style="margin:28px 0 0;padding:16px 12px;border-top:1px solid rgba(128,128,128,.35);display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;align-items:center;font-size:13px;line-height:1.9;text-align:center"><b style="font-weight:700">شبكة إتقان:</b> <a href="https://almashaan.itqan-ifrs.com/" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.6)">المشعان للأقمشة</a> <a href="https://beauty.itqan-ifrs.com/" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.6)">مركز التجميل</a> <a href="https://taj.itqan-ifrs.com/" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.6)">تاج — تصميم فساتين</a> <a href="https://jibi.itqan-ifrs.com/" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.6)">جيبي</a> <a href="https://meamar.itqan-ifrs.com/" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.6)">معمار</a> <a href="https://office3d.itqan-ifrs.com/" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.6)">مكتب 3D</a> <a href="https://network.itqan-ifrs.com/" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.6)">كل مواقع الشبكة</a></nav>
+
+<script>
+/* زرار الموقع: يفتح جوجل ماب على إحداثيات المتجر المحفوظة في الكارت */
+(function(){
+  document.querySelectorAll('.store-card').forEach(function(card){
+    var lat=card.getAttribute('data-lat'), lon=card.getAttribute('data-lon');
+    if(!lat||!lon) return;
+    var foot=card.querySelector('.store-foot');
+    if(!foot||foot.querySelector('.wasla-loc-btn')) return;
+    var a=document.createElement('a');
+    a.className='mini-wa wasla-loc-btn';
+    a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lon);
+    a.target='_blank'; a.rel='noopener';
+    a.setAttribute('aria-label','موقع المتجر على الخريطة');
+    a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Location">الموقع</span>';
+    foot.appendChild(a);
+  });
+})();
+</script>
 </body>
 </html>
 <script>
