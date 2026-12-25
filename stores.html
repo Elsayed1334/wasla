@@ -26,7 +26,12 @@
 <link rel="apple-touch-icon" href="/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="وصلة">
-<style id="tap44">@media (max-width:640px){button,[role=button],.btn,.chip,.tab,.icon-btn,.iconbtn,.fav,.fav-btn,.qact,.cat-chip,.tag,.l,.q,.mini,.mini-wa,.tool,.tpl,.sw,.ico,.x,.copy,.lang,.lang-btn,.langsw,.cpb,.theme-btn,.prod-store,.link-more,.offer-meta,.btn-sm,.btn.sm,.btn.ghost,.btn.gold,.btn.primary,.btn.s,.on,.rm-b,.rm-x,.pb,.js-copyrss{min-height:44px;display:inline-flex;align-items:center;justify-content:center}button,.icon-btn,.iconbtn,.fav,.fav-btn,.x,.ico,.tool,.sw,.copy,.lang,.lang-btn,.theme-btn,.lang-toggle,.mini,.mini-wa,.qact,.rm-b,.rm-x{min-width:44px}}</style></head>
+<style id="tap44">@media (max-width:640px){button,[role=button],.btn,.chip,.tab,.icon-btn,.iconbtn,.fav,.fav-btn,.qact,.cat-chip,.tag,.l,.q,.mini,.mini-wa,.tool,.tpl,.sw,.ico,.x,.copy,.lang,.lang-btn,.langsw,.cpb,.theme-btn,.prod-store,.link-more,.offer-meta,.btn-sm,.btn.sm,.btn.ghost,.btn.gold,.btn.primary,.btn.s,.on,.rm-b,.rm-x,.pb,.js-copyrss{min-height:44px;display:inline-flex;align-items:center;justify-content:center}button,.icon-btn,.iconbtn,.fav,.fav-btn,.x,.ico,.tool,.sw,.copy,.lang,.lang-btn,.theme-btn,.lang-toggle,.mini,.mini-wa,.qact,.rm-b,.rm-x{min-width:44px}}  .city-strip{display:flex;align-items:center;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
+  .city-strip-lbl{font-size:14px;color:#5b6472}
+  .city-strip-items{display:flex;gap:8px;flex-wrap:wrap}
+  .city-strip-items a{background:#fff;border:1px solid rgba(128,128,128,.3);border-radius:999px;padding:7px 13px;font-size:14px;color:inherit;text-decoration:none;line-height:1.2}
+  .city-strip-items a.is-active{background:#0f2a4a;color:#fff;border-color:#0f2a4a}
+</style></head>
 <body>
 <header class="site-header">
   <div class="wrap header-in">
@@ -119,6 +124,8 @@
     </div>
   </div>
   <div class="near-note hide" id="nearNote" role="status"></div>
+
+  <div class="city-strip hide" id="cityStrip" aria-label="المدن"><span class="city-strip-lbl" data-en="Cities">المدن:</span><span id="cityStripItems" class="city-strip-items"></span></div>
 
   <div class="result-line"><span><b id="resCount">15</b> <span data-en="stores">متجر</span></span>
     <span id="resHint" style="display:none"></span></div>
@@ -481,6 +488,21 @@
       grid.appendChild(art);
     });
     if(window.WASLA_RELOAD_CARDS) window.WASLA_RELOAD_CARDS();
+    try{
+      var counts={};
+      snap.docs.forEach(function(d){var m=d.data()||{};if(!m.storeName||m.blocked)return;var c=(m.city||'حائل').trim();if(c)counts[c]=(counts[c]||0)+1;});
+      var names=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]});
+      var strip=document.getElementById('cityStrip'), items=document.getElementById('cityStripItems');
+      if(strip&&items&&names.length){
+        names.forEach(function(c){
+          var a=document.createElement('a');
+          a.href='/city.html?c='+encodeURIComponent(c);
+          a.textContent=c+' ('+counts[c]+')';
+          items.appendChild(a);
+        });
+        strip.classList.remove('hide');
+      }
+    }catch(e){}
   }).catch(function(){});
 })();
 </script>
