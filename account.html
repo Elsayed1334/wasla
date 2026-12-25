@@ -613,6 +613,7 @@
       window.WASLA_ORDERS.ready().then(function(api){
         return api.getProfile().then(function(p){
           if(p&&p.storeName){
+            hadDoc=true;
             document.getElementById('msName').value=p.storeName||'';
             if(p.category) document.getElementById('msCat').value=p.category;
             if(p.district) document.getElementById('msHood').value=p.district;
@@ -641,7 +642,7 @@
     document.addEventListener('wasla:lang',function(){if(state.user)render()});
 
     var mapState={map:null,marker:null};
-    var savedSlug=null;
+    var savedSlug=null, hadDoc=false;
     function setLatLng(lat,lng,msg){
       lat=Math.round(lat*1000000)/1000000; lng=Math.round(lng*1000000)/1000000;
       document.getElementById('msLat').value=lat;
@@ -727,8 +728,9 @@
       showMsg('storeMsg',L('جاري الحفظ…','Saving…'),'');
       window.WASLA_ORDERS.ready().then(function(api){
         var la=parseFloat(document.getElementById('msLat').value), ln=parseFloat(document.getElementById('msLng').value);
-        var payload={storeName:n,category:cat,district:hood,phone:ph,email:state.user.email,ownerName:state.user.name,status:'pending',
+        var payload={storeName:n,category:cat,district:hood,phone:ph,email:state.user.email,ownerName:state.user.name,
                      region:document.getElementById('msRegion').value,city:document.getElementById('msCity').value.trim()||'حائل'};
+        if(!hadDoc){ payload.status='pending'; hadDoc=true; }
         if(!savedSlug){
           var b2=String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
           payload.storeSlug = b2.length>1 ? b2 : ('store-'+String(state.user.uid).slice(0,6).toLowerCase());
