@@ -190,7 +190,7 @@
   }
   var qrTries=0;
   function buildQR(url){
-    if(!window.qrcode){ if(qrTries++<30){ setTimeout(function(){buildQR(url);},300); } return; }
+    if(!window.qrcode){ qrTries=(qrTries||0)+1; if(qrTries<40){ setTimeout(function(){buildQR(url);},250); } return; }
     try{
       var qr=window.qrcode(0,'M'); qr.addData(url); qr.make();
       $('stQr').innerHTML=qr.createSvgTag({cellSize:4,margin:2,scalable:true});
