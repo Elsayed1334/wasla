@@ -135,6 +135,21 @@
           </div>
           <span class="field-err" data-err="msPhone"></span>
         </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="msRegion" data-en="Region">المنطقة</label>
+            <div class="input-wrap"><span class="in-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+              <select class="input" id="msRegion"><option value="hail" selected>حائل</option><option value="riyadh">الرياض</option><option value="makkah">مكة المكرمة</option><option value="madinah">المدينة المنورة</option><option value="qassim">القصيم</option><option value="eastern">المنطقة الشرقية</option><option value="asir">عسير</option><option value="tabuk">تبوك</option><option value="northern">الحدود الشمالية</option><option value="jazan">جازان</option><option value="najran">نجران</option><option value="bahah">الباحة</option><option value="jawf">الجوف</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="msCity" data-en="City">المدينة</label>
+            <div class="input-wrap"><span class="in-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l4-3 4 3v11"/><path d="M12 20V12h8v8"/></svg></span>
+              <input class="input" id="msCity" type="text" value="حائل">
+            </div>
+          </div>
+        </div>
+        </div>
         <div class="field">
           <label data-en="Store location on the map">موقع المتجر على الخريطة</label>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
@@ -560,6 +575,8 @@
             if(p.category) document.getElementById('msCat').value=p.category;
             if(p.district) document.getElementById('msHood').value=p.district;
             if(p.phone) document.getElementById('msPhone').value=p.phone;
+            if(p.region) document.getElementById('msRegion').value=p.region;
+            if(p.city) document.getElementById('msCity').value=p.city;
             if(typeof p.lat==='number'&&typeof p.lng==='number') setLatLng(p.lat,p.lng,'الموقع المحفوظ');
           }
         });
@@ -657,7 +674,8 @@
       showMsg('storeMsg',L('جاري الحفظ…','Saving…'),'');
       window.WASLA_ORDERS.ready().then(function(api){
         var la=parseFloat(document.getElementById('msLat').value), ln=parseFloat(document.getElementById('msLng').value);
-        var payload={storeName:n,category:cat,district:hood,phone:ph,email:state.user.email,ownerName:state.user.name,status:'pending'};
+        var payload={storeName:n,category:cat,district:hood,phone:ph,email:state.user.email,ownerName:state.user.name,status:'pending',
+                     region:document.getElementById('msRegion').value,city:document.getElementById('msCity').value.trim()||'حائل'};
         if(!isNaN(la)&&!isNaN(ln)){payload.lat=la;payload.lng=ln;payload.locationUpdatedAt=Date.now();}
         return api.saveStore(payload);
       }).then(function(){
