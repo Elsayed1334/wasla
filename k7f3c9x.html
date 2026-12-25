@@ -395,11 +395,23 @@
           ap.type = "button"; ap.style.cssText = "padding:4px 12px;font-size:13px";
           ap.addEventListener("click", async function(){
             ap.disabled = true;
+            ap.textContent = "جاري الاعتماد…";
             try {
               await ctx.fs.setDoc(ctx.fs.doc(ctx.db, "merchants", d.id), {status: "approved", approvedAt: Date.now(), approvedBy: ctx.auth.currentUser.uid, published: true}, {merge: true});
+              sb.textContent = "الحالة: معتمد ومنشور";
+              sb.style.color = "#0B5B41";
               msg("تم اعتماد المتجر «" + (m.storeName || "") + "» وهيظهر في صفحة المتاجر.", true);
               renderUsers();
-            } catch(e) { msg("ما قدرنا نعتمد المتجر: " + (e.code || e.message), false); ap.disabled = false; }
+            } catch(e) {
+              var code = (e && e.code) || "";
+              ap.disabled = false;
+              ap.textContent = "موافقة وتفعيل المتجر";
+              sb.textContent = "فشل الاعتماد: " + (code === "permission-denied"
+                ? "قواعد Firebase بتمنع تعديل متجر تاجر تاني من حسابك — محتاجين نحدّث القواعد."
+                : (code || (e && e.message) || "خطأ غير معروف"));
+              sb.style.color = "#B8322A";
+              msg("ما قدرنا نعتمد المتجر: " + (code || "خطأ"), false);
+            }
           });
           bar.appendChild(ap);
         } else {
