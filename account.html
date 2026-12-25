@@ -619,6 +619,7 @@
             if(p.phone) document.getElementById('msPhone').value=p.phone;
             if(p.region) document.getElementById('msRegion').value=p.region;
             if(p.city) document.getElementById('msCity').value=p.city;
+            if(p.storeSlug) savedSlug=p.storeSlug;
             if(p.delivery){
               var d2=document.getElementById('msDeliver');
               if(d2){ d2.checked=!!p.delivery.enabled; document.getElementById('deliverFields').classList.toggle('hide',!p.delivery.enabled); }
@@ -640,6 +641,7 @@
     document.addEventListener('wasla:lang',function(){if(state.user)render()});
 
     var mapState={map:null,marker:null};
+    var savedSlug=null;
     function setLatLng(lat,lng,msg){
       lat=Math.round(lat*1000000)/1000000; lng=Math.round(lng*1000000)/1000000;
       document.getElementById('msLat').value=lat;
@@ -727,6 +729,12 @@
         var la=parseFloat(document.getElementById('msLat').value), ln=parseFloat(document.getElementById('msLng').value);
         var payload={storeName:n,category:cat,district:hood,phone:ph,email:state.user.email,ownerName:state.user.name,status:'pending',
                      region:document.getElementById('msRegion').value,city:document.getElementById('msCity').value.trim()||'حائل'};
+        if(!savedSlug){
+          var b2=String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+          payload.storeSlug = b2.length>1 ? b2 : ('store-'+String(state.user.uid).slice(0,6).toLowerCase());
+          payload.storeSlugAt = Date.now();
+          savedSlug = payload.storeSlug;
+        }
         var dEl=document.getElementById('msDeliver');
         payload.delivery={enabled: !!(dEl&&dEl.checked),
           fee: Math.max(0, Number((document.getElementById('msDeliverFee')||{}).value)||0),
