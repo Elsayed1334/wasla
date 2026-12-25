@@ -452,7 +452,7 @@
       var hood=HOODS[m.district]?m.district:'';
       var initial=(m.storeName||'م').trim().charAt(0);
       var art=document.createElement('article');
-      art.className='store-card reveal';
+      art.className='store-card';
       art.setAttribute('data-store-id',d.id);
       art.setAttribute('data-name',(m.storeName||'')+' '+(m.ownerName||'')+' متجر معتمد على وصلة '+(CATS[cat]||''));
       art.setAttribute('data-cat',cat);
