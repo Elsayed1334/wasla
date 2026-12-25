@@ -143,6 +143,7 @@
     var phone=String(m.phone||'').replace(/[^0-9]/g,'');
     var wa=phone?('966'+phone.replace(/^0/,'')):'';
     var url='https://wasla.itqan-ifrs.com/store.html?id='+encodeURIComponent(id);
+    buildQR(url);
     var desc=(m.description||m.desc||m.about||'').toString().trim();
     var title=name+' — '+cat+' في '+(city||region)+' | وصلة';
     document.title=title;
