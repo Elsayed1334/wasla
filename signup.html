@@ -69,7 +69,6 @@
         <h1 data-en="Create your account">أنشئ حسابك</h1>
         <p data-en="Pick the type of account first, then fill in the details.">اختر نوع الحساب أول، وبعدها اكتب بياناتك.</p>
       </div>
-      <div class="mode-banner" data-mode-banner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg><span data-mode-text>وضع تجريبي محلي: الحساب يُحفظ في هذا المتصفح فقط ولا يُرسل إلى أي سيرفر.</span></div>
 
       <div class="role-cards" role="group" aria-label="نوع الحساب">
         <button class="role-card" type="button" data-role="customer" aria-pressed="true">
@@ -211,7 +210,7 @@
 </body>
 </html>
 <script src="/firebase-config.js?v=8"></script>
-<script src="/auth.js?v=8"></script>
+<script src="/auth.js?v=9"></script>
 <script>
 (function(){
   var A=window.WASLA_AUTH, form=document.getElementById('signupForm'), msg=document.getElementById('formMsg'),
@@ -253,13 +252,6 @@
   }
   function setErr(f,t){var e=document.querySelector('[data-err="'+f+'"]');if(e)e.textContent=t;var i=document.getElementById(f);if(i)i.setAttribute('aria-invalid','true')}
   function showMsg(t,k){msg.textContent=t;msg.className='form-msg '+(k||'');msg.style.display=t?'block':'none'}
-  A.ready().then(function(){
-    var info=A.modeInfo(), banner=document.querySelector('[data-mode-banner]'), txt=document.querySelector('[data-mode-text]');
-    if(info.mode==='firebase'){
-      banner.classList.add('is-live');
-      txt.textContent=L('متصل: الحساب يُنشأ على Firebase لمشروع '+info.projectId+'.','Connected: the account is created on Firebase for project '+info.projectId+'.');
-    }
-  });
   form.addEventListener('submit',function(e){
     e.preventDefault();clearErrs();showMsg('');
     var name=document.getElementById('name').value.trim(), phone=document.getElementById('phone').value.trim(),
@@ -282,19 +274,25 @@
     A.signUp({role:role,name:name,phone:phone,email:email,password:p1,store:store}).then(function(res){
       var info=A.modeInfo();
       if(info.mode==='firebase'){
-        showMsg(L('تم إنشاء الحساب على Firebase. جاري التحويل…','Account created on Firebase. Redirecting…'),'ok');
+        showMsg(L('تم إنشاء الحساب. جاري التحويل…','Account created. Redirecting…'),'ok');
       } else {
         showMsg(L('تم إنشاء الحساب في هذا المتصفح فقط (وضع تجريبي). ما اتحفظ على أي سيرفر — لو مسحت بيانات المتصفح يروح الحساب. جاري التحويل…',
                   'Account created in this browser only (demo mode). Nothing was saved to a server — clearing browser data deletes it. Redirecting…'),'warn');
       }
-      if(res&&res.warning==='store_profile_not_saved'){
-        showMsg(L('تم إنشاء الحساب، لكن بيانات المتجر ما اتحفظتش (قواعد Firestore).','Account created, but the store profile was not saved (Firestore rules).'),'warn');
+      if(res&&res.warning==='verify_email'){
+        showMsg(L('اتعمل الحساب. بعتنالك رسالة تأكيد على بريدك — افتحها (شيّك على الـSpam كمان) واضغط اللينك، وبعدها بيانات متجرك تتحفظ.','Account created. We sent a verification link to your email (check Spam too). Open it and your store details get saved.'),'warn');
+      } else if(res&&res.warning==='store_profile_not_saved'){
+        showMsg(L('تم إنشاء الحساب، لكن بيانات المتجر ما اتحفظتش. جرّب تحفظها من صفحة حسابك بعد تأكيد بريدك.','Account created, but the store profile was not saved. Save it again from your account page after verifying your email.'),'warn');
       }
       setTimeout(function(){location.href='/account.html'},1600);
     }).catch(function(err){
       btn.disabled=false;
       var code=(err&&err.code)||'';
-      if(code==='email_taken'||code==='auth/email-already-in-use') setErr('email',L('فيه حساب مسجّل بهذا البريد.','This email already has an account.'));
+      if(code==='email_taken'||code==='auth/email-already-in-use'){
+        setErr('email',L('فيه حساب مسجّل بهذا البريد.','This email already has an account.'));
+        msg.innerHTML=L('البريد ده عليه حساب بالفعل. <a href="/login.html"><b>ادخل من هنا</b></a> بنفس البريد وكلمة المرور، ولو نسيت كلمة المرور استخدم «نسيت كلمة المرور» في صفحة الدخول.','This email already has an account. <a href="/login.html"><b>Sign in here</b></a> with the same email and password; if you forgot it, use “Forgot password” on the sign-in page.');
+        msg.className='form-msg err';msg.style.display='block';
+      }
       else if(code==='auth/weak-password') setErr('password',L('كلمة المرور ضعيفة.','Password is too weak.'));
       else if(code==='auth/invalid-email') setErr('email',L('البريد غير صحيح.','Invalid email.'));
       else if(code==='auth/network-request-failed') showMsg(L('ما قدرنا نوصل للسيرفر.','Could not reach the server.'),'err');
