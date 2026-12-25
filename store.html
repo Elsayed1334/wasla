@@ -185,14 +185,17 @@
     $('stCopyBtn').addEventListener('click',function(){ copy(url); });
     $('stWaShare').href='https://wa.me/?text='+encodeURIComponent(name+' على وصلة — '+cat+' في '+city+'\n'+url);
     // QR
+    buildQR(url);
+  }
+  var qrTries=0;
+  function buildQR(url){
+    if(!window.qrcode){ if(qrTries++<30){ setTimeout(function(){buildQR(url);},300); } return; }
     try{
-      if(window.qrcode){
-        var qr=window.qrcode(0,'M'); qr.addData(url); qr.make();
-        $('stQr').innerHTML=qr.createSvgTag({cellSize:4,margin:2,scalable:true});
-        var svg=$('stQr').querySelector('svg'); if(svg){svg.setAttribute('width','180');svg.setAttribute('height','180');}
-        var png=qr.createDataURL(8,4); $('stQrPng').href=png;
-        $('stQrSection').hidden=false;
-      }
+      var qr=window.qrcode(0,'M'); qr.addData(url); qr.make();
+      $('stQr').innerHTML=qr.createSvgTag({cellSize:4,margin:2,scalable:true});
+      var svg=$('stQr').querySelector('svg'); if(svg){svg.setAttribute('width','180');svg.setAttribute('height','180');}
+      $('stQrPng').href=qr.createDataURL(8,4);
+      var sec=$('stQrSection'); sec.hidden=false; sec.style.display='block';
     }catch(e){}
   }
   function copy(t){
