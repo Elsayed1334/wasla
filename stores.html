@@ -472,7 +472,8 @@
       art.innerHTML='<div class="store-cover" data-tint="navy"><span class="store-logo">'+esc(initial)+'</span></div>'
         +'<div class="store-body"><h3 class="store-name">'+esc(m.storeName)+'</h3>'
         +'<div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>'+esc(m.city||HOODS[hood]||'حائل')+'</span><span>·</span><span>'+esc(CATS[cat]||'متجر')+'</span></div>'
-        +'<div class="store-tags"><span class="badge badge-gold">معتمد</span>'+(m.phone?'<span class="badge badge-navy" dir="ltr">'+esc(m.phone)+'</span>':'')+'</div></div>'
+        +'<div class="store-tags"><span class="badge badge-gold">معتمد</span>'
+        +(m.delivery && m.delivery.enabled ? '<span class="badge badge-ok">توصيل' + (Number(m.delivery.fee) ? ' ' + Number(m.delivery.fee) + ' ر.س' : ' مجاني') + '</span>' : '')+(m.phone?'<span class="badge badge-navy" dir="ltr">'+esc(m.phone)+'</span>':'')+'</div></div>'
         +'<div class="store-foot"><span class="count">متجر جديد</span>'
         +(wa?'<a class="mini-wa" href="'+wa+'" target="_blank" rel="noopener"><span>تواصل</span></a>':'')
         +(art.getAttribute('data-lat')?'<a class="mini-wa wasla-loc-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(art.getAttribute('data-lat')+','+art.getAttribute('data-lon'))+'"><span>الموقع</span></a>':'')
