@@ -426,6 +426,55 @@
   });
 })();
 </script>
+
+<script id="wasla-live-merchants">
+/* المتاجر المعتمدة من لوحة الإدارة تظهر هنا تلقائيًا */
+(function(){
+  var cfg=window.WASLA_FIREBASE||{};
+  if(!cfg.projectId||!cfg.apiKey) return;
+  var CATS={abayas:'عبايات',fabrics:'أقمشة',clothing:'ملابس وأزياء',bags:'حقائب',shoes:'أحذية',gold:'ذهب ومجوهرات',sweets:'حلويات',cafes:'كافيهات',food:'مطاعم',grocery:'بقالة',pharmacy:'صيدليات','home-supplies':'مستلزمات منزلية',furniture:'أثاث ومفروشات',mobiles:'جوالات',electronics:'إلكترونيات',repairs:'ورش وصيانة',stationery:'أدوات مدرسية',flowers:'ورد وهدايا',sports:'رياضة',kids:'أطفال',home:'متاجر منزلية'};
+  var HOODS={naqra:'النقرة',barzan:'برزان',malqa:'الملقا',jamia:'الجامعين',sababa:'صبابة',khalidiya:'الخالدية',rawda:'الروضة',wasita:'الوسيطاء'};
+  function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var S='https://www.gstatic.com/firebasejs/10.12.5/';
+  Promise.all([import(S+'firebase-app.js'),import(S+'firebase-firestore.js')]).then(function(mods){
+    var app=mods[0].getApps().length?mods[0].getApp():mods[0].initializeApp(cfg);
+    var FS=mods[1], db=FS.getFirestore(app);
+    return FS.getDocs(FS.query(FS.collection(db,'merchants'),FS.where('status','==','approved')));
+  }).then(function(snap){
+    var grid=document.getElementById('grid');
+    if(!grid||!snap) return;
+    snap.docs.forEach(function(d){
+      var m=d.data();
+      if(!m.storeName) return;
+      if(m.blocked) return;
+      if(grid.querySelector('[data-store-id="'+d.id+'"]')) return;
+      var cat=CATS[m.category]?m.category:'home';
+      var hood=HOODS[m.district]?m.district:'';
+      var initial=(m.storeName||'م').trim().charAt(0);
+      var art=document.createElement('article');
+      art.className='store-card reveal';
+      art.setAttribute('data-store-id',d.id);
+      art.setAttribute('data-name',(m.storeName||'')+' '+(m.ownerName||'')+' متجر معتمد على وصلة '+(CATS[cat]||''));
+      art.setAttribute('data-cat',cat);
+      art.setAttribute('data-hood',hood);
+      art.setAttribute('data-min','0');
+      art.setAttribute('data-featured','0');
+      if(typeof m.lat==='number'&&typeof m.lng==='number'){art.setAttribute('data-lat',m.lat);art.setAttribute('data-lon',m.lng);}
+      var wa=m.phone?('https://wa.me/966'+String(m.phone).replace(/^0/,'')+'?text='+encodeURIComponent('مرحبًا، وصلت لكم من وصلة')):'';
+      art.innerHTML='<div class="store-cover" data-tint="navy"><span class="store-logo">'+esc(initial)+'</span></div>'
+        +'<div class="store-body"><h3 class="store-name">'+esc(m.storeName)+'</h3>'
+        +'<div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>'+(HOODS[hood]||'حائل')+'</span><span>·</span><span>'+esc(CATS[cat]||'متجر')+'</span></div>'
+        +'<div class="store-tags"><span class="badge badge-gold">معتمد</span>'+(m.phone?'<span class="badge badge-navy" dir="ltr">'+esc(m.phone)+'</span>':'')+'</div></div>'
+        +'<div class="store-foot"><span class="count">متجر جديد</span>'
+        +(wa?'<a class="mini-wa" href="'+wa+'" target="_blank" rel="noopener"><span>تواصل</span></a>':'')
+        +(art.getAttribute('data-lat')?'<a class="mini-wa wasla-loc-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(art.getAttribute('data-lat')+','+art.getAttribute('data-lon'))+'"><span>الموقع</span></a>':'')
+        +'</div>';
+      grid.appendChild(art);
+    });
+    if(window.WASLA_RELOAD_CARDS) window.WASLA_RELOAD_CARDS();
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
 <script>
@@ -434,6 +483,7 @@
       sort=document.getElementById('sort'),grid=document.getElementById('grid'),empty=document.getElementById('empty'),
       resCount=document.getElementById('resCount'),openOnly=document.getElementById('openOnly');
   var cards=[].slice.call(grid.querySelectorAll('.store-card'));
+  window.WASLA_RELOAD_CARDS=function(){cards=[].slice.call(grid.querySelectorAll('.store-card'));try{apply()}catch(e){}};
   var cat='';
   var me=null,nearBtn=document.getElementById('nearMe'),nearNote=document.getElementById('nearNote');
   function km(a,b,c,d){var R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,
