@@ -19,14 +19,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=16">
+<link rel="stylesheet" href="/style.css?v=17">
 <script src="/firebase-config.js?v=1"></script>
 <script defer src="/overrides.js?v=4"></script>
 <meta name="robots" content="noindex"><script defer src="/coupons.js?v=1"></script><link rel="manifest" href="/manifest.js?v=1on">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="وصلة">
-<style id="tap44">@media (max-width:640px){button,[role=button],.btn,.chip,.tab,.icon-btn,.iconbtn,.fav,.fav-btn,.qact,.cat-chip,.tag,.l,.q,.mini,.mini-wa,.tool,.tpl,.sw,.ico,.x,.copy,.lang,.lang-btn,.langsw,.cpb,.theme-btn,.prod-store,.link-more,.offer-meta,.btn-sm,.btn.sm,.btn.ghost,.btn.gold,.btn.primary,.btn.s,.on,.rm-b,.rm-x,.pb,.js-copyrss{min-height:44px;display:inline-flex;align-items:center;justify-content:center}button,.icon-btn,.iconbtn,.fav,.fav-btn,.x,.ico,.tool,.sw,.copy,.lang,.lang-btn,.theme-btn,.lang-toggle,.mini,.mini-wa,.qact,.rm-b,.rm-x{min-width:44px}}</style></head>
+<style id="tap44">@media (max-width:640px){button,[role=button],.btn,.chip,.tab,.icon-btn,.iconbtn,.fav,.fav-btn,.qact,.cat-chip,.tag,.l,.q,.mini,.mini-wa,.tool,.tpl,.sw,.ico,.x,.copy,.lang,.lang-btn,.langsw,.cpb,.theme-btn,.prod-store,.link-more,.offer-meta,.btn-sm,.btn.sm,.btn.ghost,.btn.gold,.btn.primary,.btn.s,.on,.rm-b,.rm-x,.pb,.js-copyrss{min-height:44px;display:inline-flex;align-items:center;justify-content:center}button,.icon-btn,.iconbtn,.fav,.fav-btn,.x,.ico,.tool,.sw,.copy,.lang,.lang-btn,.theme-btn,.lang-toggle,.mini,.mini-wa,.qact,.rm-b,.rm-x{min-width:44px}}</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script></head>
 <body>
 <header class="site-header">
   <div class="wrap header-in">
@@ -118,7 +118,7 @@
           <div class="field">
             <label for="msCat" data-en="Category">التصنيف</label>
             <div class="input-wrap"><span class="in-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>
-              <select class="input" id="msCat"><option value="clothing">ملابس وأزياء</option><option value="electronics">إلكترونيات</option><option value="furniture">أثاث ومفروشات</option><option value="food">مطاعم ومقاهي</option><option value="home">متاجر منزلية</option></select>
+              <select class="input" id="msCat"><option value="abayas">عبايات</option><option value="fabrics">أقمشة</option><option value="clothing" selected>ملابس وأزياء</option><option value="bags">حقائب</option><option value="shoes">أحذية</option><option value="gold">ذهب ومجوهرات</option><option value="sweets">حلويات</option><option value="cafes">كافيهات</option><option value="food">مطاعم</option><option value="grocery">بقالة</option><option value="pharmacy">صيدليات</option><option value="home-supplies">مستلزمات منزلية</option><option value="furniture">أثاث ومفروشات</option><option value="mobiles">جوالات</option><option value="electronics">إلكترونيات</option><option value="repairs">ورش وصيانة</option><option value="stationery">أدوات مدرسية</option><option value="flowers">ورد وهدايا</option><option value="sports">رياضة</option><option value="kids">أطفال</option><option value="home">متاجر منزلية</option></select>
             </div>
           </div>
           <div class="field">
@@ -134,6 +134,17 @@
             <input class="input" id="msPhone" type="tel" inputmode="tel" dir="ltr" placeholder="05XXXXXXXX">
           </div>
           <span class="field-err" data-err="msPhone"></span>
+        </div>
+        <div class="field">
+          <label data-en="Store location on the map">موقع المتجر على الخريطة</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <button class="btn btn-sm btn-gold" type="button" id="useMyLoc"><span data-en="Use my current location">استخدم موقعي الحالي</span></button>
+            <button class="btn btn-sm" type="button" id="pickOnMap"><span data-en="Pick on the map">حدد الموقع على الخريطة</span></button>
+            <a class="btn btn-sm btn-ghost hide" id="openInMaps" target="_blank" rel="noopener" href="#"><span data-en="Open in Google Maps">افتح في جوجل ماب</span></a>
+          </div>
+          <div id="locStatus" style="font-size:12.5px;color:var(--muted);margin-bottom:8px" data-en="No location saved yet.">لسه مفيش موقع محفوظ.</div>
+          <div id="mapWrap" class="hide" style="height:280px;border-radius:14px;overflow:hidden;border:1px solid var(--line)"><div id="mapPick" style="height:100%"></div></div>
+          <input type="hidden" id="msLat"><input type="hidden" id="msLng">
         </div>
         <button class="btn btn-gold btn-block" type="button" id="saveStore"><span data-en="Save the store details">حفظ بيانات المتجر</span></button>
         <div class="form-msg" id="storeMsg" role="status" aria-live="polite"></div>
@@ -295,8 +306,8 @@
   var A=window.WASLA_AUTH;
   var loading=document.getElementById('acctLoading'),out=document.getElementById('acctOut'),box=document.getElementById('acctIn');
   var tabsEl=document.getElementById('acctTabs');
-  var CATS={"clothing": "ملابس وأزياء", "electronics": "إلكترونيات", "furniture": "أثاث ومفروشات", "food": "مطاعم ومقاهي", "home": "متاجر منزلية"};
-  var CATS_EN={"clothing": "Clothing", "electronics": "Electronics", "furniture": "Furniture", "food": "Food & Cafés", "home": "Home businesses"};
+  var CATS={"abayas": "عبايات", "fabrics": "أقمشة", "clothing": "ملابس وأزياء", "bags": "حقائب", "shoes": "أحذية", "gold": "ذهب ومجوهرات", "sweets": "حلويات", "cafes": "كافيهات", "food": "مطاعم", "grocery": "بقالة", "pharmacy": "صيدليات", "home-supplies": "مستلزمات منزلية", "furniture": "أثاث ومفروشات", "mobiles": "جوالات", "electronics": "إلكترونيات", "repairs": "ورش وصيانة", "stationery": "أدوات مدرسية", "flowers": "ورد وهدايا", "sports": "رياضة", "kids": "أطفال", "home": "متاجر منزلية"};
+  var CATS_EN={"abayas": "Abayas", "fabrics": "Fabrics", "clothing": "Clothing", "bags": "Bags", "shoes": "Shoes", "gold": "Gold & Jewellery", "sweets": "Sweets", "cafes": "Cafés", "food": "Restaurants", "grocery": "Groceries", "pharmacy": "Pharmacies", "home-supplies": "Home supplies", "furniture": "Furniture", "mobiles": "Mobiles", "electronics": "Electronics", "repairs": "Repairs & workshops", "stationery": "Stationery", "flowers": "Flowers & gifts", "sports": "Sports", "kids": "Kids", "home": "Home businesses"};
   var HOODS={"naqra": "النقرة", "barzan": "برزان", "malqa": "الملقا", "jamia": "الجامعيين", "sababa": "صبابة", "khalidiya": "الخالدية", "rawda": "الروضة", "wasita": "الوسيطاء"};
   var HOODS_EN={"naqra": "Al Naqra", "barzan": "Barzan", "malqa": "Al Malqa", "jamia": "Al Jamia'in", "sababa": "Sababa", "khalidiya": "Al Khalidiya", "rawda": "Al Rawda", "wasita": "Al Wasita"};
   var AVAIL={in:['متوفر','In stock'],order:['بالطلب','Made to order'],out:['غير متوفر','Sold out']};
@@ -549,6 +560,7 @@
             if(p.category) document.getElementById('msCat').value=p.category;
             if(p.district) document.getElementById('msHood').value=p.district;
             if(p.phone) document.getElementById('msPhone').value=p.phone;
+            if(typeof p.lat==='number'&&typeof p.lng==='number') setLatLng(p.lat,p.lng,'الموقع المحفوظ');
           }
         });
       }).catch(function(){});
@@ -561,6 +573,50 @@
     });
     document.addEventListener('wasla:lang',function(){if(state.user)render()});
 
+    var mapState={map:null,marker:null};
+    function setLatLng(lat,lng,msg){
+      lat=Math.round(lat*1000000)/1000000; lng=Math.round(lng*1000000)/1000000;
+      document.getElementById('msLat').value=lat;
+      document.getElementById('msLng').value=lng;
+      document.getElementById('locStatus').textContent=(msg||'')+' ('+lat+', '+lng+')';
+      var om=document.getElementById('openInMaps');
+      om.href='https://www.google.com/maps/search/?api=1&query='+lat+','+lng;
+      om.classList.remove('hide');
+      if(mapState.map&&mapState.marker){mapState.marker.setLatLng([lat,lng]);mapState.map.setView([lat,lng],mapState.map.getZoom()<14?15:mapState.map.getZoom());}
+    }
+    function ensureMap(lat,lng){
+      var wrap=document.getElementById('mapWrap');
+      wrap.classList.remove('hide');
+      if(mapState.map){mapState.map.invalidateSize();return;}
+      if(!window.L)return;
+      var la=lat||27.5219, ln=lng||41.6963;
+      mapState.map=L.map('mapPick').setView([la,ln],lat?15:12);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapState.map);
+      mapState.marker=L.marker([la,ln],{draggable:true}).addTo(mapState.map);
+      mapState.marker.on('dragend',function(){
+        var p=mapState.marker.getLatLng();
+        setLatLng(p.lat,p.lng,'الموقع المحدد');
+      });
+      mapState.map.on('click',function(e){
+        mapState.marker.setLatLng(e.latlng);
+        setLatLng(e.latlng.lat,e.latlng.lng,'الموقع المحدد');
+      });
+    }
+    document.getElementById('pickOnMap').addEventListener('click',function(){
+      var la=parseFloat(document.getElementById('msLat').value)||null;
+      var ln=parseFloat(document.getElementById('msLng').value)||null;
+      ensureMap(la,ln);
+      if(la&&ln) setLatLng(la,ln,'الموقع المحفوظ');
+    });
+    document.getElementById('useMyLoc').addEventListener('click',function(){
+      var st=document.getElementById('locStatus');
+      if(!navigator.geolocation){st.textContent='المتصفح ما بيدعمش تحديد الموقع.';return}
+      st.textContent='جاري تحديد موقعك…';
+      navigator.geolocation.getCurrentPosition(function(pos){
+        ensureMap(pos.coords.latitude,pos.coords.longitude);
+        setLatLng(pos.coords.latitude,pos.coords.longitude,'موقعك الحالي');
+      },function(){st.textContent='ما قدرنا نحدد موقعك. اسمح للموقع في المتصفح أو حدد النقطة على الخريطة.';},{enableHighAccuracy:true,timeout:12000});
+    });
     document.getElementById('saveStore').addEventListener('click',function(){
       var n=document.getElementById('msName').value.trim(),ph=document.getElementById('msPhone').value.trim();
       document.querySelectorAll('[data-err]').forEach(function(e){e.textContent=''});
@@ -577,7 +633,10 @@
       }
       showMsg('storeMsg',L('جاري الحفظ…','Saving…'),'');
       window.WASLA_ORDERS.ready().then(function(api){
-        return api.saveStore({storeName:n,category:cat,district:hood,phone:ph,email:state.user.email,ownerName:state.user.name,status:'pending'});
+        var la=parseFloat(document.getElementById('msLat').value), ln=parseFloat(document.getElementById('msLng').value);
+        var payload={storeName:n,category:cat,district:hood,phone:ph,email:state.user.email,ownerName:state.user.name,status:'pending'};
+        if(!isNaN(la)&&!isNaN(ln)){payload.lat=la;payload.lng=ln;payload.locationUpdatedAt=Date.now();}
+        return api.saveStore(payload);
       }).then(function(){
         showMsg('storeMsg',L('انحفظت بيانات المتجر. فريق وصلة بيراجعها قبل النشر.','Store details saved. The Wasla team reviews them before publishing.'),'ok');
       }).catch(function(err){
