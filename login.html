@@ -69,7 +69,6 @@
         <h1 data-en="Welcome back">أهلًا بعودتك</h1>
         <p data-en="Sign in as a customer to keep your saved stores, or as a merchant to manage your store.">ادخل كعميل عشان تحفظ متاجرك، أو كتاجر عشان تدير متجرك.</p>
       </div>
-      <div class="mode-banner" data-mode-banner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg><span data-mode-text>وضع تجريبي محلي: الحساب يُحفظ في هذا المتصفح فقط ولا يُرسل إلى أي سيرفر.</span></div>
       <div class="seg" role="tablist" aria-label="نوع الحساب">
         <button type="button" role="tab" data-role="customer" aria-selected="true" data-en="Customer">عميل</button>
         <button type="button" role="tab" data-role="merchant" aria-selected="false" data-en="Merchant">تاجر</button>
@@ -151,7 +150,7 @@
 </body>
 </html>
 <script src="/firebase-config.js?v=8"></script>
-<script src="/auth.js?v=8"></script>
+<script src="/auth.js?v=9"></script>
 
 <script>
 (function(){
@@ -185,15 +184,6 @@
   function showMsg(txt,kind){
     msg.textContent=txt;msg.className='form-msg '+(kind||'');msg.style.display=txt?'block':'none';
   }
-  A.ready().then(function(){
-    var info=A.modeInfo();
-    var banner=document.querySelector('[data-mode-banner]'), txt=document.querySelector('[data-mode-text]');
-    if(info.mode==='firebase'){
-      banner.classList.add('is-live');
-      txt.textContent=L('متصل: الحسابات تُنشأ وتُسجَّل الدخول عليها عبر Firebase لمشروع '+info.projectId+'.',
-                        'Connected: accounts are created and signed in through Firebase for project '+info.projectId+'.');
-    }
-  });
   document.getElementById('forgot').addEventListener('click',function(){
     var email=document.getElementById('email').value.trim();
     if(!email){setErr('email',L('اكتب بريدك أول عشان نرسل رابط الإعادة.','Enter your email first.'));return}
@@ -226,7 +216,7 @@
       if(code==='no_user') showMsg(L('ما فيه حساب بهذا البريد على هذا الجهاز. الحسابات في الوضع التجريبي محفوظة في المتصفح فقط، جرّب تنشئ حساب.',
                                      'No account with this email on this device. Demo accounts live in the browser only, try signing up.'),'err');
       else if(code==='bad_password'||code==='auth/wrong-password'||code==='auth/invalid-credential'||code==='auth/user-not-found')
-        showMsg(L('البريد أو كلمة المرور غير صحيحة.','Wrong email or password.'),'err');
+        showMsg(L('البريد أو كلمة المرور غير صحيحة. لو نسيت كلمة المرور اضغط «نسيت كلمة المرور».','Wrong email or password. If you forgot it, use “Forgot password”.'),'err');
       else if(code==='auth/too-many-requests') showMsg(L('محاولات كثيرة. جرّب بعد شوي.','Too many attempts. Try again shortly.'),'err');
       else if(code==='auth/network-request-failed') showMsg(L('ما قدرنا نوصل للسيرفر. تحقق من الاتصال.','Could not reach the server. Check your connection.'),'err');
       else showMsg(L('صار خطأ غير متوقع. جرّب مرة ثانية.','Something went wrong. Try again.'),'err');
