@@ -187,6 +187,7 @@
                 if (data.role === 'merchant' && data.store) {
                   var profile = {
                     storeName: data.store.name, category: data.store.cat, district: data.store.hood,
+                    region: data.store.region || 'hail', city: data.store.city || 'حائل',
                     phone: data.phone, email: normEmail(data.email), ownerName: data.name,
                     status: 'pending', createdAt: new Date().toISOString()
                   };
