@@ -590,13 +590,12 @@
         var tries=0;
         (function wait(){
           if(window.L&&typeof window.L.map==='function'){res();return}
-          if(tries++>60){rej();return}
+          if(tries++>120){rej();return}
           setTimeout(wait,150);
         })();
         if(!document.getElementById('leafletJs')){
           var sc=document.createElement('script');
           sc.id='leafletJs'; sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-          sc.onerror=function(){rej()};
           document.head.appendChild(sc);
         }
       });
