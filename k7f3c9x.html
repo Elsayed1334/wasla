@@ -358,7 +358,16 @@
       var snap = await ctx.fs.getDocs(ctx.fs.collection(ctx.db, "merchants"));
       host.innerHTML = "";
       if(!snap.size){ var p0 = el("p", null, "مفيش حسابات مسجّلة بعد."); p0.style.color="var(--muted)"; host.appendChild(p0); return; }
-      snap.docs.forEach(function(d){
+      var docs = snap.docs.slice().sort(function(a,b){
+        var sa=(a.data().status||"pending"), sb=(b.data().status||"pending");
+        if(sa===sb) return 0;
+        return sa==="pending" ? -1 : (sb==="pending" ? 1 : 0);
+      });
+      var pendingCount = docs.filter(function(d){ return (d.data().status||"pending")==="pending"; }).length;
+      var head = el("p", null, pendingCount ? ("متاجر مستنية موافقتك: " + pendingCount) : "مفيش متاجر مستنية موافقة.");
+      head.style.cssText = "font-size:13px;font-weight:700;color:" + (pendingCount ? "#8A6D1F" : "var(--muted)");
+      host.appendChild(head);
+      docs.forEach(function(d){
         var m = d.data();
         var row = el("div");
         row.style.cssText = "border:1px solid #e6e0d4;border-radius:12px;padding:10px;display:grid;gap:4px";
@@ -378,8 +387,36 @@
             msg(next ? "تم حجب الحساب وإخفاء متجره من الموقع." : "تم إلغاء الحجب وإرجاع المتجر.", true);
           } catch(e) { msg("ما قدرنا: " + (e.code||e.message), false); blk.disabled = false; }
         });
+        var statusTxt = m.status === "approved" ? "معتمد ومنشور" : (m.status === "rejected" ? "مرفوض" : "بانتظار الموافقة");
+        var sb = el("div", null, "الحالة: " + statusTxt);
+        sb.style.cssText = "font-size:12px;font-weight:700;color:" + (m.status === "approved" ? "#0B5B41" : (m.status === "rejected" ? "#B8322A" : "#8A6D1F"));
+        if(m.status !== "approved"){
+          var ap = el("button", "btn btn-gold", "موافقة وتفعيل المتجر");
+          ap.type = "button"; ap.style.cssText = "padding:4px 12px;font-size:13px";
+          ap.addEventListener("click", async function(){
+            ap.disabled = true;
+            try {
+              await ctx.fs.setDoc(ctx.fs.doc(ctx.db, "merchants", d.id), {status: "approved", approvedAt: Date.now(), approvedBy: ctx.auth.currentUser.uid, published: true}, {merge: true});
+              msg("تم اعتماد المتجر «" + (m.storeName || "") + "» وهيظهر في صفحة المتاجر.", true);
+              renderUsers();
+            } catch(e) { msg("ما قدرنا نعتمد المتجر: " + (e.code || e.message), false); ap.disabled = false; }
+          });
+          bar.appendChild(ap);
+        } else {
+          var unp = el("button", "btn btn-ghost", "إلغاء الاعتماد");
+          unp.type = "button"; unp.style.cssText = "padding:4px 10px;font-size:13px;color:#8A6D1F";
+          unp.addEventListener("click", async function(){
+            unp.disabled = true;
+            try {
+              await ctx.fs.setDoc(ctx.fs.doc(ctx.db, "merchants", d.id), {status: "pending", approvedAt: null, published: false}, {merge: true});
+              msg("المتجر «" + (m.storeName || "") + "» رجع لقائمة الانتظار.", true);
+              renderUsers();
+            } catch(e) { msg("ما قدرنا: " + (e.code || e.message), false); unp.disabled = false; }
+          });
+          bar.appendChild(unp);
+        }
         bar.appendChild(blk);
-        row.appendChild(nm); row.appendChild(em); row.appendChild(st); row.appendChild(bar);
+        row.appendChild(nm); row.appendChild(em); row.appendChild(st); row.appendChild(sb); row.appendChild(bar);
         host.appendChild(row);
       });
     } catch(e) { host.innerHTML = '<p style="color:#B8322A">تعذّر تحميل الحسابات: ' + (e.code||e.message) + '</p>'; }
