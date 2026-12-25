@@ -279,9 +279,7 @@
         showMsg(L('تم إنشاء الحساب في هذا المتصفح فقط (وضع تجريبي). ما اتحفظ على أي سيرفر — لو مسحت بيانات المتصفح يروح الحساب. جاري التحويل…',
                   'Account created in this browser only (demo mode). Nothing was saved to a server — clearing browser data deletes it. Redirecting…'),'warn');
       }
-      if(res&&res.warning==='verify_email'){
-        showMsg(L('اتعمل الحساب. بعتنالك رسالة تأكيد على بريدك — افتحها (شيّك على الـSpam كمان) واضغط اللينك، وبعدها بيانات متجرك تتحفظ.','Account created. We sent a verification link to your email (check Spam too). Open it and your store details get saved.'),'warn');
-      } else if(res&&res.warning==='store_profile_not_saved'){
+      if(res&&res.warning==='store_profile_not_saved'){
         showMsg(L('تم إنشاء الحساب، لكن بيانات المتجر ما اتحفظتش. جرّب تحفظها من صفحة حسابك بعد تأكيد بريدك.','Account created, but the store profile was not saved. Save it again from your account page after verifying your email.'),'warn');
       }
       setTimeout(function(){location.href='/account.html'},1600);
