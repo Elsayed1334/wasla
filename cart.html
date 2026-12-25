@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="وصلة">
-<style id="tap44">@media (max-width:640px){button,[role=button],.btn,.chip,.tab,.icon-btn,.iconbtn,.fav,.fav-btn,.qact,.cat-chip,.tag,.l,.q,.mini,.mini-wa,.tool,.tpl,.sw,.ico,.x,.copy,.lang,.lang-btn,.langsw,.cpb,.theme-btn,.prod-store,.link-more,.offer-meta,.btn-sm,.btn.sm,.btn.ghost,.btn.gold,.btn.primary,.btn.s,.on,.rm-b,.rm-x,.pb,.js-copyrss{min-height:44px;display:inline-flex;align-items:center;justify-content:center}button,.icon-btn,.iconbtn,.fav,.fav-btn,.x,.ico,.tool,.sw,.copy,.lang,.lang-btn,.theme-btn,.lang-toggle,.mini,.mini-wa,.qact,.rm-b,.rm-x{min-width:44px}}</style></head>
+<style id="tap44">@media (max-width:640px){button,[role=button],.btn,.chip,.tab,.icon-btn,.iconbtn,.fav,.fav-btn,.qact,.cat-chip,.tag,.l,.q,.mini,.mini-wa,.tool,.tpl,.sw,.ico,.x,.copy,.lang,.lang-btn,.langsw,.cpb,.theme-btn,.prod-store,.link-more,.offer-meta,.btn-sm,.btn.sm,.btn.ghost,.btn.gold,.btn.primary,.btn.s,.on,.rm-b,.rm-x,.pb,.js-copyrss{min-height:44px;display:inline-flex;align-items:center;justify-content:center}button,.icon-btn,.iconbtn,.fav,.fav-btn,.x,.ico,.tool,.sw,.copy,.lang,.lang-btn,.theme-btn,.lang-toggle,.mini,.mini-wa,.qact,.rm-b,.rm-x{min-width:44px}}</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script></head>
 <body>
 <header class="site-header">
   <div class="wrap header-in">
@@ -84,6 +84,21 @@
           <textarea id="ordNote" rows="2" placeholder="الحي، أقرب علامة، أو أي ملاحظة" style="width:100%;padding:10px;border:1px solid #e6e0d4;border-radius:10px;margin-top:4px"></textarea></label>
       </div>
       <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <div id="fulfillBox" class="hide" style="margin:12px 0;padding:12px;border:1px solid #e6e0d4;border-radius:12px">
+          <strong style="display:block;margin-bottom:8px" data-en="How do you want to get the order?">طريقة الاستلام</strong>
+          <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="radio" name="ful" value="pickup" checked> <span data-en="Pick up from the store">استلام من المتجر</span></label>
+          <label style="display:flex;gap:8px;align-items:center"><input type="radio" name="ful" value="delivery"> <span data-en="Delivery">توصيل</span> <span id="delFeeHint" style="color:var(--muted);font-size:12.5px"></span></label>
+          <div id="deliverBox" class="hide" style="margin-top:10px">
+            <input id="ordAddr" type="text" placeholder="العنوان: الحي، الشارع، رقم المبنى" style="width:100%;padding:10px;border:1px solid #e6e0d4;border-radius:10px">
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <button id="useMyAddr" class="btn btn-ghost" type="button" style="padding:6px 12px">موقعي الحالي</button>
+              <button id="pickAddr" class="btn btn-ghost" type="button" style="padding:6px 12px">حدد الموقع على الخريطة</button>
+            </div>
+            <div id="addrStatus" style="font-size:12.5px;color:var(--muted);margin-top:6px"></div>
+            <div id="addrMapWrap" class="hide" style="height:240px;border-radius:12px;overflow:hidden;border:1px solid #e6e0d4;margin-top:8px"><div id="addrMap" style="height:100%"></div></div>
+            <input type="hidden" id="addrLat"><input type="hidden" id="addrLng">
+          </div>
+        </div>
         <button id="ordSend" class="btn btn-gold" type="button" data-en="Send the order">ابعت الطلب</button>
         <a class="btn btn-ghost" href="/stores.html" data-en="Keep shopping">كمّل تسوق</a>
       </div>
@@ -179,7 +194,85 @@
       row.appendChild(info); row.appendChild(right);
       host.appendChild(row);
     });
-    document.getElementById("cartTotal").textContent = money(total);
+    var sel = document.querySelector('input[name=ful]:checked');
+    var withFee = total + ((sel && sel.value === 'delivery') ? delFee() : 0);
+    document.getElementById("cartTotal").textContent = money(withFee);
+  }
+
+  var DELIVERY = {};   /* slug -> delivery settings */
+  var amap = {map:null, marker:null};
+
+  function delFee(){ var f=0; for(var k in DELIVERY){ if(DELIVERY[k] && DELIVERY[k].enabled) f+=Number(DELIVERY[k].fee)||0; } return f; }
+
+  function paintDelivery(){
+    var box = document.getElementById('fulfillBox');
+    var any = Object.keys(DELIVERY).some(function(k){ return DELIVERY[k] && DELIVERY[k].enabled; });
+    if(!any){ box.classList.add('hide'); var p=document.querySelector('input[name=ful][value=pickup]'); if(p) p.checked=true; document.getElementById('deliverBox').classList.add('hide'); return; }
+    box.classList.remove('hide');
+    var hint = document.getElementById('delFeeHint');
+    if(hint){ hint.textContent = delFee() ? ('رسوم التوصيل ' + delFee() + ' ر.س') : 'التوصيل مجاني'; }
+  }
+
+  function setAddr(lat,lng,msg){
+    lat = Math.round(lat*1e6)/1e6; lng = Math.round(lng*1e6)/1e6;
+    document.getElementById('addrLat').value = lat;
+    document.getElementById('addrLng').value = lng;
+    document.getElementById('addrStatus').textContent = (msg||'') + ' (' + lat + ', ' + lng + ')';
+    if(amap.map && amap.marker){ amap.marker.setLatLng([lat,lng]); amap.map.setView([lat,lng],15); }
+  }
+
+  function buildAddrMap(lat,lng){
+    if(amap.map) { amap.map.invalidateSize(); return; }
+    var LF = window.L; if(!LF || typeof LF.map!=='function') return;
+    var la = lat||27.5219, ln = lng||41.6963;
+    amap.map = LF.map(document.getElementById('addrMap'),{center:[la,ln],zoom:lat?15:12});
+    LF.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(amap.map);
+    amap.marker = LF.marker([la,ln],{draggable:true}).addTo(amap.map);
+    amap.marker.on('dragend',function(){ var p=amap.marker.getLatLng(); setAddr(p.lat,p.lng,'الموقع المحدد'); });
+    amap.map.on('click',function(e){ amap.marker.setLatLng(e.latlng); setAddr(e.latlng.lat,e.latlng.lng,'الموقع المحدد'); });
+    setTimeout(function(){ if(amap.map) amap.map.invalidateSize(); },250);
+  }
+
+  async function loadDelivery(){
+    try{
+      var user = ctx.auth && ctx.auth.currentUser;
+      if(!ctx.fs || !ctx.db) return;
+      var slugs = {};
+      items().forEach(function(it){ if(it.store) slugs[it.store]=1; });
+      var keys = Object.keys(slugs);
+      for(var i=0;i<keys.length;i++){
+        var q = ctx.fs.query(ctx.fs.collection(ctx.db,'merchants'), ctx.fs.where('storeSlug','==',keys[i]));
+        var snap = await ctx.fs.getDocs(q);
+        if(!snap.empty){ var d=snap.docs[0].data(); if(d.delivery) DELIVERY[keys[i]] = d.delivery; }
+      }
+      paintDelivery();
+    }catch(e){}
+  }
+
+  function bindDelivery(){
+    var rds = document.querySelectorAll('input[name=ful]');
+    rds.forEach(function(r){ r.addEventListener('change',function(){
+      var del = document.querySelector('input[name=ful]:checked').value === 'delivery';
+      document.getElementById('deliverBox').classList.toggle('hide', !del);
+      paint();
+    });});
+    var pm = document.getElementById('pickAddr');
+    if(pm) pm.addEventListener('click', function(){
+      var wrap=document.getElementById('addrMapWrap'); wrap.classList.remove('hide');
+      var la=parseFloat(document.getElementById('addrLat').value)||null, ln=parseFloat(document.getElementById('addrLng').value)||null;
+      if(window.L && typeof window.L.map==='function'){ buildAddrMap(la,ln); if(la&&ln) setAddr(la,ln,'الموقع المحدد'); }
+      else { document.getElementById('addrStatus').textContent='جاري تحميل الخريطة…'; setTimeout(function(){ buildAddrMap(la,ln); },1200); }
+    });
+    var um = document.getElementById('useMyAddr');
+    if(um) um.addEventListener('click', function(){
+      if(!navigator.geolocation){ document.getElementById('addrStatus').textContent='المتصفح ما بيدعمش تحديد الموقع.'; return; }
+      document.getElementById('addrStatus').textContent='جاري تحديد موقعك…';
+      navigator.geolocation.getCurrentPosition(function(p){
+        document.getElementById('addrMapWrap').classList.remove('hide');
+        buildAddrMap(p.coords.latitude,p.coords.longitude);
+        setAddr(p.coords.latitude,p.coords.longitude,'موقعك الحالي');
+      }, function(){ document.getElementById('addrStatus').textContent='ما قدرنا نحدد موقعك. اكتب العنوان أو حدد النقطة على الخريطة.'; }, {enableHighAccuracy:true,timeout:12000});
+    });
   }
 
   async function send(){
@@ -190,6 +283,11 @@
     var note = document.getElementById("ordNote").value.trim();
     if(!name || !phone){ showMsg("اكتب اسمك ورقم جوالك الأول.", false); return; }
     if(!/^05\d{8}$/.test(phone)){ showMsg("رقم الجوال لازم يبدأ بـ 05 ويكون 10 أرقام.", false); return; }
+    var isDelNow = (document.querySelector('input[name=ful]:checked')||{}).value === 'delivery';
+    if(isDelNow){
+      var addrTxt = document.getElementById('ordAddr').value.trim();
+      if(addrTxt.length < 5){ showMsg("اكتب عنوان التوصيل (الحي والشارع) أو حدد موقعك على الخريطة.", false); return; }
+    }
     var user = ctx.auth && ctx.auth.currentUser;
     if(!user){ showMsg("لازم تدخل بحسابك الأول عشان نبعت الطلب ونقدر نتابعه معاك.", false); setTimeout(function(){ location.href="/login.html"; }, 1200); return; }
     var btn = document.getElementById("ordSend"); btn.disabled = true;
@@ -200,13 +298,24 @@
       for(var slug in groups){
         var its = groups[slug].map(function(x){ return { slug:x.slug, name:x.name, price:Number(x.price)||0, qty:Number(x.qty)||1 }; });
         var total = its.reduce(function(a,x){ return a + x.price*x.qty; }, 0);
-        await ctx.fs.addDoc(ctx.fs.collection(ctx.db, "orders"), {
+        var isDel = (document.querySelector('input[name=ful]:checked')||{}).value === 'delivery';
+        var stDel = DELIVERY[slug] || null;
+        var fee = (isDel && stDel && stDel.enabled) ? (Number(stDel.fee)||0) : 0;
+        var payload = {
           uid: user.uid, email: user.email || "",
           storeSlug: slug, storeName: groups[slug][0].storeName || "",
-          items: its, total: total, currency: "SAR",
+          items: its, total: total + fee, currency: "SAR",
+          fulfillment: isDel ? "delivery" : "pickup",
+          deliveryFee: fee,
           customerName: name, phone: phone, note: note,
           status: "new", createdAt: Date.now()
-        });
+        };
+        if(isDel){
+          payload.deliveryAddress = document.getElementById('ordAddr').value.trim();
+          var la2=parseFloat(document.getElementById('addrLat').value), ln2=parseFloat(document.getElementById('addrLng').value);
+          if(!isNaN(la2) && !isNaN(ln2)){ payload.deliveryLat=la2; payload.deliveryLng=ln2; }
+        }
+        await ctx.fs.addDoc(ctx.fs.collection(ctx.db, "orders"), payload);
         made++;
       }
       save([]);
@@ -257,6 +366,7 @@
     ctx = { fs: FS, db: FS.getFirestore(app), auth: AU.getAuth(app) };
     var u = ctx.auth.currentUser;
     if(u){ document.getElementById("ordName").value = (u.displayName||""); }
+    try{ bindDelivery(); loadDelivery(); }catch(e){}
     document.getElementById("ordSend").addEventListener("click", send);
     paint();
   }
