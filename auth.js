@@ -185,10 +185,14 @@
             .then(function (cred) {
               return fb.mod.updateProfile(cred.user, { displayName: displayName }).catch(function () {}).then(function () {
                 if (data.role === 'merchant' && data.store) {
+                  var base = String(data.store.name || '').toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+                  if (base.length < 2) base = 'store-' + cred.user.uid.slice(0, 6).toLowerCase();
                   var profile = {
                     storeName: data.store.name, category: data.store.cat, district: data.store.hood,
                     region: data.store.region || 'hail', city: data.store.city || 'حائل',
                     phone: data.phone, email: normEmail(data.email), ownerName: data.name,
+                    storeSlug: base, storeSlugAt: Date.now(),
                     status: 'pending', createdAt: new Date().toISOString()
                   };
                   return fb.db().then(function (h) {
