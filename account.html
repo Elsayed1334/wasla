@@ -593,11 +593,6 @@
           if(tries++>120){rej();return}
           setTimeout(wait,150);
         })();
-        if(!document.getElementById('leafletJs')){
-          var sc=document.createElement('script');
-          sc.id='leafletJs'; sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-          document.head.appendChild(sc);
-        }
       });
     }
     function ensureMap(lat,lng){
@@ -610,18 +605,24 @@
     }
     function buildMap(lat,lng){
       if(mapState.map) return;
-      var la=lat||27.5219, ln=lng||41.6963;
-      mapState.map=L.map('mapPick').setView([la,ln],lat?15:12);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapState.map);
-      mapState.marker=L.marker([la,ln],{draggable:true}).addTo(mapState.map);
-      mapState.marker.on('dragend',function(){
-        var p=mapState.marker.getLatLng();
-        setLatLng(p.lat,p.lng,'الموقع المحدد');
-      });
-      mapState.map.on('click',function(e){
-        mapState.marker.setLatLng(e.latlng);
-        setLatLng(e.latlng.lat,e.latlng.lng,'الموقع المحدد');
-      });
+      try{
+        var la=lat||27.5219, ln=lng||41.6963;
+        var el=document.getElementById('mapPick');
+        mapState.map=L.map(el,{center:[la,ln],zoom:lat?15:12});
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapState.map);
+        mapState.marker=L.marker([la,ln],{draggable:true}).addTo(mapState.map);
+        mapState.marker.on('dragend',function(){
+          var p=mapState.marker.getLatLng();
+          setLatLng(p.lat,p.lng,'الموقع المحدد');
+        });
+        mapState.map.on('click',function(e){
+          mapState.marker.setLatLng(e.latlng);
+          setLatLng(e.latlng.lat,e.latlng.lng,'الموقع المحدد');
+        });
+        setTimeout(function(){ if(mapState.map) mapState.map.invalidateSize(); },250);
+      }catch(e){
+        document.getElementById('locStatus').textContent='تعذّر تجهيز الخريطة: '+(e&&e.message?e.message:e);
+      }
     }
     document.getElementById('pickOnMap').addEventListener('click',function(){
       var la=parseFloat(document.getElementById('msLat').value)||null;
