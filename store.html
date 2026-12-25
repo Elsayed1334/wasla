@@ -158,7 +158,7 @@
     $('stCity').textContent=[hood,city].filter(Boolean).join('، ');
     $('stUrlTxt').textContent=url;
     var meta=$('stMeta');
-    meta.innerHTML='<span>'+esc([hood,city].filter(Boolean).join('، '))+'</span><span>·</span><span>'+esc(cat)+'</span>'+(m.ownerName?'<span>·</span><span>صاحب المتجر: '+esc(m.ownerName)+'</span>':'');
+    meta.innerHTML='<span>'+esc([hood,city].filter(Boolean).join('، '))+'</span><span>·</span><span>'+esc(cat)+'</span>';
     var acts=$('stActions'); acts.style.display='flex'; $('stShareRow').style.display='flex'; $('stStatus').style.display='inline-block';
     if(wa){ $('stWa').href='https://wa.me/'+wa+'?text='+encodeURIComponent('مرحبًا '+name+'، وصلت لكم من وصلة وأبغى أستفسر عن المتوفر.'); }
     else { $('stWa').style.display='none'; }
