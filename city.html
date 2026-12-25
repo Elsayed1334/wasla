@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متاجر المدن — وصلة</title>
+<meta name="description" content="متاجر معتمدة في مدن المملكة على وصلة: تصفح المتاجر بالمدينة والتصنيف وتواصل مع المتجر مباشرة على واتساب.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://wasla.itqan-ifrs.com/city.html">
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/style.css?v=18">
+<style>
+  .city-head{padding:26px 0 6px}
+  .city-head h1{font-size:30px;font-weight:800;margin:0 0 6px}
+  .city-head p{margin:0;color:#5b6472}
+  .city-crumbs{font-size:14px;margin-bottom:10px;color:#5b6472}
+  .city-crumbs a{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.6)}
+  .city-empty{background:#fff;border:1px solid rgba(128,128,128,.25);border-radius:16px;padding:26px;text-align:center;margin:18px 0}
+  .city-empty h2{font-size:20px;margin:0 0 8px}
+  .city-empty p{margin:0 0 14px;color:#5b6472}
+  .city-other{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 26px}
+  .city-other a{background:#fff;border:1px solid rgba(128,128,128,.3);border-radius:999px;padding:8px 14px;font-size:14px;color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/" aria-label="وصلة — الصفحة الرئيسية">
+      <img src="/logo-full.jpg" alt="وصلة" width="120" height="40">
+      <span class="brand-name">وصلة</span>
+    </a>
+    <nav class="head-nav" aria-label="التنقل">
+      <a href="/stores.html" data-en="Stores">المتاجر</a>
+      <a href="/signup.html" data-en="Add your store">أضف متجرك</a>
+      <a href="/account.html" data-en="My account">حسابي</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="city-head">
+    <div class="city-crumbs"><a href="/" data-en="Home">الرئيسية</a> · <a href="/stores.html" data-en="Stores">المتاجر</a></div>
+    <h1 id="cityTitle">متاجر المدينة</h1>
+    <p id="citySub">بنعرض هنا المتاجر المعتمدة في المدينة دي بس.</p>
+  </section>
+
+  <div id="empty" class="city-empty hide">
+    <h2 data-en="No approved stores here yet">لسه مفيش متاجر معتمدة في المدينة دي</h2>
+    <p data-en="As soon as the first store is approved, it shows up here automatically.">أول ما يتم اعتماد أول متجر، هيظهر هنا تلقائي.</p>
+    <a class="btn btn-gold" href="/signup.html" data-en="Add your store">أضف متجرك</a>
+  </div>
+
+  <div class="card-grid" id="grid" aria-live="polite"></div>
+
+  <h2 style="font-size:18px;margin:26px 0 0" data-en="Other cities">مدن تانية</h2>
+  <div class="city-other" id="otherCities"></div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span data-en="© 2026 Wasla — every market, one link">© 2026 وصلة — كل الأسواق.. في وصلة واحدة</span>
+    <span data-en="Demo build · no online payment">نسخة تجريبية · بدون دفع إلكتروني</span>
+  </div>
+</footer>
+
+<script src="/firebase-config.js?v=8"></script>
+<script type="module">
+(function(){
+  var cfg = window.WASLA_FIREBASE || {};
+  var CATS={abayas:'عبايات',fabrics:'أقمشة',clothing:'ملابس وأزياء',bags:'حقائب',shoes:'أحذية',gold:'ذهب ومجوهرات',sweets:'حلويات',cafes:'كافيهات',food:'مطاعم',grocery:'بقالة',pharmacy:'صيدليات','home-supplies':'مستلزمات منزلية',furniture:'أثاث ومفروشات',mobiles:'جوالات',electronics:'إلكترونيات',repairs:'ورش وصيانة',stationery:'أدوات مدرسية',flowers:'ورد وهدايا',sports:'رياضة',kids:'أطفال',home:'متاجر منزلية'};
+  function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function norm(t){return String(t||'').trim().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/\s+/g,' ')}
+  function qs(k){ var m=new RegExp('[?&]'+k+'=([^&]*)').exec(location.search); return m?decodeURIComponent(m[1].replace(/\+/g,' ')):'' }
+
+  var want = qs('c') || qs('city');
+  var wantRegion = qs('r') || qs('region');
+
+  if(!cfg.projectId || !cfg.apiKey){ document.getElementById('empty').classList.remove('hide'); return; }
+  var S='https://www.gstatic.com/firebasejs/10.12.5/';
+  Promise.all([import(S+'firebase-app.js'),import(S+'firebase-firestore.js')]).then(function(mods){
+    var app=mods[0].getApps().length?mods[0].getApp():mods[0].initializeApp(cfg);
+    var FS=mods[1], db=FS.getFirestore(app);
+    return FS.getDocs(FS.query(FS.collection(db,'merchants'),FS.where('status','==','approved')));
+  }).then(function(snap){
+    var all=[];
+    snap.docs.forEach(function(d){
+      var m=d.data()||{};
+      if(!m.storeName||m.blocked) return;
+      m._id=d.id; all.push(m);
+    });
+    var byCity={};
+    all.forEach(function(m){ var c=(m.city||'حائل').trim(); (byCity[c]=byCity[c]||[]).push(m); });
+
+    var title=document.getElementById('cityTitle');
+    if(want){
+      title.textContent='متاجر '+want;
+      document.title='متاجر '+want+' — وصلة';
+      document.querySelector('meta[name=description]').setAttribute('content','متاجر معتمدة في '+want+' على وصلة: تصفح المتاجر وتواصل مع المتجر مباشرة على واتساب.');
+    } else if(wantRegion){
+      var cities=Object.keys(byCity).filter(function(c){ return byCity[c].some(function(m){ return (m.region||'')===wantRegion }) });
+      title.textContent='متاجر المنطقة';
+      var list=all.filter(function(m){ return (m.region||'')===wantRegion });
+      render(list,title,cities);
+      return;
+    } else {
+      title.textContent='متاجر المدن';
+    }
+
+    var mine = want ? all.filter(function(m){ return norm(m.city||'حائل')===norm(want) || norm(m.city||'').indexOf(norm(want))===0 }) : all;
+    render(mine,title,Object.keys(byCity));
+
+    function render(list,titleEl,cityNames){
+      var grid=document.getElementById('grid'), empty=document.getElementById('empty');
+      if(!list.length){
+        empty.classList.remove('hide');
+        document.title='متاجر المدن — وصلة';
+      } else {
+        document.querySelector('meta[name=robots]').setAttribute('content','index,follow');
+        var sub=document.getElementById('citySub');
+        sub.textContent=list.length===1?'متجر معتمد واحد في '+ (want||'المدينة') +' لحد الآن.':list.length+' متجر معتمد في '+ (want||'المدينة') +'.';
+      }
+      list.forEach(function(m){
+        var cat=CATS[m.category]?m.category:'home';
+        var initial=(m.storeName||'م').trim().charAt(0);
+        var wa=m.phone?('https://wa.me/966'+String(m.phone).replace(/^0/,'')+'?text='+encodeURIComponent('مرحبًا، وصلت لكم من وصلة')):'';
+        var loc=(typeof m.lat==='number'&&typeof m.lng==='number')?('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(m.lat+','+m.lng)):'';
+        var art=document.createElement('article');
+        art.className='store-card';
+        art.innerHTML='<div class="store-cover" data-tint="navy"><span class="store-logo">'+esc(initial)+'</span></div>'
+          +'<div class="store-body"><h3 class="store-name">'+esc(m.storeName)+'</h3>'
+          +'<div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>'+esc(m.city||'حائل')+'</span><span>·</span><span>'+esc(CATS[cat]||'متجر')+'</span></div>'
+          +'<div class="store-tags"><span class="badge badge-gold">معتمد</span>'
+          +(m.delivery&&m.delivery.enabled?'<span class="badge badge-ok">توصيل'+(Number(m.delivery.fee)?' '+Number(m.delivery.fee)+' ر.س':' مجاني')+'</span>':'')
+          +(m.phone?'<span class="badge badge-navy" dir="ltr">'+esc(m.phone)+'</span>':'')+'</div></div>'
+          +'<div class="store-foot"><span class="count">'+esc(m.city||'')+'</span>'
+          +(wa?'<a class="mini-wa" href="'+wa+'" target="_blank" rel="noopener"><span>تواصل</span></a>':'')
+          +(loc?'<a class="mini-wa" target="_blank" rel="noopener" href="'+loc+'"><span>الموقع</span></a>':'')
+          +'</div>';
+        grid.appendChild(art);
+      });
+      var other=document.getElementById('otherCities');
+      cityNames.filter(function(c){ return norm(c)!==norm(want||'') }).sort().forEach(function(c){
+        var a=document.createElement('a');
+        a.href='/city.html?c='+encodeURIComponent(c);
+        a.textContent='متاجر '+c+' ('+byCity[c].length+')';
+        other.appendChild(a);
+      });
+      if(!other.children.length) other.parentElement.classList.add('hide');
+    }
+  }).catch(function(e){
+    document.getElementById('empty').classList.remove('hide');
+  });
+})();
+</script>
+</body>
+</html>
