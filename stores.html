@@ -476,8 +476,9 @@
       art.setAttribute('data-featured','0');
       if(typeof m.lat==='number'&&typeof m.lng==='number'){art.setAttribute('data-lat',m.lat);art.setAttribute('data-lon',m.lng);}
       var wa=m.phone?('https://wa.me/966'+String(m.phone).replace(/^0/,'')+'?text='+encodeURIComponent('مرحبًا، وصلت لكم من وصلة')):'';
-      art.innerHTML='<div class="store-cover" data-tint="navy"><span class="store-logo">'+esc(initial)+'</span></div>'
-        +'<div class="store-body"><h3 class="store-name">'+esc(m.storeName)+'</h3>'
+      var storeHref='/store.html?id='+encodeURIComponent(d.id);
+      art.innerHTML='<a class="store-link" href="'+storeHref+'" aria-label="'+esc(m.storeName)+'"><div class="store-cover" data-tint="navy"><span class="store-logo">'+esc(initial)+'</span></div></a>'
+        +'<div class="store-body"><a href="'+storeHref+'" style="color:inherit;text-decoration:none"><h3 class="store-name">'+esc(m.storeName)+'</h3></a>'
         +'<div class="store-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>'+esc(m.city||HOODS[hood]||'حائل')+'</span><span>·</span><span>'+esc(CATS[cat]||'متجر')+'</span></div>'
         +'<div class="store-tags"><span class="badge badge-gold">معتمد</span>'
         +(m.delivery && m.delivery.enabled ? '<span class="badge badge-ok">توصيل' + (Number(m.delivery.fee) ? ' ' + Number(m.delivery.fee) + ' ر.س' : ' مجاني') + '</span>' : '')+(m.phone?'<span class="badge badge-navy" dir="ltr">'+esc(m.phone)+'</span>':'')+'</div></div>'
@@ -506,7 +507,6 @@
   }).catch(function(){});
 })();
 </script>
-<script src="https://elsayed1334.github.io/ads/ads.js?v=2" defer></script>
 </body>
 </html>
 <script>
