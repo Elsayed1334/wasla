@@ -584,11 +584,33 @@
       om.classList.remove('hide');
       if(mapState.map&&mapState.marker){mapState.marker.setLatLng([lat,lng]);mapState.map.setView([lat,lng],mapState.map.getZoom()<14?15:mapState.map.getZoom());}
     }
+    function loadLeaflet(){
+      return new Promise(function(res,rej){
+        if(window.L&&typeof window.L.map==='function'){res();return}
+        var tries=0;
+        (function wait(){
+          if(window.L&&typeof window.L.map==='function'){res();return}
+          if(tries++>60){rej();return}
+          setTimeout(wait,150);
+        })();
+        if(!document.getElementById('leafletJs')){
+          var sc=document.createElement('script');
+          sc.id='leafletJs'; sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+          sc.onerror=function(){rej()};
+          document.head.appendChild(sc);
+        }
+      });
+    }
     function ensureMap(lat,lng){
       var wrap=document.getElementById('mapWrap');
       wrap.classList.remove('hide');
       if(mapState.map){mapState.map.invalidateSize();return;}
-      if(!window.L)return;
+      loadLeaflet().then(function(){ buildMap(lat,lng); }).catch(function(){
+        document.getElementById('locStatus').textContent='ما قدرنا نحمّل الخريطة. تحقق من الاتصال وجرّب تاني.';
+      });
+    }
+    function buildMap(lat,lng){
+      if(mapState.map) return;
       var la=lat||27.5219, ln=lng||41.6963;
       mapState.map=L.map('mapPick').setView([la,ln],lat?15:12);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapState.map);
