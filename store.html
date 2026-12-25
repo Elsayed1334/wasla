@@ -112,6 +112,11 @@
   var qs=new URLSearchParams(location.search), id=qs.get('id');
   var msg=$('stMsg'), body=$('stBody');
   if(!id){ msg.textContent='الرابط ناقص — افتح صفحة المتجر من قائمة المتاجر في وصلة.'; document.title='المتجر غير موجود — وصلة'; return; }
+  if(qs.get('preview')==='1'){
+    document.title='نموذج صفحة متجر — وصلة';
+    render({storeName:'متجرك على وصلة',category:'clothing',region:'hail',city:'حائل',district:'naqra',description:'ده نموذج لشكل صفحة متجرك على وصلة: اسم المتجر، التصنيف، المدينة والحي، وصف قصير، وزرار واتساب يوصّل العميل لك مباشرة. صفحة كل تاجر معتمد بتتولد بنفس الشكل على لينك ثابت، ومعه كارت QR يتحطه في المحل.'});
+    return;
+  }
   var cfg=window.WASLA_FIREBASE||{};
   if(!cfg.projectId){ msg.textContent='تعذّر تحميل بيانات المتجر الآن. جرّب تحديث الصفحة.'; return; }
   var S='https://www.gstatic.com/firebasejs/10.12.5/';
