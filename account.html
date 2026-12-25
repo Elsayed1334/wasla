@@ -608,9 +608,10 @@
       try{
         var la=lat||27.5219, ln=lng||41.6963;
         var el=document.getElementById('mapPick');
-        mapState.map=L.map(el,{center:[la,ln],zoom:lat?15:12});
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapState.map);
-        mapState.marker=L.marker([la,ln],{draggable:true}).addTo(mapState.map);
+        var LF=window.L;
+        mapState.map=LF.map(el,{center:[la,ln],zoom:lat?15:12});
+        LF.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapState.map);
+        mapState.marker=LF.marker([la,ln],{draggable:true}).addTo(mapState.map);
         mapState.marker.on('dragend',function(){
           var p=mapState.marker.getLatLng();
           setLatLng(p.lat,p.lng,'الموقع المحدد');
