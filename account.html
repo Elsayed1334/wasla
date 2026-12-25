@@ -161,6 +161,28 @@
           <div id="mapWrap" class="hide" style="height:280px;border-radius:14px;overflow:hidden;border:1px solid var(--line)"><div id="mapPick" style="height:100%"></div></div>
           <input type="hidden" id="msLat"><input type="hidden" id="msLng">
         </div>
+        <div class="field" style="border:1px solid var(--line);border-radius:14px;padding:12px">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+            <input type="checkbox" id="msDeliver" style="width:20px;height:20px">
+            <span data-en="Offer delivery to customers">توفير توصيل للعملاء</span>
+          </label>
+          <div id="deliverFields" class="hide" style="margin-top:10px">
+            <div class="grid-2">
+              <div class="field">
+                <label for="msDeliverFee" data-en="Delivery fee (SAR)">رسوم التوصيل (ر.س)</label>
+                <div class="input-wrap"><input class="input" id="msDeliverFee" type="number" min="0" step="1" inputmode="numeric" placeholder="15"></div>
+              </div>
+              <div class="field">
+                <label for="msDeliverMin" data-en="Minimum order for delivery (SAR)">أقل مبلغ للطلب (ر.س)</label>
+                <div class="input-wrap"><input class="input" id="msDeliverMin" type="number" min="0" step="1" inputmode="numeric" placeholder="50"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="msDeliverEta" data-en="Approximate delivery time">مدة التوصيل التقريبية</label>
+              <div class="input-wrap"><input class="input" id="msDeliverEta" type="text" placeholder="٣٠–٤٥ دقيقة"></div>
+            </div>
+          </div>
+        </div>
         <button class="btn btn-gold btn-block" type="button" id="saveStore"><span data-en="Save the store details">حفظ بيانات المتجر</span></button>
         <div class="form-msg" id="storeMsg" role="status" aria-live="polite"></div>
         <div class="notice" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg>
@@ -577,6 +599,13 @@
             if(p.phone) document.getElementById('msPhone').value=p.phone;
             if(p.region) document.getElementById('msRegion').value=p.region;
             if(p.city) document.getElementById('msCity').value=p.city;
+            if(p.delivery){
+              var d2=document.getElementById('msDeliver');
+              if(d2){ d2.checked=!!p.delivery.enabled; document.getElementById('deliverFields').classList.toggle('hide',!p.delivery.enabled); }
+              if(document.getElementById('msDeliverFee')) document.getElementById('msDeliverFee').value=p.delivery.fee||'';
+              if(document.getElementById('msDeliverMin')) document.getElementById('msDeliverMin').value=p.delivery.min||'';
+              if(document.getElementById('msDeliverEta')) document.getElementById('msDeliverEta').value=p.delivery.eta||'';
+            }
             if(typeof p.lat==='number'&&typeof p.lng==='number') setLatLng(p.lat,p.lng,'الموقع المحفوظ');
           }
         });
@@ -657,6 +686,8 @@
         setLatLng(pos.coords.latitude,pos.coords.longitude,'موقعك الحالي');
       },function(){st.textContent='ما قدرنا نحدد موقعك. اسمح للموقع في المتصفح أو حدد النقطة على الخريطة.';},{enableHighAccuracy:true,timeout:12000});
     });
+    var dv=document.getElementById('msDeliver'), dvf=document.getElementById('deliverFields');
+    if(dv&&dvf){ dv.addEventListener('change',function(){ dvf.classList.toggle('hide',!dv.checked); }); }
     document.getElementById('saveStore').addEventListener('click',function(){
       var n=document.getElementById('msName').value.trim(),ph=document.getElementById('msPhone').value.trim();
       document.querySelectorAll('[data-err]').forEach(function(e){e.textContent=''});
@@ -676,6 +707,11 @@
         var la=parseFloat(document.getElementById('msLat').value), ln=parseFloat(document.getElementById('msLng').value);
         var payload={storeName:n,category:cat,district:hood,phone:ph,email:state.user.email,ownerName:state.user.name,status:'pending',
                      region:document.getElementById('msRegion').value,city:document.getElementById('msCity').value.trim()||'حائل'};
+        var dEl=document.getElementById('msDeliver');
+        payload.delivery={enabled: !!(dEl&&dEl.checked),
+          fee: Math.max(0, Number((document.getElementById('msDeliverFee')||{}).value)||0),
+          min: Math.max(0, Number((document.getElementById('msDeliverMin')||{}).value)||0),
+          eta: ((document.getElementById('msDeliverEta')||{}).value||'').trim()};
         if(!isNaN(la)&&!isNaN(ln)){payload.lat=la;payload.lng=ln;payload.locationUpdatedAt=Date.now();}
         return api.saveStore(payload);
       }).then(function(){
