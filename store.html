@@ -63,18 +63,18 @@
       <div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">
           <span class="badge badge-gold" id="stCat">متجر</span>
-          <span class="badge badge-navy" id="stStatus" hidden>معتمد</span>
+          <span class="badge badge-navy" id="stStatus" style="display:none">معتمد</span>
         </div>
         <h1 id="stName">متجر على وصلة</h1>
         <div class="meta" id="stMeta">
           <span id="stCity">حائل</span>
         </div>
-        <div class="hero-actions" id="stActions" hidden>
+        <div class="hero-actions" id="stActions" style="display:none">
           <a class="btn btn-wa" id="stWa" href="#" target="_blank" rel="noopener">واتساب</a>
           <a class="btn btn-ghost" id="stTel" href="#">اتصال</a>
           <a class="btn btn-ghost" id="stMap" href="#" target="_blank" rel="noopener">الموقع</a>
         </div>
-        <div class="hero-actions hero-actions-2" id="stShareRow">
+        <div class="hero-actions hero-actions-2" id="stShareRow" style="display:none">
           <button class="btn btn-sm btn-ghost" type="button" id="stShareBtn">مشاركة المتجر</button>
           <button class="btn btn-sm btn-ghost" type="button" id="stCopyBtn">نسخ الرابط</button>
           <a class="btn btn-sm btn-ghost" id="stWaShare" href="#" target="_blank" rel="noopener">إرسال على واتساب</a>
@@ -153,7 +153,7 @@
     $('stUrlTxt').textContent=url;
     var meta=$('stMeta');
     meta.innerHTML='<span>'+esc([hood,city].filter(Boolean).join('، '))+'</span><span>·</span><span>'+esc(cat)+'</span>'+(m.ownerName?'<span>·</span><span>صاحب المتجر: '+esc(m.ownerName)+'</span>':'');
-    var acts=$('stActions'); acts.hidden=false;
+    var acts=$('stActions'); acts.style.display='flex'; $('stShareRow').style.display='flex'; $('stStatus').style.display='inline-block';
     if(wa){ $('stWa').href='https://wa.me/'+wa+'?text='+encodeURIComponent('مرحبًا '+name+'، وصلت لكم من وصلة وأبغى أستفسر عن المتوفر.'); }
     else { $('stWa').style.display='none'; }
     if(phone){ $('stTel').href='tel:+'+wa; } else { $('stTel').style.display='none'; }
