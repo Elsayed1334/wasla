@@ -184,23 +184,18 @@
           return fb.mod.createUserWithEmailAndPassword(fb.auth, normEmail(data.email), data.password)
             .then(function (cred) {
               return fb.mod.updateProfile(cred.user, { displayName: displayName }).catch(function () {}).then(function () {
-                // رسالة تأكيد البريد — Firestore ما يقبل الكتابة غير بعد التأكيد
-                return fb.mod.sendEmailVerification(cred.user).catch(function () {});
-              }).then(function () {
                 if (data.role === 'merchant' && data.store) {
                   var profile = {
                     storeName: data.store.name, category: data.store.cat, district: data.store.hood,
                     phone: data.phone, email: normEmail(data.email), ownerName: data.name,
                     status: 'pending', createdAt: new Date().toISOString()
                   };
-                  try { localStorage.setItem('wasla_pending_store_' + cred.user.uid, JSON.stringify(profile)); } catch (e) {}
                   return fb.db().then(function (h) {
                     var ref = h.fs.doc(h.db, 'merchants', cred.user.uid);
                     return h.fs.setDoc(ref, profile).then(function () {
-                      try { localStorage.removeItem('wasla_pending_store_' + cred.user.uid); } catch (e) {}
                       return {};
                     }).catch(function () {
-                      return { __warning: 'verify_email' };
+                      return { __warning: 'store_profile_not_saved' };
                     });
                   }).catch(function () {
                     return { __warning: 'store_profile_not_saved' };
@@ -293,21 +288,6 @@
           throw e;
         }
         return fb.mod.sendPasswordResetEmail(fb.auth, normEmail(email));
-      });
-    },
-
-    resendVerification: function () {
-      return initFirebase().then(function (fb) {
-        if (!fb || !fb.auth.currentUser) { var e = new Error('no_user'); e.code = 'no_user'; throw e; }
-        return fb.mod.sendEmailVerification(fb.auth.currentUser);
-      });
-    },
-
-    emailVerified: function () {
-      return initFirebase().then(function (fb) {
-        if (!fb || !fb.auth.currentUser) return false;
-        var u = fb.auth.currentUser;
-        return u.reload().then(function () { return !!u.emailVerified; }).catch(function () { return !!u.emailVerified; });
       });
     },
 
