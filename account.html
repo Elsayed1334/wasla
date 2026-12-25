@@ -435,6 +435,26 @@
     items.style.cssText = 'font-size:14px';
     items.textContent = (o.items||[]).map(function(x){ return x.name + ' ×' + x.qty; }).join(' · ');
     box.appendChild(items);
+    var ful = document.createElement('div');
+    ful.style.cssText = 'font-size:13px;font-weight:700;color:' + (o.fulfillment==='delivery' ? '#0B5B41' : '#3A4761');
+    ful.textContent = o.fulfillment==='delivery'
+      ? ('توصيل · رسوم ' + (Number(o.deliveryFee)||0) + ' ر.س')
+      : 'استلام من المتجر';
+    box.appendChild(ful);
+    if(o.fulfillment==='delivery' && o.deliveryAddress){
+      var ad = document.createElement('div');
+      ad.style.cssText = 'font-size:13px;color:var(--muted)';
+      ad.textContent = 'العنوان: ' + o.deliveryAddress;
+      box.appendChild(ad);
+      if(typeof o.deliveryLat === 'number' && typeof o.deliveryLng === 'number'){
+        var mp = document.createElement('a');
+        mp.href = 'https://www.google.com/maps/search/?api=1&query=' + o.deliveryLat + ',' + o.deliveryLng;
+        mp.target = '_blank'; mp.rel='noopener';
+        mp.style.cssText = 'font-size:13px;color:var(--navy);text-decoration:underline';
+        mp.textContent = 'افتح موقع التوصيل في جوجل ماب';
+        box.appendChild(mp);
+      }
+    }
     if(o.note){ var n=document.createElement('div'); n.style.cssText='color:var(--muted);font-size:13px'; n.textContent='ملاحظة: '+o.note; box.appendChild(n); }
     var bar = document.createElement('div');
     bar.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;align-items:center';
