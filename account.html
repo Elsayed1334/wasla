@@ -270,13 +270,6 @@
           saveStore: async function(data){
             await FS.setDoc(FS.doc(db,"merchants",auth.currentUser.uid), data, {merge:true});
           },
-          resendVerify: async function(){
-            await AU.sendEmailVerification(auth.currentUser);
-          },
-          reloadUser: async function(){
-            if(auth.currentUser) await auth.currentUser.reload();
-            return !!(auth.currentUser && auth.currentUser.emailVerified);
-          },
           list: async function(merchant, storeSlug){
             var q = merchant
               ? FS.query(FS.collection(db,"orders"), FS.where("storeSlug","==",storeSlug))
@@ -539,27 +532,6 @@
     renderOrders();
   }
 
-  function renderVerifyNotice(api){
-    var panel=document.querySelector('[data-panel="store"] .panel');
-    if(!panel||document.getElementById('verifyNotice'))return;
-    var wrap=document.createElement('div');
-    wrap.id='verifyNotice';
-    wrap.className='form-msg warn';
-    wrap.style.display='block';
-    wrap.innerHTML=L('بريدك لسه مش متأكد، وده بيمنع حفظ بيانات المتجر على السيرفر. افتح رسالة التأكيد في بريدك (شيّك على الـSpam) واضغط اللينك. <button type="button" id="resendVerify" class="btn btn-sm btn-gold" style="margin-inline-start:8px">ابعت الرسالة تاني</button> <button type="button" id="checkVerify" class="btn btn-sm" style="margin-inline-start:6px">أكّدت بريدي</button>','Your email is not verified yet, which blocks saving your store details. Open the verification link in your inbox (check Spam). <button type="button" id="resendVerify" class="btn btn-sm btn-gold" style="margin-inline-start:8px">Resend the email</button> <button type="button" id="checkVerify" class="btn btn-sm" style="margin-inline-start:6px">I verified it</button>');
-    panel.insertBefore(wrap, panel.firstChild.nextSibling);
-    document.getElementById('resendVerify').addEventListener('click',function(){
-      api.resendVerify().then(function(){ wrap.innerHTML=L('بعتنالك رسالة تأكيد. شيّك على البريد والـSpam.','Verification email sent. Check your inbox and Spam.'); })
-        .catch(function(){ wrap.innerHTML=L('ما قدرنا نبعت الرسالة دلوقتي. جرّب بعد شوي.','Could not send the email now. Try again shortly.'); });
-    });
-    document.getElementById('checkVerify').addEventListener('click',function(){
-      api.reloadUser().then(function(v){
-        if(v){wrap.className='form-msg ok';wrap.innerHTML=L('تم تأكيد بريدك. احفظ بيانات المتجر.','Email verified. Save your store details.');}
-        else{wrap.innerHTML=L('لسه مش متأكد. افتح اللينك اللي في الرسالة الأول.','Still not verified. Open the link in the email first.');}
-      });
-    });
-  }
-
   A.ready().then(function(){return A.current()}).then(function(user){
     loading.classList.add('hide');
     if(!user){out.classList.remove('hide');return}
@@ -578,18 +550,6 @@
             if(p.district) document.getElementById('msHood').value=p.district;
             if(p.phone) document.getElementById('msPhone').value=p.phone;
           }
-          return api.reloadUser().then(function(verified){
-            var pending=null;
-            try{pending=JSON.parse(localStorage.getItem('wasla_pending_store_'+user.uid)||'null')}catch(e){}
-            if(pending&&verified){
-              return api.saveStore(pending).then(function(){
-                try{localStorage.removeItem('wasla_pending_store_'+user.uid)}catch(e){}
-                document.getElementById('msName').value=pending.storeName||'';
-                showMsg('storeMsg',L('انحفظت بيانات متجرك على السيرفر. فريق وصلة بيراجعها قبل النشر.','Your store details are saved on the server. The Wasla team reviews them before publishing.'),'ok');
-              }).catch(function(){});
-            }
-            if(!verified) renderVerifyNotice(api);
-          });
         });
       }).catch(function(){});
     }
